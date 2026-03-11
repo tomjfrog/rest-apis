@@ -1,4 +1,4 @@
-# API Endpoint Inventory
+# API Endpoint Index
 
 Source: **All Platform REST APIs.pdf** (954 pages)
 

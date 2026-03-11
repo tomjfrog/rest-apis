@@ -83,7 +83,7 @@ The spec covers all endpoints documented in the PDF:
 
 - **Source:** `All Platform REST APIs.pdf` (954 pages, ~20 MB).
 - **Method:** Full PDF text extracted to `/tmp/all-platform-extract.txt` via pypdf; regex used to find `Usage:` lines with HTTP methods (GET, POST, PUT, PATCH, DELETE).
-- **Output:** `ENDPOINT_INVENTORY.csv` and `ENDPOINT_INVENTORY.md`.
+- **Output:** `ENDPOINT_INVENTORY.csv` and [ENDPOINT_INDEX.md](ENDPOINT_INDEX.md).
 - **Result:** 720 unique endpoints.
 
 ### 2. Gap Analysis
@@ -119,7 +119,7 @@ The spec covers all endpoints documented in the PDF:
 | Deliverable | Description |
 |-------------|-------------|
 | `ENDPOINT_INVENTORY.csv` | 720 endpoints (method, path, page, api) |
-| `ENDPOINT_INVENTORY.md` | Summary by API and full inventory |
+| [ENDPOINT_INDEX.md](ENDPOINT_INDEX.md) | Summary by API and full endpoint index |
 | `GAP_ANALYSIS.csv` | 615 gaps (method, path, page, api, category) |
 | `GAP_ANALYSIS.md` | Summary table and full gap list by category |
 | 28 new OpenAPI specs | One per category |
