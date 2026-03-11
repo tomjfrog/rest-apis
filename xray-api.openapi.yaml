@@ -1,0 +1,170 @@
+openapi: 3.0.3
+info:
+  title: JFrog Xray REST APIs
+  description: REST APIs for xray. Generated from All Platform REST APIs documentation.
+  version: 1.0.0
+
+servers:
+  - url: "{protocol}://{host}:{port}"
+    variables:
+      protocol:
+        default: https
+        enum: [http, https]
+      host:
+        default: localhost
+      port:
+        default: "8082"
+
+tags:
+  - name: Xray
+
+paths:
+  /xray/api/v1/curation/audit/packages:
+    get:
+      operationId: getAuditPackages
+      summary: GET packages
+      description: Endpoint documented on page 774 of All Platform REST APIs.
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/curation/condition_templates:
+    get:
+      operationId: getCurationConditionTemplates
+      summary: GET condition_templates
+      description: Endpoint documented on page 778 of All Platform REST APIs.
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/curation/conditions:
+    get:
+      operationId: getCurationConditions
+      summary: GET conditions
+      description: Endpoint documented on page 784 of All Platform REST APIs.
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    post:
+      operationId: postCurationConditions
+      summary: POST conditions
+      description: Endpoint documented on page 789 of All Platform REST APIs.
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/curation/conditions/{condition_id}:
+    delete:
+      operationId: deleteCurationConditions
+      summary: DELETE {condition_id}
+      description: Endpoint documented on page 794 of All Platform REST APIs.
+      tags: [Xray]
+      parameters:
+        - name: condition_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    get:
+      operationId: getCurationConditionsById
+      summary: GET {condition_id}
+      description: Endpoint documented on page 788 of All Platform REST APIs.
+      tags: [Xray]
+      parameters:
+        - name: condition_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    put:
+      operationId: putCurationConditions
+      summary: PUT {condition_id}
+      description: Endpoint documented on page 791 of All Platform REST APIs.
+      tags: [Xray]
+      parameters:
+        - name: condition_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/curation/waiver_requests:
+    get:
+      operationId: getCurationWaiverRequests
+      summary: GET waiver_requests
+      description: Endpoint documented on page 811 of All Platform REST APIs.
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    post:
+      operationId: postCurationWaiverRequests
+      summary: POST waiver_requests
+      description: Endpoint documented on page 814 of All Platform REST APIs.
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied

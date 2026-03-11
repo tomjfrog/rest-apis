@@ -1,0 +1,932 @@
+openapi: 3.0.3
+info:
+  title: JFrog Artifactory System REST APIs
+  description: REST APIs for artifactory system. Generated from All Platform REST APIs documentation.
+  version: 1.0.0
+
+servers:
+  - url: "{protocol}://{host}:{port}"
+    variables:
+      protocol:
+        default: https
+        enum: [http, https]
+      host:
+        default: localhost
+      port:
+        default: "8082"
+
+tags:
+  - name: Artifactory System
+
+paths:
+  /artifactory/api/export/system:
+    get:
+      operationId: getExportSystem
+      summary: GET system
+      description: Endpoint documented on page 485 of All Platform REST APIs.
+      tags: [Artifactory System]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    post:
+      operationId: postExportSystem
+      summary: POST system
+      description: Endpoint documented on page 485 of All Platform REST APIs.
+      tags: [Artifactory System]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/import/system:
+    get:
+      operationId: getImportSystem
+      summary: GET system
+      description: Endpoint documented on page 484 of All Platform REST APIs.
+      tags: [Artifactory System]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    post:
+      operationId: postImportSystem
+      summary: POST system
+      description: Endpoint documented on page 485 of All Platform REST APIs.
+      tags: [Artifactory System]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/jmis/v1/allowlist/{serverName}:
+    delete:
+      operationId: deleteV1Allowlist
+      summary: DELETE {serverName}
+      description: Endpoint documented on page 696 of All Platform REST APIs.
+      tags: [Artifactory System]
+      parameters:
+        - name: serverName
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    get:
+      operationId: getV1Allowlist
+      summary: GET {serverName}
+      description: Endpoint documented on page 695 of All Platform REST APIs.
+      tags: [Artifactory System]
+      parameters:
+        - name: serverName
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    post:
+      operationId: postV1Allowlist
+      summary: POST {serverName}
+      description: Endpoint documented on page 695 of All Platform REST APIs.
+      tags: [Artifactory System]
+      parameters:
+        - name: serverName
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/jmis/v1/ip:
+    get:
+      operationId: getV1Ip
+      summary: GET ip
+      description: Endpoint documented on page 690 of All Platform REST APIs.
+      tags: [Artifactory System]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/jmis/v1/private:
+    delete:
+      operationId: deleteV1Private
+      summary: DELETE private
+      description: Endpoint documented on page 706 of All Platform REST APIs.
+      tags: [Artifactory System]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    get:
+      operationId: getV1Private
+      summary: GET private
+      description: Endpoint documented on page 704 of All Platform REST APIs.
+      tags: [Artifactory System]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    post:
+      operationId: postV1Private
+      summary: POST private
+      description: Endpoint documented on page 705 of All Platform REST APIs.
+      tags: [Artifactory System]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/jmis/v1/regions:
+    get:
+      operationId: getV1Regions
+      summary: GET regions
+      description: Endpoint documented on page 690 of All Platform REST APIs.
+      tags: [Artifactory System]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/jmis/v1/servers:
+    get:
+      operationId: getV1Servers
+      summary: GET servers
+      description: Endpoint documented on page 691 of All Platform REST APIs.
+      tags: [Artifactory System]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/jmis/v1/ssl:
+    get:
+      operationId: getV1Ssl
+      summary: GET ssl
+      description: Endpoint documented on page 700 of All Platform REST APIs.
+      tags: [Artifactory System]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/jmis/v1/ssl/manage_domains:
+    post:
+      operationId: postSslManageDomains
+      summary: POST manage_domains
+      description: Endpoint documented on page 703 of All Platform REST APIs.
+      tags: [Artifactory System]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/jmis/v1/ssl/renew:
+    post:
+      operationId: postSslRenew
+      summary: POST renew
+      description: Endpoint documented on page 701 of All Platform REST APIs.
+      tags: [Artifactory System]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/jmis/v1/ssl/submit:
+    post:
+      operationId: postSslSubmit
+      summary: POST submit
+      description: Endpoint documented on page 698 of All Platform REST APIs.
+      tags: [Artifactory System]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/jmis/v1/ssl/validate:
+    post:
+      operationId: postSslValidate
+      summary: POST validate
+      description: Endpoint documented on page 702 of All Platform REST APIs.
+      tags: [Artifactory System]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/system/configuration:
+    get:
+      operationId: getSystemConfiguration
+      summary: GET configuration
+      description: Endpoint documented on page 672 of All Platform REST APIs.
+      tags: [Artifactory System]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    patch:
+      operationId: patchSystemConfiguration
+      summary: PATCH configuration
+      description: Endpoint documented on page 673 of All Platform REST APIs.
+      tags: [Artifactory System]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    post:
+      operationId: postSystemConfiguration
+      summary: POST configuration
+      description: Endpoint documented on page 673 of All Platform REST APIs.
+      tags: [Artifactory System]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/system/configuration/baseUrl:
+    put:
+      operationId: putConfigurationBaseurl
+      summary: PUT baseUrl
+      description: Endpoint documented on page 667 of All Platform REST APIs.
+      tags: [Artifactory System]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/system/configuration/reverseProxy/nginx:
+    get:
+      operationId: getReverseproxyNginx
+      summary: GET nginx
+      description: Endpoint documented on page 671 of All Platform REST APIs.
+      tags: [Artifactory System]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/system/configuration/webServer:
+    get:
+      operationId: getConfigurationWebserver
+      summary: GET webServer
+      description: Endpoint documented on page 669 of All Platform REST APIs.
+      tags: [Artifactory System]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    post:
+      operationId: postConfigurationWebserver
+      summary: POST webServer
+      description: Endpoint documented on page 670 of All Platform REST APIs.
+      tags: [Artifactory System]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/system/debug/loggers:
+    delete:
+      operationId: deleteDebugLoggers
+      summary: DELETE loggers
+      description: Endpoint documented on page 476 of All Platform REST APIs.
+      tags: [Artifactory System]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    post:
+      operationId: postDebugLoggers
+      summary: POST loggers
+      description: Endpoint documented on page 474 of All Platform REST APIs.
+      tags: [Artifactory System]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/system/debug/loggers/{className}:
+    get:
+      operationId: getDebugLoggers
+      summary: GET {className}
+      description: Endpoint documented on page 475 of All Platform REST APIs.
+      tags: [Artifactory System]
+      parameters:
+        - name: className
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/system/decrypt:
+    post:
+      operationId: postSystemDecrypt
+      summary: POST decrypt
+      description: Endpoint documented on page 389 of All Platform REST APIs.
+      tags: [Artifactory System]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/system/encrypt:
+    post:
+      operationId: postSystemEncrypt
+      summary: POST encrypt
+      description: Endpoint documented on page 389 of All Platform REST APIs.
+      tags: [Artifactory System]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/system/license:
+    get:
+      operationId: getSystemLicense
+      summary: GET license
+      description: Endpoint documented on page 667 of All Platform REST APIs.
+      tags: [Artifactory System]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/system/licenses:
+    delete:
+      operationId: deleteSystemLicenses
+      summary: DELETE licenses
+      description: Endpoint documented on page 669 of All Platform REST APIs.
+      tags: [Artifactory System]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    get:
+      operationId: getSystemLicenses
+      summary: GET licenses
+      description: Endpoint documented on page 668 of All Platform REST APIs.
+      tags: [Artifactory System]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    post:
+      operationId: postSystemLicenses
+      summary: POST licenses
+      description: Endpoint documented on page 667 of All Platform REST APIs.
+      tags: [Artifactory System]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/system/logs/config:
+    get:
+      operationId: getLogsConfig
+      summary: GET config
+      description: Endpoint documented on page 483 of All Platform REST APIs.
+      tags: [Artifactory System]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/system/logs/data:
+    get:
+      operationId: getLogsData
+      summary: GET data
+      description: Endpoint documented on page 483 of All Platform REST APIs.
+      tags: [Artifactory System]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/system/migration/sha2/start:
+    post:
+      operationId: postSha2Start
+      summary: POST start
+      description: Endpoint documented on page 671 of All Platform REST APIs.
+      tags: [Artifactory System]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/system/migration/sha2/stop:
+    post:
+      operationId: postSha2Stop
+      summary: POST stop
+      description: Endpoint documented on page 672 of All Platform REST APIs.
+      tags: [Artifactory System]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/system/ping:
+    get:
+      operationId: getSystemPing
+      summary: GET ping
+      description: Endpoint documented on page 665 of All Platform REST APIs.
+      tags: [Artifactory System]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/system/service_id:
+    get:
+      operationId: getSystemServiceId
+      summary: GET service_id
+      description: Endpoint documented on page 397 of All Platform REST APIs.
+      tags: [Artifactory System]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/system/support/bundle/:
+    post:
+      operationId: postSupportBundle
+      summary: POST bundle
+      description: Endpoint documented on page 687 of All Platform REST APIs.
+      tags: [Artifactory System]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/system/support/bundle/B1-1551008826805:
+    delete:
+      operationId: deleteBundleB11551008826805
+      summary: DELETE B1-1551008826805
+      description: Endpoint documented on page 689 of All Platform REST APIs.
+      tags: [Artifactory System]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    get:
+      operationId: getBundleB11551008826805
+      summary: GET B1-1551008826805
+      description: Endpoint documented on page 689 of All Platform REST APIs.
+      tags: [Artifactory System]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/system/support/bundle/{bundle-id}:
+    delete:
+      operationId: deleteSupportBundle
+      summary: DELETE {bundle-id}
+      description: Endpoint documented on page 689 of All Platform REST APIs.
+      tags: [Artifactory System]
+      parameters:
+        - name: bundle-id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    get:
+      operationId: getSupportBundle
+      summary: GET {bundle-id}
+      description: Endpoint documented on page 689 of All Platform REST APIs.
+      tags: [Artifactory System]
+      parameters:
+        - name: bundle-id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/system/support/bundles:
+    get:
+      operationId: getSupportBundles
+      summary: GET bundles
+      description: Endpoint documented on page 688 of All Platform REST APIs.
+      tags: [Artifactory System]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/system/support/bundles/:
+    get:
+      operationId: getSupportBundlesList
+      summary: GET bundles
+      description: Endpoint documented on page 688 of All Platform REST APIs.
+      tags: [Artifactory System]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/system/verifyconnection:
+    post:
+      operationId: postSystemVerifyconnection
+      summary: POST verifyconnection
+      description: Endpoint documented on page 666 of All Platform REST APIs.
+      tags: [Artifactory System]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/system/version:
+    get:
+      operationId: getSystemVersion
+      summary: GET version
+      description: Endpoint documented on page 666 of All Platform REST APIs.
+      tags: [Artifactory System]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/usage/v1/export/{scenario}:
+    get:
+      operationId: getV1Export
+      summary: GET {scenario}
+      description: Endpoint documented on page 692 of All Platform REST APIs.
+      tags: [Artifactory System]
+      parameters:
+        - name: scenario
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/v1/system/configStatus:
+    get:
+      operationId: getSystemConfigstatus
+      summary: GET configStatus
+      description: Endpoint documented on page 856 of All Platform REST APIs.
+      tags: [Artifactory System]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/v1/system/health:
+    get:
+      operationId: getSystemHealth
+      summary: GET health
+      description: Endpoint documented on page 857 of All Platform REST APIs.
+      tags: [Artifactory System]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/v1/system/info:
+    get:
+      operationId: getSystemInfo
+      summary: GET info
+      description: Endpoint documented on page 856 of All Platform REST APIs.
+      tags: [Artifactory System]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/v1/system/liveness:
+    get:
+      operationId: getSystemLiveness
+      summary: GET liveness
+      description: Endpoint documented on page 665 of All Platform REST APIs.
+      tags: [Artifactory System]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/v1/system/readiness:
+    get:
+      operationId: getSystemReadiness
+      summary: GET readiness
+      description: Endpoint documented on page 665 of All Platform REST APIs.
+      tags: [Artifactory System]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/v1/systemCodes:
+    get:
+      operationId: getV1Systemcodes
+      summary: GET systemCodes
+      description: Endpoint documented on page 853 of All Platform REST APIs.
+      tags: [Artifactory System]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/v1/systemConfigs/loggers:
+    delete:
+      operationId: deleteSystemconfigsLoggers
+      summary: DELETE loggers
+      description: Endpoint documented on page 859 of All Platform REST APIs.
+      tags: [Artifactory System]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    get:
+      operationId: getSystemconfigsLoggers
+      summary: GET loggers
+      description: Endpoint documented on page 859 of All Platform REST APIs.
+      tags: [Artifactory System]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    put:
+      operationId: putSystemconfigsLoggers
+      summary: PUT loggers
+      description: Endpoint documented on page 858 of All Platform REST APIs.
+      tags: [Artifactory System]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied

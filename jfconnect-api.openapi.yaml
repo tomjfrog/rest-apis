@@ -1,0 +1,126 @@
+openapi: 3.0.3
+info:
+  title: JFrog Jfconnect REST APIs
+  description: REST APIs for jfconnect. Generated from All Platform REST APIs documentation.
+  version: 1.0.0
+
+servers:
+  - url: "{protocol}://{host}:{port}"
+    variables:
+      protocol:
+        default: https
+        enum: [http, https]
+      host:
+        default: localhost
+      port:
+        default: "8082"
+
+tags:
+  - name: Jfconnect
+
+paths:
+  /jfconnect/api/v1/offline/register:
+    post:
+      operationId: postOfflineRegister
+      summary: POST register
+      description: Endpoint documented on page 684 of All Platform REST APIs.
+      tags: [Jfconnect]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /jfconnect/api/v1/offline/start_register:
+    get:
+      operationId: getOfflineStartRegister
+      summary: GET start_register
+      description: Endpoint documented on page 683 of All Platform REST APIs.
+      tags: [Jfconnect]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /jfconnect/api/v1/system/jpd_id:
+    get:
+      operationId: getSystemJpdId
+      summary: GET jpd_id
+      description: Endpoint documented on page 684 of All Platform REST APIs.
+      tags: [Jfconnect]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /jfconnect/api/v1/system/liveness:
+    get:
+      operationId: getSystemLiveness
+      summary: GET liveness
+      description: Endpoint documented on page 685 of All Platform REST APIs.
+      tags: [Jfconnect]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /jfconnect/api/v1/system/ping:
+    get:
+      operationId: getSystemPing
+      summary: GET ping
+      description: Endpoint documented on page 685 of All Platform REST APIs.
+      tags: [Jfconnect]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /jfconnect/api/v1/system/readiness:
+    get:
+      operationId: getSystemReadiness
+      summary: GET readiness
+      description: Endpoint documented on page 685 of All Platform REST APIs.
+      tags: [Jfconnect]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /jfconnect/api/v1/system/service_id:
+    get:
+      operationId: getSystemServiceId
+      summary: GET service_id
+      description: Endpoint documented on page 684 of All Platform REST APIs.
+      tags: [Jfconnect]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied

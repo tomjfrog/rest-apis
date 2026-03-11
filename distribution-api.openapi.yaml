@@ -1,0 +1,966 @@
+openapi: 3.0.3
+info:
+  title: JFrog Distribution REST APIs
+  description: REST APIs for distribution. Generated from All Platform REST APIs documentation.
+  version: 1.0.0
+
+servers:
+  - url: "{protocol}://{host}:{port}"
+    variables:
+      protocol:
+        default: https
+        enum: [http, https]
+      host:
+        default: localhost
+      port:
+        default: "8082"
+
+tags:
+  - name: Distribution
+
+paths:
+  /distribution/api/v1/distribution/:name/:version/delete:
+    post:
+      operationId: post:versionDelete
+      summary: POST delete
+      description: Endpoint documented on page 738 of All Platform REST APIs.
+      tags: [Distribution]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /distribution/api/v1/distribution/{name}/{version}:
+    post:
+      operationId: postV1Distribution
+      summary: POST {version}
+      description: Endpoint documented on page 736 of All Platform REST APIs.
+      tags: [Distribution]
+      parameters:
+        - name: name
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: version
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /distribution/api/v1/distribution/{name}/{version}/abort:
+    put:
+      operationId: putDistributionAbort
+      summary: PUT abort
+      description: Endpoint documented on page 737 of All Platform REST APIs.
+      tags: [Distribution]
+      parameters:
+        - name: name
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: version
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /distribution/api/v1/dynamic/distribute:
+    post:
+      operationId: postDynamicDistribute
+      summary: POST distribute
+      description: Endpoint documented on page 719 of All Platform REST APIs.
+      tags: [Distribution]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /distribution/api/v1/export/release_bundle/{name}/{version}:
+    delete:
+      operationId: deleteExportReleaseBundle
+      summary: DELETE {version}
+      description: Endpoint documented on page 756 of All Platform REST APIs.
+      tags: [Distribution]
+      parameters:
+        - name: name
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: version
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    post:
+      operationId: postExportReleaseBundle
+      summary: POST {version}
+      description: Endpoint documented on page 755 of All Platform REST APIs.
+      tags: [Distribution]
+      parameters:
+        - name: name
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: version
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /distribution/api/v1/export/release_bundle/{name}/{version}/status:
+    get:
+      operationId: getReleaseBundleStatus
+      summary: GET status
+      description: Endpoint documented on page 755 of All Platform REST APIs.
+      tags: [Distribution]
+      parameters:
+        - name: name
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: version
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /distribution/api/v1/keys/gpg:
+    get:
+      operationId: getKeysGpg
+      summary: GET gpg
+      description: Endpoint documented on page 715 of All Platform REST APIs.
+      tags: [Distribution]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    put:
+      operationId: putKeysGpg
+      summary: PUT gpg
+      description: Endpoint documented on page 710 of All Platform REST APIs.
+      tags: [Distribution]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /distribution/api/v1/keys/gpg/aliases:
+    get:
+      operationId: getGpgAliases
+      summary: GET aliases
+      description: Endpoint documented on page 714 of All Platform REST APIs.
+      tags: [Distribution]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /distribution/api/v1/keys/gpg/{alias-name}:
+    get:
+      operationId: getKeysGpgByAlias
+      summary: GET {alias-name}
+      description: Endpoint documented on page 714 of All Platform REST APIs.
+      tags: [Distribution]
+      parameters:
+        - name: alias-name
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /distribution/api/v1/keys/gpg/{alias_name}:
+    delete:
+      operationId: deleteKeysGpgByAlias
+      summary: DELETE {alias_name}
+      description: Endpoint documented on page 714 of All Platform REST APIs.
+      tags: [Distribution]
+      parameters:
+        - name: alias_name
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    put:
+      operationId: putKeysGpgByAlias
+      summary: PUT {alias_name}
+      description: Endpoint documented on page 714 of All Platform REST APIs.
+      tags: [Distribution]
+      parameters:
+        - name: alias_name
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /distribution/api/v1/keys/{protocol}:
+    post:
+      operationId: postV1Keys
+      summary: POST keys
+      description: Endpoint documented on page 711 of All Platform REST APIs.
+      parameters:
+        - name: protocol
+          in: path
+          required: true
+          schema:
+            type: string
+      tags: [Distribution]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /distribution/api/v1/maintenance/distributeByLastDays:
+    post:
+      operationId: postMaintenanceDistributebylastdays
+      summary: POST distributeByLastDays
+      description: Endpoint documented on page 771 of All Platform REST APIs.
+      tags: [Distribution]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /distribution/api/v1/maintenance/execute/stop_all:
+    post:
+      operationId: postExecuteStopAll
+      summary: POST stop_all
+      description: Endpoint documented on page 769 of All Platform REST APIs.
+      tags: [Distribution]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /distribution/api/v1/maintenance/execute/unlock_stuck:
+    post:
+      operationId: postExecuteUnlockStuck
+      summary: POST unlock_stuck
+      description: Endpoint documented on page 770 of All Platform REST APIs.
+      tags: [Distribution]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /distribution/api/v1/maintenance/generate_token/stop_all:
+    get:
+      operationId: getGenerateTokenStop
+      summary: GET stop_all
+      description: Endpoint documented on page 769 of All Platform REST APIs.
+      tags: [Distribution]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /distribution/api/v1/maintenance/generate_token/unlock_stuck:
+    get:
+      operationId: getGenerateTokenUnlock
+      summary: GET unlock_stuck
+      description: Endpoint documented on page 770 of All Platform REST APIs.
+      tags: [Distribution]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /distribution/api/v1/metrics:
+    get:
+      operationId: getV1Metrics
+      summary: GET metrics
+      description: Endpoint documented on page 743 of All Platform REST APIs.
+      tags: [Distribution]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /distribution/api/v1/release_bundle:
+    post:
+      operationId: postV1ReleaseBundle
+      summary: POST release_bundle
+      description: Endpoint documented on page 715 of All Platform REST APIs.
+      tags: [Distribution]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    get:
+      operationId: getV1ReleaseBundle
+      summary: GET release_bundle
+      description: Endpoint documented on page 724 of All Platform REST APIs.
+      tags: [Distribution]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /distribution/api/v1/release_bundle/:name:
+    delete:
+      operationId: deleteReleaseBundle:name
+      summary: DELETE :name
+      description: Endpoint documented on page 728 of All Platform REST APIs.
+      tags: [Distribution]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    get:
+      operationId: getReleaseBundle:name
+      summary: GET :name
+      description: Endpoint documented on page 724 of All Platform REST APIs.
+      tags: [Distribution]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /distribution/api/v1/release_bundle/:name/:LATEST:
+    get:
+      operationId: get:name:latest
+      summary: GET :LATEST
+      description: Endpoint documented on page 727 of All Platform REST APIs.
+      tags: [Distribution]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /distribution/api/v1/release_bundle/:name/:version:
+    delete:
+      operationId: delete:name:version
+      summary: DELETE :version
+      description: Endpoint documented on page 728 of All Platform REST APIs.
+      tags: [Distribution]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    put:
+      operationId: put:name:version
+      summary: PUT :version
+      description: Endpoint documented on page 720 of All Platform REST APIs.
+      tags: [Distribution]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    get:
+      operationId: get:name:version
+      summary: GET :version
+      description: Endpoint documented on page 725 of All Platform REST APIs.
+      tags: [Distribution]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /distribution/api/v1/release_bundle/:name/:version/distribution:
+    get:
+      operationId: get:versionDistribution
+      summary: GET distribution
+      description: Endpoint documented on page 741 of All Platform REST APIs.
+      tags: [Distribution]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /distribution/api/v1/release_bundle/:name/:version/distribution/:tracker_id:
+    get:
+      operationId: getDistribution:trackerId
+      summary: GET :tracker_id
+      description: Endpoint documented on page 742 of All Platform REST APIs.
+      tags: [Distribution]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /distribution/api/v1/release_bundle/:name/:version/sign:
+    post:
+      operationId: post:versionSign
+      summary: POST sign
+      description: Endpoint documented on page 723 of All Platform REST APIs.
+      tags: [Distribution]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /distribution/api/v1/release_bundle/:name/:version/trigger_xray_scan:
+    post:
+      operationId: post:versionTriggerXray
+      summary: POST trigger_xray_scan
+      description: Endpoint documented on page 773 of All Platform REST APIs.
+      tags: [Distribution]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /distribution/api/v1/release_bundle/:name/distribution:
+    get:
+      operationId: get:nameDistribution
+      summary: GET distribution
+      description: Endpoint documented on page 740 of All Platform REST APIs.
+      tags: [Distribution]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /distribution/api/v1/release_bundle/distribution:
+    get:
+      operationId: getReleaseBundleDistribution
+      summary: GET distribution
+      description: Endpoint documented on page 739 of All Platform REST APIs.
+      tags: [Distribution]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /distribution/api/v1/security/permissions:
+    get:
+      operationId: getSecurityPermissions
+      summary: GET permissions
+      description: Endpoint documented on page 761 of All Platform REST APIs.
+      tags: [Distribution]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /distribution/api/v1/security/permissions/:name:
+    delete:
+      operationId: deletePermissions:name
+      summary: DELETE :name
+      description: Endpoint documented on page 763 of All Platform REST APIs.
+      tags: [Distribution]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    get:
+      operationId: getPermissions:name
+      summary: GET :name
+      description: Endpoint documented on page 762 of All Platform REST APIs.
+      tags: [Distribution]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    put:
+      operationId: putPermissions:name
+      summary: PUT :name
+      description: Endpoint documented on page 760 of All Platform REST APIs.
+      tags: [Distribution]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /distribution/api/v1/security/token:
+    get:
+      operationId: getSecurityToken
+      summary: GET token
+      description: Endpoint documented on page 759 of All Platform REST APIs.
+      tags: [Distribution]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    post:
+      operationId: postSecurityToken
+      summary: POST token
+      description: Endpoint documented on page 757 of All Platform REST APIs.
+      tags: [Distribution]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /distribution/api/v1/security/token/revoke:
+    post:
+      operationId: postTokenRevoke
+      summary: POST revoke
+      description: Endpoint documented on page 759 of All Platform REST APIs.
+      tags: [Distribution]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /distribution/api/v1/system/info:
+    get:
+      operationId: getSystemInfo
+      summary: GET info
+      description: Endpoint documented on page 709 of All Platform REST APIs.
+      tags: [Distribution]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /distribution/api/v1/system/ping:
+    get:
+      operationId: getSystemPing
+      summary: GET ping
+      description: Endpoint documented on page 708 of All Platform REST APIs.
+      tags: [Distribution]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /distribution/api/v1/system/settings:
+    get:
+      operationId: getSystemSettings
+      summary: GET settings
+      description: Endpoint documented on page 709 of All Platform REST APIs.
+      tags: [Distribution]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    post:
+      operationId: postSystemSettings
+      summary: POST settings
+      description: Endpoint documented on page 710 of All Platform REST APIs.
+      tags: [Distribution]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /distribution/api/v1/system/support/bundle:
+    post:
+      operationId: postSupportBundle
+      summary: POST bundle
+      description: Endpoint documented on page 764 of All Platform REST APIs.
+      tags: [Distribution]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /distribution/api/v1/system/support/bundle/bundle_id:
+    delete:
+      operationId: deleteBundleBundleId
+      summary: DELETE bundle_id
+      description: Endpoint documented on page 768 of All Platform REST APIs.
+      tags: [Distribution]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    get:
+      operationId: getBundleBundleId
+      summary: GET bundle_id
+      description: Endpoint documented on page 767 of All Platform REST APIs.
+      tags: [Distribution]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    put:
+      operationId: putBundleBundleId
+      summary: PUT bundle_id
+      description: Endpoint documented on page 765 of All Platform REST APIs.
+      tags: [Distribution]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /distribution/api/v1/system/support/bundle/bundle_id/archive:
+    get:
+      operationId: getBundleIdArchive
+      summary: GET archive
+      description: Endpoint documented on page 767 of All Platform REST APIs.
+      tags: [Distribution]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /distribution/api/v1/system/support/bundles:
+    get:
+      operationId: getSupportBundles
+      summary: GET bundles
+      description: Endpoint documented on page 768 of All Platform REST APIs.
+      tags: [Distribution]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /distribution/api/v2/release_bundle/received:
+    get:
+      operationId: getReleaseBundleReceived
+      summary: GET received
+      description: Endpoint documented on page 728 of All Platform REST APIs.
+      tags: [Distribution]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /distribution/api/v2/release_bundle/received/{release_bundle_name}:
+    get:
+      operationId: getReleaseBundleReceivedByName
+      summary: GET {release_bundle_name}
+      description: Endpoint documented on page 730 of All Platform REST APIs.
+      tags: [Distribution]
+      parameters:
+        - name: release_bundle_name
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /distribution/api/v2/release_bundle/received/{release_bundle_name}/{release_bundle_version}:
+    delete:
+      operationId: deleteReleaseBundleReceived
+      summary: DELETE {release_bundle_version}
+      description: Endpoint documented on page 734 of All Platform REST APIs.
+      tags: [Distribution]
+      parameters:
+        - name: release_bundle_name
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: release_bundle_version
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /distribution/api/v2/release_bundle/received/{release_bundle_name}/{release_bundle_version}/artifacts:
+    get:
+      operationId: getReceivedArtifacts
+      summary: GET artifacts
+      description: Endpoint documented on page 733 of All Platform REST APIs.
+      tags: [Distribution]
+      parameters:
+        - name: release_bundle_name
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: release_bundle_version
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /distribution/api/v2/release_bundle/received/{release_bundle_name}/{release_bundle_version}/status:
+    get:
+      operationId: getReceivedStatus
+      summary: GET status
+      description: Endpoint documented on page 732 of All Platform REST APIs.
+      tags: [Distribution]
+      parameters:
+        - name: release_bundle_name
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: release_bundle_version
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied

@@ -1,0 +1,222 @@
+openapi: 3.0.3
+info:
+  title: JFrog Worker REST APIs
+  description: REST APIs for worker. Generated from All Platform REST APIs documentation.
+  version: 1.0.0
+
+servers:
+  - url: "{protocol}://{host}:{port}"
+    variables:
+      protocol:
+        default: https
+        enum: [http, https]
+      host:
+        default: localhost
+      port:
+        default: "8082"
+
+tags:
+  - name: Worker
+
+paths:
+  /worker/api/v1/actions:
+    get:
+      operationId: getV1Actions
+      summary: GET actions
+      description: Endpoint documented on page 637 of All Platform REST APIs.
+      tags: [Worker]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /worker/api/v1/execute/{workerKey}:
+    post:
+      operationId: postV1Execute
+      summary: POST {workerKey}
+      description: Endpoint documented on page 648 of All Platform REST APIs.
+      tags: [Worker]
+      parameters:
+        - name: workerKey
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /worker/api/v1/execution_history:
+    get:
+      operationId: getV1ExecutionHistory
+      summary: GET execution_history
+      description: Endpoint documented on page 644 of All Platform REST APIs.
+      tags: [Worker]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /worker/api/v1/rerun/{WORKER_KEY}:
+    post:
+      operationId: postV1Rerun
+      summary: POST {WORKER_KEY}
+      description: Endpoint documented on page 649 of All Platform REST APIs.
+      tags: [Worker]
+      parameters:
+        - name: WORKER_KEY
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /worker/api/v1/system/liveness:
+    get:
+      operationId: getSystemLiveness
+      summary: GET liveness
+      description: Endpoint documented on page 644 of All Platform REST APIs.
+      tags: [Worker]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /worker/api/v1/system/readiness:
+    get:
+      operationId: getSystemReadiness
+      summary: GET readiness
+      description: Endpoint documented on page 644 of All Platform REST APIs.
+      tags: [Worker]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /worker/api/v1/test/:
+    post:
+      operationId: postV1Test
+      summary: POST test
+      description: Endpoint documented on page 641 of All Platform REST APIs.
+      tags: [Worker]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /worker/api/v1/workers:
+    get:
+      operationId: getV1Workers
+      summary: GET workers
+      description: Endpoint documented on page 635 of All Platform REST APIs.
+      tags: [Worker]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    post:
+      operationId: postV1Workers
+      summary: POST workers
+      description: Endpoint documented on page 630 of All Platform REST APIs.
+      tags: [Worker]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    put:
+      operationId: putV1Workers
+      summary: PUT workers
+      description: Endpoint documented on page 638 of All Platform REST APIs.
+      tags: [Worker]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /worker/api/v1/workers/{workerKey}:
+    delete:
+      operationId: deleteV1Workers
+      summary: DELETE {workerKey}
+      description: Endpoint documented on page 647 of All Platform REST APIs.
+      tags: [Worker]
+      parameters:
+        - name: workerKey
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    get:
+      operationId: getV1WorkersByKey
+      summary: GET {workerKey}
+      description: Endpoint documented on page 636 of All Platform REST APIs.
+      tags: [Worker]
+      parameters:
+        - name: workerKey
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied

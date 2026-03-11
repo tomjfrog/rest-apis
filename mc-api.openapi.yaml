@@ -1,0 +1,451 @@
+openapi: 3.0.3
+info:
+  title: JFrog Mc REST APIs
+  description: REST APIs for mc. Generated from All Platform REST APIs documentation.
+  version: 1.0.0
+
+servers:
+  - url: "{protocol}://{host}:{port}"
+    variables:
+      protocol:
+        default: https
+        enum: [http, https]
+      host:
+        default: localhost
+      port:
+        default: "8082"
+
+tags:
+  - name: Mc
+
+paths:
+  /mc/api/v1/buckets:
+    get:
+      operationId: getV1Buckets
+      summary: GET buckets
+      description: Endpoint documented on page 657 of All Platform REST APIs.
+      tags: [Mc]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    post:
+      operationId: postV1Buckets
+      summary: POST buckets
+      description: Endpoint documented on page 657 of All Platform REST APIs.
+      tags: [Mc]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /mc/api/v1/buckets/main-bucket:
+    delete:
+      operationId: deleteBucketsMainBucket
+      summary: DELETE main-bucket
+      description: Endpoint documented on page 658 of All Platform REST APIs.
+      tags: [Mc]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /mc/api/v1/buckets/{identifier}/report:
+    get:
+      operationId: getBucketsReport
+      summary: GET report
+      description: Endpoint documented on page 659 of All Platform REST APIs.
+      tags: [Mc]
+      parameters:
+        - name: identifier
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /mc/api/v1/buckets/{name}:
+    delete:
+      operationId: deleteV1Buckets
+      summary: DELETE {name}
+      description: Endpoint documented on page 658 of All Platform REST APIs.
+      tags: [Mc]
+      parameters:
+        - name: name
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /mc/api/v1/buckets/{name}/acquire:
+    post:
+      operationId: postBucketsAcquire
+      summary: POST acquire
+      description: Endpoint documented on page 660 of All Platform REST APIs.
+      tags: [Mc]
+      parameters:
+        - name: name
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /mc/api/v1/buckets/{name}/deploy:
+    post:
+      operationId: postBucketsDeploy
+      summary: POST deploy
+      description: Endpoint documented on page 660 of All Platform REST APIs.
+      tags: [Mc]
+      parameters:
+        - name: name
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /mc/api/v1/buckets/{name}/release:
+    post:
+      operationId: postBucketsRelease
+      summary: POST release
+      description: Endpoint documented on page 661 of All Platform REST APIs.
+      tags: [Mc]
+      parameters:
+        - name: name
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /mc/api/v1/federation:
+    get:
+      operationId: getV1Federation
+      summary: GET federation
+      description: Endpoint documented on page 662 of All Platform REST APIs.
+      tags: [Mc]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /mc/api/v1/federation/:
+    put:
+      operationId: putV1Federation
+      summary: PUT federation
+      description: Endpoint documented on page 663 of All Platform REST APIs.
+      tags: [Mc]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /mc/api/v1/federation/JPD-1:
+    get:
+      operationId: getFederationJpd1
+      summary: GET JPD-1
+      description: Endpoint documented on page 662 of All Platform REST APIs.
+      tags: [Mc]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /mc/api/v1/federation/candidates:
+    get:
+      operationId: getFederationCandidates
+      summary: GET candidates
+      description: Endpoint documented on page 663 of All Platform REST APIs.
+      tags: [Mc]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /mc/api/v1/federation/{jpId}:
+    get:
+      operationId: getV1FederationByJpId
+      summary: GET {jpId}
+      description: Endpoint documented on page 661 of All Platform REST APIs.
+      tags: [Mc]
+      parameters:
+        - name: jpId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    put:
+      operationId: putV1FederationByJpId
+      summary: PUT {jpId}
+      description: Endpoint documented on page 662 of All Platform REST APIs.
+      tags: [Mc]
+      parameters:
+        - name: jpId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /mc/api/v1/jpds:
+    get:
+      operationId: getV1Jpds
+      summary: GET jpds
+      description: Endpoint documented on page 655 of All Platform REST APIs.
+      tags: [Mc]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    post:
+      operationId: postV1Jpds
+      summary: POST jpds
+      description: Endpoint documented on page 653 of All Platform REST APIs.
+      tags: [Mc]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /mc/api/v1/jpds/JPD-1:
+    get:
+      operationId: getJpdsJpd1
+      summary: GET JPD-1
+      description: Endpoint documented on page 655 of All Platform REST APIs.
+      tags: [Mc]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /mc/api/v1/jpds/JPD-3:
+    put:
+      operationId: putJpdsJpd3
+      summary: PUT JPD-3
+      description: Endpoint documented on page 654 of All Platform REST APIs.
+      tags: [Mc]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /mc/api/v1/jpds/JPD-321:
+    delete:
+      operationId: deleteJpdsJpd321
+      summary: DELETE JPD-321
+      description: Endpoint documented on page 656 of All Platform REST APIs.
+      tags: [Mc]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /mc/api/v1/jpds/{id}:
+    delete:
+      operationId: deleteV1Jpds
+      summary: DELETE {id}
+      description: Endpoint documented on page 656 of All Platform REST APIs.
+      tags: [Mc]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    get:
+      operationId: getV1JpdsById
+      summary: GET {id}
+      description: Endpoint documented on page 655 of All Platform REST APIs.
+      tags: [Mc]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    put:
+      operationId: putV1Jpds
+      summary: PUT {id}
+      description: Endpoint documented on page 654 of All Platform REST APIs.
+      tags: [Mc]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /mc/api/v1/system/backup/export:
+    put:
+      operationId: putBackupExport
+      summary: PUT export
+      description: Endpoint documented on page 664 of All Platform REST APIs.
+      tags: [Mc]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /mc/api/v1/system/backup/import:
+    put:
+      operationId: putBackupImport
+      summary: PUT import
+      description: Endpoint documented on page 664 of All Platform REST APIs.
+      tags: [Mc]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /mc/api/v1/system/ping:
+    get:
+      operationId: getSystemPing
+      summary: GET ping
+      description: Endpoint documented on page 664 of All Platform REST APIs.
+      tags: [Mc]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied

@@ -1,0 +1,330 @@
+openapi: 3.0.3
+info:
+  title: JFrog Artifactory Artifacts REST APIs
+  description: REST APIs for artifactory artifacts. Generated from All Platform REST APIs documentation.
+  version: 1.0.0
+
+servers:
+  - url: "{protocol}://{host}:{port}"
+    variables:
+      protocol:
+        default: https
+        enum: [http, https]
+      host:
+        default: localhost
+      port:
+        default: "8082"
+
+tags:
+  - name: Artifactory Artifacts
+
+paths:
+  /artifactory/api/cran/{repoKey}/move-archives:
+    get:
+      operationId: getCranMoveArchives
+      summary: GET move-archives
+      description: Endpoint documented on page 429 of All Platform REST APIs.
+      tags: [Artifactory Artifacts]
+      parameters:
+        - name: repoKey
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/docker/docker-local/v2/_catalog:
+    get:
+      operationId: getV2CatalogDockerLocal
+      summary: GET _catalog
+      description: Endpoint documented on page 381 of All Platform REST APIs.
+      tags: [Artifactory Artifacts]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/docker/{repo-key}/v2/_catalog:
+    get:
+      operationId: getV2CatalogByRepoKey
+      summary: GET _catalog
+      description: Endpoint documented on page 381 of All Platform REST APIs.
+      tags: [Artifactory Artifacts]
+      parameters:
+        - name: repo-key
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/docker/{repo-key}/v2/{image}:
+    get:
+      operationId: getDockerV2
+      summary: GET image
+      description: Endpoint documented on page 381 of All Platform REST APIs.
+      tags: [Artifactory Artifacts]
+      parameters:
+        - name: repo-key
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: image
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/vcs/downloadBranch/{repoKey}/{userOrg}/{repo}/{branch-name}:
+    get:
+      operationId: getVcsDownloadbranch
+      summary: GET {branch-name}
+      description: Endpoint documented on page 434 of All Platform REST APIs.
+      tags: [Artifactory Artifacts]
+      parameters:
+        - name: repoKey
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: userOrg
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: repo
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: branch-name
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/vcs/downloadBranchFile/{repoKey}/{userOrg}/{repo}/{branch-name}!{file-path}:
+    get:
+      operationId: getVcsDownloadbranchfile
+      summary: GET {branch-name}!{file-path}
+      description: Endpoint documented on page 435 of All Platform REST APIs.
+      tags: [Artifactory Artifacts]
+      parameters:
+        - name: repoKey
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: userOrg
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: repo
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: branch-name
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: file-path
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/vcs/downloadCommit/{repoKey}/{userOrg}/{repo}/{commitId}:
+    get:
+      operationId: getVcsDownloadcommit
+      summary: GET {commitId}
+      description: Endpoint documented on page 435 of All Platform REST APIs.
+      tags: [Artifactory Artifacts]
+      parameters:
+        - name: repoKey
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: userOrg
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: repo
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: commitId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/vcs/downloadRelease/{repoKey}/{userOrg}/{repo}/{release-name}:
+    get:
+      operationId: getVcsDownloadrelease
+      summary: GET {release-name}
+      description: Endpoint documented on page 435 of All Platform REST APIs.
+      tags: [Artifactory Artifacts]
+      parameters:
+        - name: repoKey
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: userOrg
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: repo
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: release-name
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/vcs/downloadTag/{repoKey}/{userOrg}/{repo}/{tag-name}:
+    get:
+      operationId: getVcsDownloadtag
+      summary: GET {tag-name}
+      description: Endpoint documented on page 434 of All Platform REST APIs.
+      tags: [Artifactory Artifacts]
+      parameters:
+        - name: repoKey
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: userOrg
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: repo
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: tag-name
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/vcs/downloadTagFile/{repoKey}/{userOrg}/{repo}/{tag-name}!{file-path}:
+    get:
+      operationId: getVcsDownloadtagfile
+      summary: GET {tag-name}!{file-path}
+      description: Endpoint documented on page 434 of All Platform REST APIs.
+      tags: [Artifactory Artifacts]
+      parameters:
+        - name: repoKey
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: userOrg
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: repo
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: tag-name
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: file-path
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied

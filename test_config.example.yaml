@@ -1,0 +1,54 @@
+# Copy to test_config.yaml and fill in values from your JFrog instance.
+# Values are used as path parameter placeholders during smoke tests.
+
+# --- REPOSITORIES ---
+# A local repository key (e.g. generic, maven, npm)
+repo_key: "api-test-local"
+# A remote repository key (if you have one)
+remote_repo_key: "npmjs-remote"
+# Repository for package-type-specific tests (alpine, bower, cargo, etc.)
+repo_name: "my-repo-local"
+
+# --- ARTIFACTS ---
+# Path to an existing artifact (e.g. "folder/subfolder/file.jar")
+artifact_path: "path/to/artifact"
+item_path: "path/to/artifact"
+# Full path including filename
+file_path: "path/to/file.txt"
+
+# --- PACKAGES ---
+# Package name (npm, maven, pypi, etc.)
+package_name: "my-package"
+# Package version
+package_version: "1.0.0"
+# Maven-style: groupId:artifactId
+maven_coords: "com.example:my-artifact:1.0.0"
+
+# --- RELEASE BUNDLES ---
+release_bundle_name: "my-release-bundle"
+release_bundle_version: "1.0.0"
+
+# --- BUILDS ---
+build_name: "my-build"
+build_number: "1"
+
+# --- ACCESS / IDENTITY ---
+# Username (must exist)
+username: "admin"
+# Permission target name
+permission_target_name: "default"
+# Group name
+group_name: "readers"
+
+# --- POLICIES ---
+policy_key: "my-policy"
+policy_id: "policy-123"
+
+# --- PROJECTS ---
+project_key: "my-project"
+
+# --- OTHER ---
+# Worker key (for worker API)
+worker_key: "default"
+# Distribution key/alias
+alias_name: "my-alias"

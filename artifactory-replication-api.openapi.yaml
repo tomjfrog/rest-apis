@@ -1,0 +1,36 @@
+openapi: 3.0.3
+info:
+  title: JFrog Artifactory Replication REST APIs
+  description: REST APIs for artifactory replication. Generated from All Platform REST APIs documentation.
+  version: 1.0.0
+
+servers:
+  - url: "{protocol}://{host}:{port}"
+    variables:
+      protocol:
+        default: https
+        enum: [http, https]
+      host:
+        default: localhost
+      port:
+        default: "8082"
+
+tags:
+  - name: Artifactory Replication
+
+paths:
+  /artifactory/api/replication/libs-release-local/com/acme:
+    post:
+      operationId: postComAcme
+      summary: POST acme
+      description: Endpoint documented on page 124 of All Platform REST APIs.
+      tags: [Artifactory Replication]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied

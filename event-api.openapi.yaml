@@ -1,0 +1,141 @@
+openapi: 3.0.3
+info:
+  title: JFrog Event REST APIs
+  description: REST APIs for event. Generated from All Platform REST APIs documentation.
+  version: 1.0.0
+
+servers:
+  - url: "{protocol}://{host}:{port}"
+    variables:
+      protocol:
+        default: https
+        enum: [http, https]
+      host:
+        default: localhost
+      port:
+        default: "8082"
+
+tags:
+  - name: Event
+
+paths:
+  /event/api/v1/subscriptions:
+    get:
+      operationId: getV1Subscriptions
+      summary: GET subscriptions
+      description: Endpoint documented on page 611 of All Platform REST APIs.
+      tags: [Event]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    post:
+      operationId: postV1Subscriptions
+      summary: POST subscriptions
+      description: Endpoint documented on page 613 of All Platform REST APIs.
+      tags: [Event]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /event/api/v1/subscriptions/test:
+    post:
+      operationId: postSubscriptionsTest
+      summary: POST test
+      description: Endpoint documented on page 619 of All Platform REST APIs.
+      tags: [Event]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /event/api/v1/subscriptions/{key}:
+    delete:
+      operationId: deleteV1Subscriptions
+      summary: DELETE {key}
+      description: Endpoint documented on page 618 of All Platform REST APIs.
+      tags: [Event]
+      parameters:
+        - name: key
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    get:
+      operationId: getV1SubscriptionsByKey
+      summary: GET {key}
+      description: Endpoint documented on page 617 of All Platform REST APIs.
+      tags: [Event]
+      parameters:
+        - name: key
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    put:
+      operationId: putV1Subscriptions
+      summary: PUT {key}
+      description: Endpoint documented on page 618 of All Platform REST APIs.
+      tags: [Event]
+      parameters:
+        - name: key
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /event/api/v1/troubleshooting:
+    get:
+      operationId: getV1Troubleshooting
+      summary: GET troubleshooting
+      description: Endpoint documented on page 620 of All Platform REST APIs.
+      tags: [Event]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied

@@ -1,0 +1,106 @@
+openapi: 3.0.3
+info:
+  title: JFrog Artifactory Storage REST APIs
+  description: REST APIs for artifactory storage. Generated from All Platform REST APIs documentation.
+  version: 1.0.0
+
+servers:
+  - url: "{protocol}://{host}:{port}"
+    variables:
+      protocol:
+        default: https
+        enum: [http, https]
+      host:
+        default: localhost
+      port:
+        default: "8082"
+
+tags:
+  - name: Artifactory Storage
+
+paths:
+  /artifactory/api/metadata/libs-release-local/org/acme:
+    patch:
+      operationId: patchOrgAcme
+      summary: PATCH acme
+      description: Endpoint documented on page 138 of All Platform REST APIs.
+      tags: [Artifactory Storage]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/metadata_server/reindex:
+    post:
+      operationId: postMetadataServerReindex
+      summary: POST reindex
+      description: Endpoint documented on page 672 of All Platform REST APIs.
+      tags: [Artifactory Storage]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/storage/libs-release-local/ch/qos/logback/logback-classic/0.9.9:
+    delete:
+      operationId: deleteLogbackClassic0.9.9
+      summary: DELETE 0.9.9
+      description: Endpoint documented on page 138 of All Platform REST APIs.
+      tags: [Artifactory Storage]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    put:
+      operationId: putLogbackClassic0.9.9
+      summary: PUT 0.9.9
+      description: Endpoint documented on page 137 of All Platform REST APIs.
+      tags: [Artifactory Storage]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/storage/{repoKey}{itemPath}:
+    delete:
+      operationId: deleteApiStorage
+      summary: DELETE {repoKey}{itemPath}
+      description: Endpoint documented on page 138 of All Platform REST APIs.
+      tags: [Artifactory Storage]
+      parameters:
+        - name: repoKey
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: itemPath
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied

@@ -1,0 +1,131 @@
+openapi: 3.0.3
+info:
+  title: JFrog Access Permissions REST APIs
+  description: REST APIs for access permissions. Generated from All Platform REST APIs documentation.
+  version: 1.0.0
+
+servers:
+  - url: "{protocol}://{host}:{port}"
+    variables:
+      protocol:
+        default: https
+        enum: [http, https]
+      host:
+        default: localhost
+      port:
+        default: "8082"
+
+tags:
+  - name: Access Permissions
+
+paths:
+  /access/api/v2/permissions:
+    get:
+      operationId: getV2Permissions
+      summary: GET permissions
+      description: Endpoint documented on page 523 of All Platform REST APIs.
+      tags: [Access Permissions]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    post:
+      operationId: postV2Permissions
+      summary: POST permissions
+      description: Endpoint documented on page 522 of All Platform REST APIs.
+      tags: [Access Permissions]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /access/api/v2/permissions/{permissionTargetName}:
+    delete:
+      operationId: deleteV2PermissionsByName
+      summary: DELETE {permissionTargetName}
+      description: Endpoint documented on page 525 of All Platform REST APIs.
+      tags: [Access Permissions]
+      parameters:
+        - name: permissionTargetName
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    get:
+      operationId: getV2PermissionsByName
+      summary: GET {permissionTargetName}
+      description: Endpoint documented on page 524 of All Platform REST APIs.
+      tags: [Access Permissions]
+      parameters:
+        - name: permissionTargetName
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    patch:
+      operationId: patchV2PermissionsByName
+      summary: PATCH {permissionTargetName}
+      description: Endpoint documented on page 526 of All Platform REST APIs.
+      tags: [Access Permissions]
+      parameters:
+        - name: permissionTargetName
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    put:
+      operationId: putV2PermissionsByName
+      summary: PUT {permissionTargetName}
+      description: Endpoint documented on page 526 of All Platform REST APIs.
+      tags: [Access Permissions]
+      parameters:
+        - name: permissionTargetName
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied

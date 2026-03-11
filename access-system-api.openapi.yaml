@@ -1,0 +1,248 @@
+openapi: 3.0.3
+info:
+  title: JFrog Access System REST APIs
+  description: REST APIs for access system. Generated from All Platform REST APIs documentation.
+  version: 1.0.0
+
+servers:
+  - url: "{protocol}://{host}:{port}"
+    variables:
+      protocol:
+        default: https
+        enum: [http, https]
+      host:
+        default: localhost
+      port:
+        default: "8082"
+
+tags:
+  - name: Access System
+
+paths:
+  /access/api/v1/environments:
+    get:
+      operationId: getV1Environments
+      summary: GET environments
+      description: Endpoint documented on page 605 of All Platform REST APIs.
+      tags: [Access System]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    post:
+      operationId: postV1Environments
+      summary: POST environments
+      description: Endpoint documented on page 603 of All Platform REST APIs.
+      tags: [Access System]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /access/api/v1/environments/{environment_name}:
+    delete:
+      operationId: deleteV1Environments
+      summary: DELETE {environment_name}
+      description: Endpoint documented on page 605 of All Platform REST APIs.
+      tags: [Access System]
+      parameters:
+        - name: environment_name
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /access/api/v1/environments/{environment_name}/rename:
+    post:
+      operationId: postEnvironmentsRename
+      summary: POST rename
+      description: Endpoint documented on page 604 of All Platform REST APIs.
+      tags: [Access System]
+      parameters:
+        - name: environment_name
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /access/api/v1/system/backup/export:
+    post:
+      operationId: postBackupExport
+      summary: POST export
+      description: Endpoint documented on page 586 of All Platform REST APIs.
+      tags: [Access System]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /access/api/v1/system/backup/import:
+    post:
+      operationId: postBackupImport
+      summary: POST import
+      description: Endpoint documented on page 586 of All Platform REST APIs.
+      tags: [Access System]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /access/api/v1/system/federation:
+    get:
+      operationId: getSystemFederation
+      summary: GET federation
+      description: Endpoint documented on page 543 of All Platform REST APIs.
+      tags: [Access System]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    post:
+      operationId: postSystemFederation
+      summary: POST federation
+      description: Endpoint documented on page 544 of All Platform REST APIs.
+      tags: [Access System]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /access/api/v1/system/federation/validate_server:
+    post:
+      operationId: postFederationValidateServer
+      summary: POST validate_server
+      description: Endpoint documented on page 546 of All Platform REST APIs.
+      tags: [Access System]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /access/api/v1/system/federation/{federation_target_servername}/full_broadcast:
+    put:
+      operationId: putFederationFullBroadcast
+      summary: PUT full_broadcast
+      description: Endpoint documented on page 546 of All Platform REST APIs.
+      tags: [Access System]
+      parameters:
+        - name: federation_target_servername
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /access/api/v1/system/federation/{server_name}:
+    delete:
+      operationId: deleteSystemFederation
+      summary: DELETE {server_name}
+      description: Endpoint documented on page 545 of All Platform REST APIs.
+      tags: [Access System]
+      parameters:
+        - name: server_name
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    get:
+      operationId: getSystemFederationByServer
+      summary: GET {server_name}
+      description: Endpoint documented on page 544 of All Platform REST APIs.
+      tags: [Access System]
+      parameters:
+        - name: server_name
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    patch:
+      operationId: patchSystemFederation
+      summary: PATCH {server_name}
+      description: Endpoint documented on page 545 of All Platform REST APIs.
+      tags: [Access System]
+      parameters:
+        - name: server_name
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied

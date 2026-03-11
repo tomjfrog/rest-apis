@@ -1,0 +1,935 @@
+openapi: 3.0.3
+info:
+  title: JFrog Builds REST APIs
+  description: REST APIs for managing builds in JFrog Artifactory.
+  version: 1.0.0
+
+servers:
+  - url: "{protocol}://{host}:{port}/artifactory"
+    variables:
+      protocol:
+        default: https
+        enum: [http, https]
+      host:
+        default: localhost
+      port:
+        default: "8082"
+
+paths:
+  /api/build:
+    get:
+      operationId: getAllBuilds
+      summary: All Builds
+      description: >
+        Provides information on all builds.
+        Since version 2.2.0. Requires a privileged user (can be anonymous).
+        From version 6.6, requires read permission for the build or basic read.
+      tags: [Builds]
+      parameters:
+        - name: project
+          in: query
+          description: Limits the response to the builds contained in the specified project.
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Successfully retrieved all builds.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AllBuildsResponse"
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+
+    put:
+      operationId: uploadBuild
+      summary: Build Upload
+      description: >
+        Uploads a build by providing a buildinfo JSON file. All build modules
+        must have the build.name and build.number properties set as well as the
+        correct SHA1 and MD5 to be properly linked in the build info.
+        Requires a privileged user. From version 6.6, requires deploy permission
+        for the build, and delete permission for overriding existing build info artifacts.
+      tags: [Builds]
+      parameters:
+        - name: project
+          in: query
+          description: Limits the response to builds contained in the specified project.
+          required: false
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BuildInfo"
+      responses:
+        "204":
+          description: Build uploaded successfully.
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+
+  /api/build/{buildName}:
+    get:
+      operationId: getBuildRuns
+      summary: Build Runs
+      description: >
+        Provides information about the build runs for the given build name.
+        Since version 2.2.0. Requires a privileged user (can be anonymous).
+        From version 6.6, requires read permission for the build or basic read.
+      tags: [Builds]
+      parameters:
+        - $ref: "#/components/parameters/BuildNamePath"
+        - name: project
+          in: query
+          description: Limits the response to builds contained in the specified project.
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Successfully retrieved build runs.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BuildRunsResponse"
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+        "404":
+          description: Build not found
+
+    delete:
+      operationId: deleteBuildsLegacy
+      summary: Delete Builds (legacy)
+      description: >
+        Removes builds stored in Artifactory using query parameters.
+        Since version 2.3.0; artifact removal since 2.3.3.
+        Requires Artifactory Pro. From version 6.6, requires delete permission for the build.
+      tags: [Builds]
+      parameters:
+        - $ref: "#/components/parameters/BuildNamePath"
+        - name: buildNumbers
+          in: query
+          description: Comma-separated list of build numbers to delete.
+          required: false
+          schema:
+            type: string
+          example: "51,52,55"
+        - name: artifacts
+          in: query
+          description: Set to 1 to also delete build artifacts, 0 to keep them.
+          required: false
+          schema:
+            type: integer
+            enum: [0, 1]
+            default: 0
+        - name: deleteAll
+          in: query
+          description: Set to 1 to delete all build numbers for this build.
+          required: false
+          schema:
+            type: integer
+            enum: [0, 1]
+            default: 0
+      responses:
+        "200":
+          description: Builds deleted successfully.
+          content:
+            text/plain:
+              schema:
+                type: string
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+        "404":
+          description: Build not found
+
+  /api/build/{buildName}/{buildNumber}:
+    get:
+      operationId: getBuildInfo
+      summary: Build Info / Builds Diff
+      description: >
+        Returns information about the specified build. When the `diff` query
+        parameter is provided, compares the build's artifacts, dependencies, and
+        environment with an older build.
+        Since version 2.2.0 (Build Info) / 2.6.6 (Builds Diff).
+        Requires Artifactory Pro or JFrog Container Registry.
+        From version 6.6, requires read permission for the build.
+      tags: [Builds]
+      parameters:
+        - $ref: "#/components/parameters/BuildNamePath"
+        - $ref: "#/components/parameters/BuildNumberPath"
+        - name: started
+          in: query
+          description: >
+            The timestamp of when the build started.
+            Supported formats: yyyy-MM-dd'T'HH:mm:ss.SSSZ
+            or yyyy-MM-dd'T'HH:mm:ss.SSS+0000.
+          required: false
+          schema:
+            type: string
+            format: date-time
+        - name: diff
+          in: query
+          description: >
+            The number of an older build to compare contents with.
+            When provided, the response shows what has changed between the two builds
+            (new artifacts, removed dependencies, etc.).
+          required: false
+          schema:
+            type: string
+        - name: project
+          in: query
+          description: >
+            The project associated with the build. If not specified, the default
+            build-info repository is used.
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Successfully retrieved build info or diff.
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: "#/components/schemas/BuildInfoResponse"
+                  - $ref: "#/components/schemas/BuildsDiffResponse"
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+        "404":
+          description: Build not found
+
+  /api/build/append/{buildName}/{buildNumber}:
+    post:
+      operationId: appendBuild
+      summary: Build Append
+      description: >
+        Modifies an existing build by appending one or more new modules to it.
+        Requires Deploy and Delete permissions for the specified build.
+      tags: [Builds]
+      parameters:
+        - $ref: "#/components/parameters/BuildNamePath"
+        - $ref: "#/components/parameters/BuildNumberPath"
+        - name: started
+          in: query
+          description: >
+            The start date and time of the parent build that will receive the
+            module (ISO 8601 format).
+          required: false
+          schema:
+            type: string
+            format: date-time
+        - name: buildRepo
+          in: query
+          description: The repository key of the parent build.
+          required: false
+          schema:
+            type: string
+        - name: project
+          in: query
+          description: The project key of the parent build.
+          required: false
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: "#/components/schemas/BuildModule"
+      responses:
+        "204":
+          description: Appended successfully.
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+        "404":
+          description: Build-Info not found
+
+  /api/build/promote/{buildName}/{buildNumber}:
+    post:
+      operationId: promoteBuild
+      summary: Build Promotion
+      description: >
+        Change the status of a build, optionally moving or copying the build's
+        artifacts and its dependencies to a target repository and setting
+        properties on promoted artifacts. All artifacts from all scopes are
+        included by default while dependencies are not. Scopes are additive (or).
+        From version 5.7, the target repository can be a virtual repository.
+        Warning: Any evidence attached to the build is deleted after build promotion.
+        Since version 2.3.3. From version 6.6, requires Deploy permission for the build.
+      tags: [Builds]
+      parameters:
+        - $ref: "#/components/parameters/BuildNamePath"
+        - $ref: "#/components/parameters/BuildNumberPath"
+        - name: project
+          in: query
+          description: >
+            The name of the project that contains the build to be promoted.
+            If not defined, Artifactory uses the default build-info repo.
+          required: false
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BuildPromotionRequest"
+      responses:
+        "200":
+          description: Promotion completed (check messages for errors).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PromotionResult"
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+        "404":
+          description: Build not found
+
+  /api/docker/{repoKey}/v2/promote:
+    post:
+      operationId: promoteDockerImage
+      summary: Promote Docker Image
+      description: >
+        Promotes a Docker image from one repository to another. Supports local
+        and federated repositories. Also supports promoting Helm OCI images.
+        Since version 3.7. Requires JFrog Container Registry or Artifactory Pro.
+      tags: [Builds]
+      parameters:
+        - name: repoKey
+          in: path
+          required: true
+          description: The source repository key.
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DockerPromotionRequest"
+      responses:
+        "200":
+          description: Docker image promoted successfully.
+          content:
+            text/plain:
+              schema:
+                type: string
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+        "404":
+          description: Not Found
+
+  /api/build/delete:
+    post:
+      operationId: deleteBuilds
+      summary: Delete Builds
+      description: >
+        Removes builds stored in Artifactory. Useful for cleaning up old build
+        info data. Supports build numbers containing special characters.
+        Since version 6.13. Requires Artifactory Pro.
+        From version 6.6, requires delete permission for the build.
+      tags: [Builds]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DeleteBuildsRequest"
+      responses:
+        "200":
+          description: Builds deleted successfully.
+          content:
+            text/plain:
+              schema:
+                type: string
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+        "404":
+          description: Build not found
+
+  /api/build/rename/{buildName}:
+    post:
+      operationId: renameBuild
+      summary: Build Rename
+      description: >
+        Renames a build stored in Artifactory. Typically used to keep the build
+        info in sync with a renamed build on the CI server.
+        Since version 2.2.5. Requires Artifactory Pro.
+        From version 6.6, requires deploy and delete permission for the build.
+      tags: [Builds]
+      parameters:
+        - $ref: "#/components/parameters/BuildNamePath"
+        - name: to
+          in: query
+          required: true
+          description: The new name for the build.
+          schema:
+            type: string
+        - name: project
+          in: query
+          required: false
+          description: >
+            The name of the project associated with the build. Required if the
+            build is part of a project.
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Build rename started successfully.
+          content:
+            text/plain:
+              schema:
+                type: string
+              example: "Build renaming of 'myJobName' to 'myNewJobName' was successfully started."
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+        "404":
+          description: Build not found
+
+  /api/build/retention/{buildName}:
+    post:
+      operationId: controlBuildRetention
+      summary: Control Build Retention
+      description: >
+        Specifies retention parameters for build info. A promoted Build Info
+        cannot be deleted using this API. Starting from version 7.68.6, when
+        executing the Build Retention command with deleteBuildArtifacts set to
+        true, the build will be deleted but the build's artifacts might not be
+        deleted and remain in the repository.
+        Since version 5.2.1. From version 6.6, requires delete permission for the build.
+      tags: [Builds]
+      parameters:
+        - $ref: "#/components/parameters/BuildNamePath"
+        - name: async
+          in: query
+          required: false
+          description: >
+            Controls whether the operation is asynchronous. When true, returns a
+            response immediately and the operation proceeds in the background.
+            When false, waits for the operation to complete before responding
+            (unless build.retention.always.async is set to true).
+          schema:
+            type: boolean
+            default: false
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BuildRetentionRequest"
+      responses:
+        "200":
+          description: Build retention applied successfully.
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+        "404":
+          description: Build not found
+
+components:
+  parameters:
+    BuildNamePath:
+      name: buildName
+      in: path
+      required: true
+      description: The name of the build.
+      schema:
+        type: string
+
+    BuildNumberPath:
+      name: buildNumber
+      in: path
+      required: true
+      description: The number of the build.
+      schema:
+        type: string
+
+  schemas:
+    # --- Response schemas ---
+
+    AllBuildsResponse:
+      type: object
+      properties:
+        uri:
+          type: string
+          format: uri
+          example: "http://localhost:8081/artifactory/api/build"
+        builds:
+          type: array
+          items:
+            type: object
+            properties:
+              uri:
+                type: string
+                example: "/my-build"
+              lastStarted:
+                type: string
+                format: date-time
+
+    BuildRunsResponse:
+      type: object
+      properties:
+        uri:
+          type: string
+          format: uri
+          example: "http://localhost:8081/artifactory/api/build/my-build"
+        buildsNumbers:
+          type: array
+          items:
+            type: object
+            properties:
+              uri:
+                type: string
+                example: "/51"
+              started:
+                type: string
+                format: date-time
+
+    BuildInfoResponse:
+      type: object
+      properties:
+        uri:
+          type: string
+          format: uri
+        buildInfo:
+          $ref: "#/components/schemas/BuildInfo"
+
+    BuildsDiffResponse:
+      type: object
+      properties:
+        artifacts:
+          $ref: "#/components/schemas/DiffSection"
+        dependencies:
+          $ref: "#/components/schemas/DiffSection"
+        properties:
+          $ref: "#/components/schemas/DiffSection"
+
+    DiffSection:
+      type: object
+      properties:
+        updated:
+          type: array
+          items: {}
+        unchanged:
+          type: array
+          items: {}
+        removed:
+          type: array
+          items: {}
+        new:
+          type: array
+          items: {}
+
+    PromotionResult:
+      type: object
+      properties:
+        messages:
+          type: array
+          items:
+            type: object
+            properties:
+              level:
+                type: string
+                enum: [info, warning, error]
+              message:
+                type: string
+
+    # --- Request schemas ---
+
+    BuildInfo:
+      type: object
+      required:
+        - version
+        - name
+        - number
+        - started
+      properties:
+        properties:
+          type: object
+          description: >
+            Environment variables and properties collected from the CI server.
+            The "buildInfo.env." prefix is added to environment variables.
+          additionalProperties:
+            type: string
+        version:
+          type: string
+          description: Build Info schema version.
+          example: "1.0.1"
+        name:
+          type: string
+          description: Build name.
+          example: "My-build-name"
+        number:
+          type: string
+          description: Build number.
+          example: "28"
+        type:
+          type: string
+          description: Build type.
+          enum: [MAVEN, GRADLE, ANT, IVY, GENERIC]
+        buildAgent:
+          type: object
+          description: Build tool information.
+          properties:
+            name:
+              type: string
+              example: "Maven"
+            version:
+              type: string
+              example: "3.0.5"
+        agent:
+          type: object
+          description: CI Server information.
+          properties:
+            name:
+              type: string
+              example: "Jenkins"
+            version:
+              type: string
+              example: "1.554.2"
+        started:
+          type: string
+          format: date-time
+          description: "Build start time (yyyy-MM-dd'T'HH:mm:ss.SSSZ)."
+          example: "2014-09-30T12:00:19.893+0300"
+        durationMillis:
+          type: integer
+          format: int64
+          description: Build duration in milliseconds.
+        artifactoryPrincipal:
+          type: string
+          description: The Artifactory user used for deployment.
+        url:
+          type: string
+          format: uri
+          description: CI server URL.
+        vcs:
+          type: array
+          items:
+            type: object
+            properties:
+              revision:
+                type: string
+              message:
+                type: string
+              branch:
+                type: string
+              url:
+                type: string
+                format: uri
+        licenseControl:
+          type: object
+          properties:
+            runChecks:
+              type: boolean
+              description: Run automatic license scanning after build completes.
+            includePublishedArtifacts:
+              type: boolean
+              description: Run license checks on build artifacts in addition to dependencies.
+            autoDiscover:
+              type: boolean
+              description: Auto discover licenses.
+            scopesList:
+              type: string
+              description: Space-separated list of dependency scopes for license checks.
+            licenseViolationsRecipientsList:
+              type: string
+              description: Space-separated emails for license violation notifications.
+        buildRetention:
+          $ref: "#/components/schemas/BuildRetentionRequest"
+        modules:
+          type: array
+          items:
+            $ref: "#/components/schemas/BuildModule"
+        issues:
+          $ref: "#/components/schemas/BuildIssues"
+
+    BuildModule:
+      type: object
+      properties:
+        properties:
+          type: object
+          additionalProperties:
+            type: string
+        type:
+          type: string
+          description: Module type (e.g. maven).
+        id:
+          type: string
+          description: Module ID.
+          example: "org.jfrog.test:multi2:4.2-SNAPSHOT"
+        artifacts:
+          type: array
+          items:
+            $ref: "#/components/schemas/Artifact"
+        dependencies:
+          type: array
+          items:
+            $ref: "#/components/schemas/Dependency"
+
+    Artifact:
+      type: object
+      properties:
+        type:
+          type: string
+          example: "jar"
+        sha1:
+          type: string
+        sha256:
+          type: string
+        md5:
+          type: string
+        name:
+          type: string
+          example: "multi2-4.2-SNAPSHOT.jar"
+        originalDeploymentRepo:
+          type: string
+        path:
+          type: string
+
+    Dependency:
+      type: object
+      properties:
+        type:
+          type: string
+          example: "jar"
+        sha1:
+          type: string
+        sha256:
+          type: string
+        md5:
+          type: string
+        id:
+          type: string
+          example: "junit:junit:3.8.1"
+        scopes:
+          type: array
+          items:
+            type: string
+          example: ["compile"]
+        requestedBy:
+          type: array
+          items:
+            type: array
+            items:
+              type: string
+
+    BuildIssues:
+      type: object
+      properties:
+        tracker:
+          type: object
+          properties:
+            name:
+              type: string
+              example: "JIRA"
+            version:
+              type: string
+              example: "6.0.1"
+        aggregateBuildIssues:
+          type: boolean
+          description: Whether issues that already appeared in previous builds are aggregated.
+        aggregationBuildStatus:
+          type: string
+        affectedIssues:
+          type: array
+          items:
+            type: object
+            properties:
+              key:
+                type: string
+                example: "RTFACT-1234"
+              url:
+                type: string
+                format: uri
+              summary:
+                type: string
+              aggregated:
+                type: boolean
+                description: Whether this issue already appeared in previous builds.
+
+    BuildPromotionRequest:
+      type: object
+      required:
+        - ciUser
+        - timestamp
+        - dryRun
+        - copy
+        - artifacts
+        - dependencies
+        - failFast
+      properties:
+        status:
+          type: string
+          description: >
+            The new status of the build. If not defined for a move/copy, the
+            operation is performed but promotion is not tracked (when targetRepo
+            is defined) or ignored (when targetRepo is not defined).
+          example: "staged"
+        comment:
+          type: string
+          description: An optional comment describing the reason for the promotion.
+        ciUser:
+          type: string
+          description: The user that invoked promotion from the CI server.
+        timestamp:
+          type: string
+          format: date-time
+          description: "Time when the promotion command was received (ISO 8601: yyyy-MM-dd'T'HH:mm:ss.SSSZ)."
+        dryRun:
+          type: boolean
+          default: false
+          description: >
+            When true, performs a dry run without executing any operation.
+            Results are returned in a JSON file.
+        sourceRepo:
+          type: string
+          description: >
+            The source repository from which build contents will be copied or
+            moved. Resolved automatically if not defined.
+        targetRepo:
+          type: string
+          description: >
+            The target repository for the copy/move. Not needed if the promotion
+            involves a status change only.
+        copy:
+          type: boolean
+          default: false
+          description: "true: copies artifacts to targetRepo. false: moves them."
+        artifacts:
+          type: boolean
+          default: true
+          description: Whether to move/copy the build's artifacts.
+        dependencies:
+          type: boolean
+          default: false
+          description: Whether to move/copy the build's dependencies.
+        scopes:
+          type: array
+          items:
+            type: string
+          description: Dependency scopes to include (e.g. compile, runtime). Relevant when dependencies is true.
+        properties:
+          type: object
+          additionalProperties:
+            type: array
+            items:
+              type: string
+          description: Properties to attach to the build's artifacts.
+        failFast:
+          type: boolean
+          default: true
+          description: When true, fails and aborts the promotion operation upon receiving an error.
+
+    DockerPromotionRequest:
+      type: object
+      required:
+        - targetRepo
+        - dockerRepository
+      properties:
+        targetRepo:
+          type: string
+          description: The target repository for the move or copy.
+        dockerRepository:
+          type: string
+          description: The Docker image name to promote.
+          example: "jfrog/ubuntu"
+        targetDockerRepository:
+          type: string
+          description: >
+            An optional target Docker repository name. If null, uses the same
+            name as dockerRepository.
+        tag:
+          type: string
+          description: >
+            An optional tag name to promote. If null, the entire Docker
+            repository will be promoted. Available from v4.10.
+        targetTag:
+          type: string
+          description: >
+            An optional target tag to assign the image after promotion. If null,
+            uses the same tag.
+        copy:
+          type: boolean
+          default: false
+          description: Set to true to copy instead of move.
+
+    DeleteBuildsRequest:
+      type: object
+      required:
+        - buildName
+      properties:
+        project:
+          type: string
+          description: The project to which the build belongs. Defaults to the default project.
+        buildName:
+          type: string
+          description: The build name.
+        buildNumbers:
+          type: array
+          items:
+            type: string
+          description: The build numbers to delete. Can be omitted if deleteAll is true.
+        deleteArtifacts:
+          type: boolean
+          default: false
+          description: >
+            When true, deletes the artifacts associated with the builds in
+            addition to the metadata.
+        deleteAll:
+          type: boolean
+          default: false
+          description: >
+            When true, deletes all build numbers of the defined build.
+            When false, buildNumbers must be specified.
+
+    BuildRetentionRequest:
+      type: object
+      properties:
+        deleteBuildArtifacts:
+          type: boolean
+          description: Automatically remove build artifacts stored in Artifactory.
+        count:
+          type: integer
+          description: The maximum number of builds to store in Artifactory.
+          example: 100
+        minimumBuildDate:
+          type: integer
+          format: int64
+          description: "Earliest build date to store in Artifactory (epoch millis)."
+        buildNumbersNotToBeDiscarded:
+          type: array
+          items:
+            type: integer
+          description: List of build numbers that should not be removed from Artifactory.

@@ -1,0 +1,508 @@
+openapi: 3.0.3
+info:
+  title: JFrog Access Projects REST APIs
+  description: REST APIs for access projects. Generated from All Platform REST APIs documentation.
+  version: 1.0.0
+
+servers:
+  - url: "{protocol}://{host}:{port}"
+    variables:
+      protocol:
+        default: https
+        enum: [http, https]
+      host:
+        default: localhost
+      port:
+        default: "8082"
+
+tags:
+  - name: Access Projects
+
+paths:
+  /access/api/v1/ldap/groups:
+    get:
+      operationId: getLdapGroups
+      summary: GET groups
+      description: Endpoint documented on page 678 of All Platform REST APIs.
+      tags: [Access Projects]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    post:
+      operationId: postLdapGroups
+      summary: POST groups
+      description: Endpoint documented on page 678 of All Platform REST APIs.
+      tags: [Access Projects]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    put:
+      operationId: putLdapGroups
+      summary: PUT groups
+      description: Endpoint documented on page 679 of All Platform REST APIs.
+      tags: [Access Projects]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /access/api/v1/ldap/groups/{ldap_group_setting_name}:
+    delete:
+      operationId: deleteLdapGroups
+      summary: DELETE {ldap_group_setting_name}
+      description: Endpoint documented on page 680 of All Platform REST APIs.
+      tags: [Access Projects]
+      parameters:
+        - name: ldap_group_setting_name
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    get:
+      operationId: getLdapGroupsByName
+      summary: GET {ldap_group_setting_name}
+      description: Endpoint documented on page 679 of All Platform REST APIs.
+      tags: [Access Projects]
+      parameters:
+        - name: ldap_group_setting_name
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /access/api/v1/ldap/groups/{name}/refresh:
+    post:
+      operationId: postGroupsRefresh
+      summary: POST refresh
+      description: Endpoint documented on page 679 of All Platform REST APIs.
+      tags: [Access Projects]
+      parameters:
+        - name: name
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /access/api/v1/projects/{project_key}/environments:
+    get:
+      operationId: getProjectsEnvironments
+      summary: GET environments
+      description: Endpoint documented on page 608 of All Platform REST APIs.
+      tags: [Access Projects]
+      parameters:
+        - name: project_key
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    post:
+      operationId: postProjectsEnvironments
+      summary: POST environments
+      description: Endpoint documented on page 606 of All Platform REST APIs.
+      tags: [Access Projects]
+      parameters:
+        - name: project_key
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /access/api/v1/projects/{project_key}/environments/{environment_name}:
+    delete:
+      operationId: deleteProjectsEnvironments
+      summary: DELETE {environment_name}
+      description: Endpoint documented on page 608 of All Platform REST APIs.
+      tags: [Access Projects]
+      parameters:
+        - name: project_key
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: environment_name
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /access/api/v2/groups:
+    get:
+      operationId: getV2Groups
+      summary: GET groups
+      description: Endpoint documented on page 518 of All Platform REST APIs.
+      tags: [Access Projects]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    post:
+      operationId: postV2Groups
+      summary: POST groups
+      description: Endpoint documented on page 519 of All Platform REST APIs.
+      tags: [Access Projects]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /access/api/v2/groups/{name}:
+    delete:
+      operationId: deleteV2Groups
+      summary: DELETE {name}
+      description: Endpoint documented on page 521 of All Platform REST APIs.
+      tags: [Access Projects]
+      parameters:
+        - name: name
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    get:
+      operationId: getV2GroupsByName
+      summary: GET {name}
+      description: Endpoint documented on page 518 of All Platform REST APIs.
+      tags: [Access Projects]
+      parameters:
+        - name: name
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    patch:
+      operationId: patchV2Groups
+      summary: PATCH {name}
+      description: Endpoint documented on page 520 of All Platform REST APIs.
+      tags: [Access Projects]
+      parameters:
+        - name: name
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /access/api/v2/groups/{name}/members:
+    patch:
+      operationId: patchGroupsMembers
+      summary: PATCH members
+      description: Endpoint documented on page 521 of All Platform REST APIs.
+      tags: [Access Projects]
+      parameters:
+        - name: name
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /access/api/v2/users:
+    get:
+      operationId: getV2Users
+      summary: GET users
+      description: Endpoint documented on page 512 of All Platform REST APIs.
+      tags: [Access Projects]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    post:
+      operationId: postV2Users
+      summary: POST users
+      description: Endpoint documented on page 514 of All Platform REST APIs.
+      tags: [Access Projects]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /access/api/v2/users/expire_password_for_all_users:
+    post:
+      operationId: postUsersExpirePassword
+      summary: POST expire_password_for_all_users
+      description: Endpoint documented on page 517 of All Platform REST APIs.
+      tags: [Access Projects]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /access/api/v2/users/unexpire_password_for_all_users:
+    post:
+      operationId: postUsersUnexpirePassword
+      summary: POST unexpire_password_for_all_users
+      description: Endpoint documented on page 517 of All Platform REST APIs.
+      tags: [Access Projects]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /access/api/v2/users/{username}:
+    delete:
+      operationId: deleteV2Users
+      summary: DELETE {username}
+      description: Endpoint documented on page 515 of All Platform REST APIs.
+      tags: [Access Projects]
+      parameters:
+        - name: username
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    get:
+      operationId: getV2UsersByUsername
+      summary: GET {username}
+      description: Endpoint documented on page 511 of All Platform REST APIs.
+      tags: [Access Projects]
+      parameters:
+        - name: username
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    patch:
+      operationId: patchV2Users
+      summary: PATCH {username}
+      description: Endpoint documented on page 515 of All Platform REST APIs.
+      tags: [Access Projects]
+      parameters:
+        - name: username
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /access/api/v2/users/{username}/groups:
+    patch:
+      operationId: patchUsersGroups
+      summary: PATCH groups
+      description: Endpoint documented on page 516 of All Platform REST APIs.
+      tags: [Access Projects]
+      parameters:
+        - name: username
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /access/api/v2/users/{username}/password:
+    put:
+      operationId: putUsersPassword
+      summary: PUT password
+      description: Endpoint documented on page 516 of All Platform REST APIs.
+      tags: [Access Projects]
+      parameters:
+        - name: username
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /access/api/v2/users/{username}/password/expire:
+    post:
+      operationId: postPasswordExpire
+      summary: POST expire
+      description: Endpoint documented on page 517 of All Platform REST APIs.
+      tags: [Access Projects]
+      parameters:
+        - name: username
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /access/api/v2/users/{username}/unlock:
+    post:
+      operationId: postUsersUnlock
+      summary: POST unlock
+      description: Endpoint documented on page 517 of All Platform REST APIs.
+      tags: [Access Projects]
+      parameters:
+        - name: username
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied

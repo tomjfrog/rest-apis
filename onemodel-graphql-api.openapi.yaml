@@ -1,0 +1,36 @@
+openapi: 3.0.3
+info:
+  title: JFrog Onemodel Graphql REST APIs
+  description: REST APIs for onemodel graphql. Generated from All Platform REST APIs documentation.
+  version: 1.0.0
+
+servers:
+  - url: "{protocol}://{host}:{port}"
+    variables:
+      protocol:
+        default: https
+        enum: [http, https]
+      host:
+        default: localhost
+      port:
+        default: "8082"
+
+tags:
+  - name: Onemodel Graphql
+
+paths:
+  /onemodel/api/v1/graphql:
+    post:
+      operationId: postV1Graphql
+      summary: POST graphql
+      description: Endpoint documented on page 182 of All Platform REST APIs.
+      tags: [Onemodel Graphql]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied

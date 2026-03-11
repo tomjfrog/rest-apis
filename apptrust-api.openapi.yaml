@@ -1,0 +1,1405 @@
+openapi: 3.0.3
+info:
+  title: JFrog AppTrust REST APIs
+  description: REST APIs for JFrog AppTrust including applications, versions, packages, unified policy, access stages, templates, evaluations, and rules.
+  version: 1.0.0
+
+servers:
+  - url: "{protocol}://{host}:{port}"
+    variables:
+      protocol:
+        default: https
+        enum: [http, https]
+      host:
+        default: localhost
+      port:
+        default: "8082"
+
+tags:
+  - name: Applications
+    description: APIs for managing AppTrust applications.
+  - name: Application Versions
+    description: APIs for managing application versions.
+  - name: Bound Packages
+    description: APIs for managing packages bound to applications.
+  - name: Activity Log
+    description: APIs for retrieving activity log.
+  - name: Unified Policy
+    description: APIs for managing unified policies.
+  - name: Access Stages
+    description: APIs for managing access stages and lifecycle.
+  - name: Templates
+    description: APIs for managing policy templates.
+  - name: Evaluations
+    description: APIs for retrieving policy evaluations.
+  - name: Rules
+    description: APIs for managing policy rules.
+
+paths:
+  # ─── Applications ─────────────────────────────────────────────────────
+
+  /apptrust/api/v1/applications:
+    post:
+      operationId: createApplication
+      summary: Create Application
+      description: Creates a new AppTrust application.
+      tags: [Applications]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ApplicationRequest"
+      responses:
+        "200":
+          description: Application created successfully.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Application"
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+
+    get:
+      operationId: listApplications
+      summary: List Applications
+      description: Returns a list of all AppTrust applications.
+      tags: [Applications]
+      responses:
+        "200":
+          description: Successfully retrieved applications.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApplicationList"
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+
+  /apptrust/api/v1/applications/{application_key}:
+    get:
+      operationId: getApplication
+      summary: Get Application
+      description: Returns the application with the specified key.
+      tags: [Applications]
+      parameters:
+        - $ref: "#/components/parameters/ApplicationKeyPath"
+      responses:
+        "200":
+          description: Successfully retrieved application.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Application"
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+        "404":
+          description: Application not found
+
+    patch:
+      operationId: updateApplication
+      summary: Update Application
+      description: Updates the application with the specified key.
+      tags: [Applications]
+      parameters:
+        - $ref: "#/components/parameters/ApplicationKeyPath"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ApplicationRequest"
+      responses:
+        "200":
+          description: Application updated successfully.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Application"
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+        "404":
+          description: Application not found
+
+    delete:
+      operationId: deleteApplication
+      summary: Delete Application
+      description: Deletes the application with the specified key.
+      tags: [Applications]
+      parameters:
+        - $ref: "#/components/parameters/ApplicationKeyPath"
+      responses:
+        "204":
+          description: Application deleted successfully.
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+        "404":
+          description: Application not found
+
+  # ─── Application Versions ─────────────────────────────────────────────
+
+  /apptrust/api/v1/applications/{application_key}/versions:
+    post:
+      operationId: createApplicationVersion
+      summary: Create Application Version
+      description: Creates a new version for the specified application.
+      tags: [Application Versions]
+      parameters:
+        - $ref: "#/components/parameters/ApplicationKeyPath"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/VersionRequest"
+      responses:
+        "200":
+          description: Version created successfully.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Version"
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+        "404":
+          description: Application not found
+
+    get:
+      operationId: listApplicationVersions
+      summary: List Application Versions
+      description: Returns a list of versions for the specified application.
+      tags: [Application Versions]
+      parameters:
+        - $ref: "#/components/parameters/ApplicationKeyPath"
+      responses:
+        "200":
+          description: Successfully retrieved versions.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/VersionList"
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+        "404":
+          description: Application not found
+
+  /apptrust/api/v1/applications/{application_key}/versions/{version}:
+    patch:
+      operationId: updateApplicationVersion
+      summary: Update Application Version
+      description: Updates the specified application version.
+      tags: [Application Versions]
+      parameters:
+        - $ref: "#/components/parameters/ApplicationKeyPath"
+        - $ref: "#/components/parameters/VersionPath"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/VersionRequest"
+      responses:
+        "200":
+          description: Version updated successfully.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Version"
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+        "404":
+          description: Version not found
+
+    delete:
+      operationId: deleteApplicationVersion
+      summary: Delete Application Version
+      description: Deletes the specified application version.
+      tags: [Application Versions]
+      parameters:
+        - $ref: "#/components/parameters/ApplicationKeyPath"
+        - $ref: "#/components/parameters/VersionPath"
+      responses:
+        "204":
+          description: Version deleted successfully.
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+        "404":
+          description: Version not found
+
+  /apptrust/api/v1/applications/{application_key}/versions/{version}/content:
+    get:
+      operationId: getVersionContent
+      summary: Get Version Content
+      description: Returns the content of the specified version.
+      tags: [Application Versions]
+      parameters:
+        - $ref: "#/components/parameters/ApplicationKeyPath"
+        - $ref: "#/components/parameters/VersionPath"
+      responses:
+        "200":
+          description: Successfully retrieved version content.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/VersionContent"
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+        "404":
+          description: Version not found
+
+  /apptrust/api/v1/applications/{application_key}/versions/{version}/promote:
+    post:
+      operationId: promoteVersion
+      summary: Promote Version
+      description: Promotes the specified application version.
+      tags: [Application Versions]
+      parameters:
+        - $ref: "#/components/parameters/ApplicationKeyPath"
+        - $ref: "#/components/parameters/VersionPath"
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PromotionRequest"
+      responses:
+        "200":
+          description: Version promoted successfully.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PromotionResult"
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+        "404":
+          description: Version not found
+
+  /apptrust/api/v1/applications/{application_key}/versions/{version}/release:
+    post:
+      operationId: releaseVersion
+      summary: Release Version
+      description: Releases the specified application version.
+      tags: [Application Versions]
+      parameters:
+        - $ref: "#/components/parameters/ApplicationKeyPath"
+        - $ref: "#/components/parameters/VersionPath"
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ReleaseRequest"
+      responses:
+        "200":
+          description: Version released successfully.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReleaseResult"
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+        "404":
+          description: Version not found
+
+  /apptrust/api/v1/applications/{application_key}/versions/{version}/rollback:
+    post:
+      operationId: rollbackVersion
+      summary: Rollback Version
+      description: Rolls back the specified application version.
+      tags: [Application Versions]
+      parameters:
+        - $ref: "#/components/parameters/ApplicationKeyPath"
+        - $ref: "#/components/parameters/VersionPath"
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RollbackRequest"
+      responses:
+        "200":
+          description: Version rolled back successfully.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RollbackResult"
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+        "404":
+          description: Version not found
+
+  /apptrust/api/v1/applications/{application_key}/versions/{version}/promotions:
+    get:
+      operationId: listPromotions
+      summary: List Promotions
+      description: Returns a list of promotions for the specified version.
+      tags: [Application Versions]
+      parameters:
+        - $ref: "#/components/parameters/ApplicationKeyPath"
+        - $ref: "#/components/parameters/VersionPath"
+      responses:
+        "200":
+          description: Successfully retrieved promotions.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PromotionList"
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+        "404":
+          description: Version not found
+
+    delete:
+      operationId: deletePromotions
+      summary: Delete Promotions
+      description: Deletes promotions for the specified version.
+      tags: [Application Versions]
+      parameters:
+        - $ref: "#/components/parameters/ApplicationKeyPath"
+        - $ref: "#/components/parameters/VersionPath"
+        - name: promotionId
+          in: query
+          required: false
+          description: Optional promotion ID to delete a specific promotion.
+          schema:
+            type: string
+      responses:
+        "204":
+          description: Promotions deleted successfully.
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+        "404":
+          description: Version or promotion not found
+
+  # ─── Bound Packages ───────────────────────────────────────────────────
+
+  /apptrust/api/v1/applications/{application_key}/packages:
+    post:
+      operationId: addBoundPackage
+      summary: Add Bound Package
+      description: Adds a package to the specified application.
+      tags: [Bound Packages]
+      parameters:
+        - $ref: "#/components/parameters/ApplicationKeyPath"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BoundPackageRequest"
+      responses:
+        "200":
+          description: Package added successfully.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BoundPackage"
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+        "404":
+          description: Application not found
+
+    get:
+      operationId: listBoundPackages
+      summary: List Bound Packages
+      description: Returns a list of packages bound to the specified application.
+      tags: [Bound Packages]
+      parameters:
+        - $ref: "#/components/parameters/ApplicationKeyPath"
+      responses:
+        "200":
+          description: Successfully retrieved bound packages.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BoundPackageList"
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+        "404":
+          description: Application not found
+
+  /apptrust/api/v1/applications/{application_key}/packages/{type}/{name}:
+    get:
+      operationId: getBoundPackage
+      summary: Get Bound Package
+      description: Returns the package with the specified type and name.
+      tags: [Bound Packages]
+      parameters:
+        - $ref: "#/components/parameters/ApplicationKeyPath"
+        - $ref: "#/components/parameters/PackageTypePath"
+        - $ref: "#/components/parameters/PackageNamePath"
+      responses:
+        "200":
+          description: Successfully retrieved package.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BoundPackage"
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+        "404":
+          description: Package not found
+
+  /apptrust/api/v1/applications/{application_key}/packages/{type}/{name}/{version}:
+    delete:
+      operationId: deleteBoundPackage
+      summary: Delete Bound Package
+      description: Deletes the package with the specified type, name, and version.
+      tags: [Bound Packages]
+      parameters:
+        - $ref: "#/components/parameters/ApplicationKeyPath"
+        - $ref: "#/components/parameters/PackageTypePath"
+        - $ref: "#/components/parameters/PackageNamePath"
+        - name: version
+          in: path
+          required: true
+          description: The package version.
+          schema:
+            type: string
+      responses:
+        "204":
+          description: Package deleted successfully.
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+        "404":
+          description: Package not found
+
+  # ─── Activity Log ─────────────────────────────────────────────────────
+
+  /apptrust/api/v1/activity/log:
+    get:
+      operationId: getActivityLog
+      summary: Get Activity Log
+      description: Returns the AppTrust activity log.
+      tags: [Activity Log]
+      parameters:
+        - name: from
+          in: query
+          required: false
+          description: Start timestamp for filtering.
+          schema:
+            type: string
+            format: date-time
+        - name: to
+          in: query
+          required: false
+          description: End timestamp for filtering.
+          schema:
+            type: string
+            format: date-time
+        - name: limit
+          in: query
+          required: false
+          description: Maximum number of entries to return.
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Successfully retrieved activity log.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ActivityLog"
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+
+  # ─── Unified Policy ───────────────────────────────────────────────────
+
+  /unifiedpolicy/api/v1/policies:
+    post:
+      operationId: createPolicy
+      summary: Create Policy
+      description: Creates a new unified policy.
+      tags: [Unified Policy]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PolicyRequest"
+      responses:
+        "200":
+          description: Policy created successfully.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Policy"
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+
+    get:
+      operationId: listPolicies
+      summary: List Policies
+      description: Returns a list of all unified policies.
+      tags: [Unified Policy]
+      responses:
+        "200":
+          description: Successfully retrieved policies.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PolicyList"
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+
+  /unifiedpolicy/api/v1/policies/{policyId}:
+    get:
+      operationId: getPolicy
+      summary: Get Policy
+      description: Returns the policy with the specified ID.
+      tags: [Unified Policy]
+      parameters:
+        - $ref: "#/components/parameters/PolicyIdPath"
+      responses:
+        "200":
+          description: Successfully retrieved policy.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Policy"
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+        "404":
+          description: Policy not found
+
+    put:
+      operationId: updatePolicy
+      summary: Update Policy
+      description: Updates the policy with the specified ID.
+      tags: [Unified Policy]
+      parameters:
+        - $ref: "#/components/parameters/PolicyIdPath"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PolicyRequest"
+      responses:
+        "200":
+          description: Policy updated successfully.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Policy"
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+        "404":
+          description: Policy not found
+
+    delete:
+      operationId: deletePolicy
+      summary: Delete Policy
+      description: Deletes the policy with the specified ID.
+      tags: [Unified Policy]
+      parameters:
+        - $ref: "#/components/parameters/PolicyIdPath"
+      responses:
+        "204":
+          description: Policy deleted successfully.
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+        "404":
+          description: Policy not found
+
+  # ─── Access Stages ────────────────────────────────────────────────────
+
+  /access/api/v2/stages:
+    post:
+      operationId: createAccessStage
+      summary: Create Access Stage
+      description: Creates a new access stage.
+      tags: [Access Stages]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AccessStageRequest"
+      responses:
+        "200":
+          description: Access stage created successfully.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AccessStage"
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+
+    get:
+      operationId: listAccessStages
+      summary: List Access Stages
+      description: Returns a list of all access stages.
+      tags: [Access Stages]
+      responses:
+        "200":
+          description: Successfully retrieved access stages.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AccessStageList"
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+
+  /access/api/v2/stages/{stageId}:
+    patch:
+      operationId: updateAccessStage
+      summary: Update Access Stage
+      description: Updates the access stage with the specified ID.
+      tags: [Access Stages]
+      parameters:
+        - name: stageId
+          in: path
+          required: true
+          description: The access stage ID.
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AccessStageRequest"
+      responses:
+        "200":
+          description: Access stage updated successfully.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AccessStage"
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+        "404":
+          description: Stage not found
+
+    delete:
+      operationId: deleteAccessStage
+      summary: Delete Access Stage
+      description: Deletes the access stage with the specified ID.
+      tags: [Access Stages]
+      parameters:
+        - name: stageId
+          in: path
+          required: true
+          description: The access stage ID.
+          schema:
+            type: string
+      responses:
+        "204":
+          description: Access stage deleted successfully.
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+        "404":
+          description: Stage not found
+
+  /access/api/v2/lifecycle:
+    get:
+      operationId: getLifecycle
+      summary: Get Lifecycle
+      description: Returns the access lifecycle configuration.
+      tags: [Access Stages]
+      responses:
+        "200":
+          description: Successfully retrieved lifecycle.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Lifecycle"
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+
+    patch:
+      operationId: updateLifecycle
+      summary: Update Lifecycle
+      description: Updates the access lifecycle configuration.
+      tags: [Access Stages]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LifecycleRequest"
+      responses:
+        "200":
+          description: Lifecycle updated successfully.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Lifecycle"
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+
+  # ─── Templates ────────────────────────────────────────────────────────
+
+  /unifiedpolicy/api/v1/templates:
+    post:
+      operationId: createTemplate
+      summary: Create Template
+      description: Creates a new policy template.
+      tags: [Templates]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TemplateRequest"
+      responses:
+        "200":
+          description: Template created successfully.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Template"
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+
+    get:
+      operationId: listTemplates
+      summary: List Templates
+      description: Returns a list of all policy templates.
+      tags: [Templates]
+      responses:
+        "200":
+          description: Successfully retrieved templates.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TemplateList"
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+
+  /unifiedpolicy/api/v1/templates/{templateId}:
+    put:
+      operationId: updateTemplate
+      summary: Update Template
+      description: Updates the template with the specified ID.
+      tags: [Templates]
+      parameters:
+        - name: templateId
+          in: path
+          required: true
+          description: The template ID.
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TemplateRequest"
+      responses:
+        "200":
+          description: Template updated successfully.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Template"
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+        "404":
+          description: Template not found
+
+    delete:
+      operationId: deleteTemplate
+      summary: Delete Template
+      description: Deletes the template with the specified ID.
+      tags: [Templates]
+      parameters:
+        - name: templateId
+          in: path
+          required: true
+          description: The template ID.
+          schema:
+            type: string
+      responses:
+        "204":
+          description: Template deleted successfully.
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+        "404":
+          description: Template not found
+
+  # ─── Evaluations ───────────────────────────────────────────────────────
+
+  /unifiedpolicy/api/v1/evaluations/{evaluationId}:
+    get:
+      operationId: getEvaluation
+      summary: Get Evaluation
+      description: Returns the policy evaluation with the specified ID.
+      tags: [Evaluations]
+      parameters:
+        - name: evaluationId
+          in: path
+          required: true
+          description: The evaluation ID.
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Successfully retrieved evaluation.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Evaluation"
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+        "404":
+          description: Evaluation not found
+
+  # ─── Rules ────────────────────────────────────────────────────────────
+
+  /unifiedpolicy/api/v1/rules:
+    post:
+      operationId: createRule
+      summary: Create Rule
+      description: Creates a new policy rule.
+      tags: [Rules]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RuleRequest"
+      responses:
+        "200":
+          description: Rule created successfully.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Rule"
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+
+    get:
+      operationId: listRules
+      summary: List Rules
+      description: Returns a list of all policy rules.
+      tags: [Rules]
+      responses:
+        "200":
+          description: Successfully retrieved rules.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RuleList"
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+
+  /unifiedpolicy/api/v1/rules/{ruleId}:
+    put:
+      operationId: updateRule
+      summary: Update Rule
+      description: Updates the rule with the specified ID.
+      tags: [Rules]
+      parameters:
+        - name: ruleId
+          in: path
+          required: true
+          description: The rule ID.
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RuleRequest"
+      responses:
+        "200":
+          description: Rule updated successfully.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Rule"
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+        "404":
+          description: Rule not found
+
+    delete:
+      operationId: deleteRule
+      summary: Delete Rule
+      description: Deletes the rule with the specified ID.
+      tags: [Rules]
+      parameters:
+        - name: ruleId
+          in: path
+          required: true
+          description: The rule ID.
+          schema:
+            type: string
+      responses:
+        "204":
+          description: Rule deleted successfully.
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+        "404":
+          description: Rule not found
+
+# ═══════════════════════════════════════════════════════════════════════
+# Components
+# ═══════════════════════════════════════════════════════════════════════
+
+components:
+  parameters:
+    ApplicationKeyPath:
+      name: application_key
+      in: path
+      required: true
+      description: The application key.
+      schema:
+        type: string
+
+    VersionPath:
+      name: version
+      in: path
+      required: true
+      description: The version identifier.
+      schema:
+        type: string
+
+    PackageTypePath:
+      name: type
+      in: path
+      required: true
+      description: The package type (e.g. npm, maven, docker).
+      schema:
+        type: string
+
+    PackageNamePath:
+      name: name
+      in: path
+      required: true
+      description: The package name.
+      schema:
+        type: string
+
+    PolicyIdPath:
+      name: policyId
+      in: path
+      required: true
+      description: The policy ID.
+      schema:
+        type: string
+
+  schemas:
+    # ─── Applications ──────────────────────────────────────────────────
+
+    ApplicationRequest:
+      type: object
+      properties:
+        key:
+          type: string
+        name:
+          type: string
+        description:
+          type: string
+
+    Application:
+      type: object
+      properties:
+        key:
+          type: string
+        name:
+          type: string
+        description:
+          type: string
+
+    ApplicationList:
+      type: object
+      properties:
+        applications:
+          type: array
+          items:
+            $ref: "#/components/schemas/Application"
+
+    # ─── Versions ───────────────────────────────────────────────────────
+
+    VersionRequest:
+      type: object
+      properties:
+        version:
+          type: string
+        description:
+          type: string
+
+    Version:
+      type: object
+      properties:
+        version:
+          type: string
+        description:
+          type: string
+
+    VersionList:
+      type: object
+      properties:
+        versions:
+          type: array
+          items:
+            $ref: "#/components/schemas/Version"
+
+    VersionContent:
+      type: object
+      properties:
+        content:
+          type: object
+
+    PromotionRequest:
+      type: object
+      properties:
+        targetStage:
+          type: string
+        comment:
+          type: string
+
+    PromotionResult:
+      type: object
+      properties:
+        messages:
+          type: array
+          items:
+            type: object
+
+    ReleaseRequest:
+      type: object
+      properties:
+        comment:
+          type: string
+
+    ReleaseResult:
+      type: object
+      properties:
+        messages:
+          type: array
+          items:
+            type: object
+
+    RollbackRequest:
+      type: object
+      properties:
+        targetVersion:
+          type: string
+        comment:
+          type: string
+
+    RollbackResult:
+      type: object
+      properties:
+        messages:
+          type: array
+          items:
+            type: object
+
+    PromotionList:
+      type: object
+      properties:
+        promotions:
+          type: array
+          items:
+            type: object
+
+    # ─── Bound Packages ─────────────────────────────────────────────────
+
+    BoundPackageRequest:
+      type: object
+      properties:
+        type:
+          type: string
+        name:
+          type: string
+        version:
+          type: string
+
+    BoundPackage:
+      type: object
+      properties:
+        type:
+          type: string
+        name:
+          type: string
+        version:
+          type: string
+
+    BoundPackageList:
+      type: object
+      properties:
+        packages:
+          type: array
+          items:
+            $ref: "#/components/schemas/BoundPackage"
+
+    # ─── Activity Log ───────────────────────────────────────────────────
+
+    ActivityLog:
+      type: object
+      properties:
+        entries:
+          type: array
+          items:
+            type: object
+            properties:
+              timestamp:
+                type: string
+                format: date-time
+              action:
+                type: string
+              details:
+                type: object
+
+    # ─── Unified Policy ──────────────────────────────────────────────────
+
+    PolicyRequest:
+      type: object
+      properties:
+        name:
+          type: string
+        description:
+          type: string
+        rules:
+          type: array
+          items:
+            type: object
+
+    Policy:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        description:
+          type: string
+
+    PolicyList:
+      type: object
+      properties:
+        policies:
+          type: array
+          items:
+            $ref: "#/components/schemas/Policy"
+
+    # ─── Access Stages ──────────────────────────────────────────────────
+
+    AccessStageRequest:
+      type: object
+      properties:
+        name:
+          type: string
+        order:
+          type: integer
+
+    AccessStage:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        order:
+          type: integer
+
+    AccessStageList:
+      type: object
+      properties:
+        stages:
+          type: array
+          items:
+            $ref: "#/components/schemas/AccessStage"
+
+    Lifecycle:
+      type: object
+      properties:
+        stages:
+          type: array
+          items:
+            $ref: "#/components/schemas/AccessStage"
+
+    LifecycleRequest:
+      type: object
+      properties:
+        stages:
+          type: array
+          items:
+            type: object
+
+    # ─── Templates ──────────────────────────────────────────────────────
+
+    TemplateRequest:
+      type: object
+      properties:
+        name:
+          type: string
+        content:
+          type: object
+
+    Template:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+
+    TemplateList:
+      type: object
+      properties:
+        templates:
+          type: array
+          items:
+            $ref: "#/components/schemas/Template"
+
+    # ─── Evaluations ─────────────────────────────────────────────────────
+
+    Evaluation:
+      type: object
+      properties:
+        id:
+          type: string
+        status:
+          type: string
+        result:
+          type: object
+
+    # ─── Rules ───────────────────────────────────────────────────────────
+
+    RuleRequest:
+      type: object
+      properties:
+        name:
+          type: string
+        type:
+          type: string
+        config:
+          type: object
+
+    Rule:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        type:
+          type: string
+
+    RuleList:
+      type: object
+      properties:
+        rules:
+          type: array
+          items:
+            $ref: "#/components/schemas/Rule"

@@ -1,0 +1,517 @@
+openapi: 3.0.3
+info:
+  title: JFrog Artifactory Cleanup REST APIs
+  description: REST APIs for artifactory cleanup. Generated from All Platform REST APIs documentation.
+  version: 1.0.0
+
+servers:
+  - url: "{protocol}://{host}:{port}"
+    variables:
+      protocol:
+        default: https
+        enum: [http, https]
+      host:
+        default: localhost
+      port:
+        default: "8082"
+
+tags:
+  - name: Artifactory Cleanup
+
+paths:
+  /artifactory/api/cleanup/builds/policies/:
+    get:
+      operationId: getBuildsPolicies
+      summary: GET policies
+      description: Endpoint documented on page 360 of All Platform REST APIs.
+      tags: [Artifactory Cleanup]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/cleanup/builds/policies/{policyKey}:
+    delete:
+      operationId: deleteBuildsPolicies
+      summary: DELETE {policyKey}
+      description: Endpoint documented on page 366 of All Platform REST APIs.
+      tags: [Artifactory Cleanup]
+      parameters:
+        - name: policyKey
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    get:
+      operationId: getBuildsPoliciesByKey
+      summary: GET {policyKey}
+      description: Endpoint documented on page 362 of All Platform REST APIs.
+      tags: [Artifactory Cleanup]
+      parameters:
+        - name: policyKey
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    post:
+      operationId: postBuildsPolicies
+      summary: POST {policyKey}
+      description: Endpoint documented on page 356 of All Platform REST APIs.
+      tags: [Artifactory Cleanup]
+      parameters:
+        - name: policyKey
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    put:
+      operationId: putBuildsPolicies
+      summary: PUT {policyKey}
+      description: Endpoint documented on page 364 of All Platform REST APIs.
+      tags: [Artifactory Cleanup]
+      parameters:
+        - name: policyKey
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/cleanup/builds/policies/{policyKey}/enablement:
+    post:
+      operationId: postPoliciesEnablement
+      summary: POST enablement
+      description: Endpoint documented on page 358 of All Platform REST APIs.
+      tags: [Artifactory Cleanup]
+      parameters:
+        - name: policyKey
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/cleanup/builds/policies/{policyKey}/run:
+    put:
+      operationId: putPoliciesRun
+      summary: PUT run
+      description: Endpoint documented on page 359 of All Platform REST APIs.
+      tags: [Artifactory Cleanup]
+      parameters:
+        - name: policyKey
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/cleanup/bundles/policies/:
+    get:
+      operationId: getBundlesPolicies
+      summary: GET policies
+      description: Endpoint documented on page 348 of All Platform REST APIs.
+      tags: [Artifactory Cleanup]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/cleanup/bundles/policies/{key}:
+    put:
+      operationId: putBundlesPolicies
+      summary: PUT {key}
+      description: Endpoint documented on page 351 of All Platform REST APIs.
+      tags: [Artifactory Cleanup]
+      parameters:
+        - name: key
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/cleanup/bundles/policies/{policyKey}:
+    delete:
+      operationId: deleteBundlesPolicies
+      summary: DELETE {policyKey}
+      description: Endpoint documented on page 354 of All Platform REST APIs.
+      tags: [Artifactory Cleanup]
+      parameters:
+        - name: policyKey
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    get:
+      operationId: getBundlesPoliciesByKey
+      summary: GET {policyKey}
+      description: Endpoint documented on page 346 of All Platform REST APIs.
+      tags: [Artifactory Cleanup]
+      parameters:
+        - name: policyKey
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    post:
+      operationId: postBundlesPolicies
+      summary: POST {policyKey}
+      description: Endpoint documented on page 341 of All Platform REST APIs.
+      tags: [Artifactory Cleanup]
+      parameters:
+        - name: policyKey
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/cleanup/bundles/policies/{policyKey}/enablement:
+    post:
+      operationId: postBundlesPoliciesEnablement
+      summary: POST enablement
+      description: Endpoint documented on page 344 of All Platform REST APIs.
+      tags: [Artifactory Cleanup]
+      parameters:
+        - name: policyKey
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/cleanup/bundles/policies/{policyKey}/run:
+    put:
+      operationId: putBundlesPoliciesRun
+      summary: PUT run
+      description: Endpoint documented on page 345 of All Platform REST APIs.
+      tags: [Artifactory Cleanup]
+      parameters:
+        - name: policyKey
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/cleanup/packages/policies:
+    get:
+      operationId: getPackagesPolicies
+      summary: GET policies
+      description: Endpoint documented on page 325 of All Platform REST APIs.
+      tags: [Artifactory Cleanup]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/cleanup/packages/policies/{policyKey}:
+    delete:
+      operationId: deletePackagesPolicies
+      summary: DELETE {policyKey}
+      description: Endpoint documented on page 336 of All Platform REST APIs.
+      tags: [Artifactory Cleanup]
+      parameters:
+        - name: policyKey
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    get:
+      operationId: getPackagesPoliciesByKey
+      summary: GET {policyKey}
+      description: Endpoint documented on page 328 of All Platform REST APIs.
+      tags: [Artifactory Cleanup]
+      parameters:
+        - name: policyKey
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    post:
+      operationId: postPackagesPolicies
+      summary: POST {policyKey}
+      description: Endpoint documented on page 318 of All Platform REST APIs.
+      tags: [Artifactory Cleanup]
+      parameters:
+        - name: policyKey
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    put:
+      operationId: putPackagesPolicies
+      summary: PUT {policyKey}
+      description: Endpoint documented on page 332 of All Platform REST APIs.
+      tags: [Artifactory Cleanup]
+      parameters:
+        - name: policyKey
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/cleanup/packages/policies/{policyKey}/enablement:
+    post:
+      operationId: postPackagesPoliciesEnablement
+      summary: POST enablement
+      description: Endpoint documented on page 323 of All Platform REST APIs.
+      tags: [Artifactory Cleanup]
+      parameters:
+        - name: policyKey
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/cleanup/packages/policies/{policyKey}/run:
+    put:
+      operationId: putPackagesPoliciesRun
+      summary: PUT run
+      description: Endpoint documented on page 324 of All Platform REST APIs.
+      tags: [Artifactory Cleanup]
+      parameters:
+        - name: policyKey
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/cleanup/policies/forceDisableAll:
+    put:
+      operationId: putPoliciesForcedisableall
+      summary: PUT forceDisableAll
+      description: Endpoint documented on page 369 of All Platform REST APIs.
+      tags: [Artifactory Cleanup]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/cleanup/policies/runs/downloadReport:
+    get:
+      operationId: getRunsDownloadreport
+      summary: GET downloadReport
+      description: Endpoint documented on page 337 of All Platform REST APIs.
+      tags: [Artifactory Cleanup]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/cleanup/policies/runs/forceStopAll:
+    put:
+      operationId: putRunsForcestopall
+      summary: PUT forceStopAll
+      description: Endpoint documented on page 369 of All Platform REST APIs.
+      tags: [Artifactory Cleanup]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/cleanup/policies/runs/summaryReports:
+    get:
+      operationId: getRunsSummaryreports
+      summary: GET summaryReports
+      description: Endpoint documented on page 337 of All Platform REST APIs.
+      tags: [Artifactory Cleanup]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/cleanup/policies/runs/{runId}:
+    put:
+      operationId: putPoliciesRuns
+      summary: PUT {runId}
+      description: Endpoint documented on page 368 of All Platform REST APIs.
+      tags: [Artifactory Cleanup]
+      parameters:
+        - name: runId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied

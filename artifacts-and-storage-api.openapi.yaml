@@ -1,0 +1,2446 @@
+openapi: 3.0.3
+info:
+  title: JFrog Artifacts & Storage REST APIs
+  description: REST APIs for managing artifacts and storage in JFrog Artifactory.
+  version: 1.0.0
+
+servers:
+  - url: "{protocol}://{host}:{port}/artifactory"
+    variables:
+      protocol:
+        default: https
+        enum: [http, https]
+      host:
+        default: localhost
+      port:
+        default: "8082"
+
+tags:
+  - name: Repository Replication
+    description: APIs for managing repository replication configurations.
+  - name: Trash Can & Garbage Collection
+    description: APIs for managing the trash can and running garbage collection.
+  - name: Pruning Unreferenced Data
+    description: APIs for pruning unreferenced binaries from the filestore.
+  - name: Item Properties
+    description: APIs for managing item properties.
+  - name: Deploy Artifacts
+    description: APIs for deploying artifacts to repositories.
+  - name: Storage Info
+    description: APIs for retrieving storage and file/folder information.
+  - name: Artifact Retrieval
+    description: APIs for retrieving and downloading artifacts.
+  - name: Archive Operations
+    description: APIs for working with archives.
+  - name: Artifact Management
+    description: APIs for copying, moving, and deleting items.
+  - name: Signed URLs
+    description: APIs for creating and managing signed URLs.
+  - name: Distribution
+    description: APIs for distributing artifacts.
+  - name: Build Retention
+    description: APIs for controlling build retention.
+  - name: System
+    description: System-level storage and task APIs.
+  - name: Metrics
+    description: APIs for retrieving Artifactory metrics.
+
+paths:
+  # ─── Repository Replication ───────────────────────────────────────────
+
+  /api/replications/{repoKey}:
+    get:
+      operationId: getReplicationConfig
+      summary: Get Repository Replication Configuration
+      description: >
+        Returns the replication configuration for the given repository key, if found.
+        Supported by local and remote repositories. The enableEventReplication parameter
+        refers to both push and pull replication.
+        Requires Artifactory Pro. Since 3.1.1.
+      tags: [Repository Replication]
+      parameters:
+        - $ref: "#/components/parameters/RepoKeyPath"
+      responses:
+        "200":
+          description: Successfully retrieved replication configuration.
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: "#/components/schemas/ReplicationConfig"
+                  - type: array
+                    items:
+                      $ref: "#/components/schemas/ReplicationConfig"
+        "401":
+          description: Bad Credentials
+        "404":
+          description: Repository not found
+
+    put:
+      operationId: setReplicationConfig
+      summary: Set Repository Replication Configuration
+      description: >
+        Add or replace replication configuration for the given repository key.
+        Supported by local and remote repositories. Accepts a single or array
+        of configurations. If the payload is an array, values for cronExp and
+        enableEventReplication in the first element determine the repository
+        replication configuration.
+        Requires Artifactory Pro. Since 3.1.1.
+      tags: [Repository Replication]
+      parameters:
+        - $ref: "#/components/parameters/RepoKeyPath"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              oneOf:
+                - $ref: "#/components/schemas/ReplicationConfig"
+                - type: array
+                  items:
+                    $ref: "#/components/schemas/ReplicationConfig"
+      responses:
+        "200":
+          description: Replication configuration set successfully.
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+
+    post:
+      operationId: updateReplicationConfig
+      summary: Update Repository Replication Configuration
+      description: >
+        Update existing replication configuration for the given repository key, if found.
+        Supported by local and remote repositories. Accepts full or partial JSON payload.
+        Requires Artifactory Pro. Since 3.1.1.
+      tags: [Repository Replication]
+      parameters:
+        - $ref: "#/components/parameters/RepoKeyPath"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ReplicationConfig"
+      responses:
+        "200":
+          description: Replication configuration updated successfully.
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "404":
+          description: Repository not found
+
+    delete:
+      operationId: deleteReplicationConfig
+      summary: Delete Repository Replication Configuration
+      description: >
+        Delete existing replication configuration for the given repository key.
+        Supported by local and local-cached repositories.
+        When deleting multi-push replications, optionally specify the url query
+        parameter to delete a specific target. If omitted, all multi-push
+        replication configurations for the source repository are deleted.
+        Requires Artifactory Pro. Since 3.1.1.
+      tags: [Repository Replication]
+      parameters:
+        - $ref: "#/components/parameters/RepoKeyPath"
+        - name: url
+          in: query
+          description: The URL of a specific multi-push replication target to delete.
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Replication configuration deleted successfully.
+        "401":
+          description: Bad Credentials
+        "404":
+          description: Repository not found
+
+  /api/replication/{repoKey}:
+    get:
+      operationId: getScheduledReplicationStatus
+      summary: Scheduled Replication Status
+      description: >
+        Returns the status of scheduled cron-based replication jobs defined in Artifactory.
+        Supported by local, local-cached, and remote repositories. Status is returned
+        per replication job and per repository.
+        Requires Artifactory Pro. Since 2.4.2.
+      tags: [Repository Replication]
+      parameters:
+        - $ref: "#/components/parameters/RepoKeyPath"
+      responses:
+        "200":
+          description: Successfully retrieved replication status.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReplicationStatus"
+        "401":
+          description: Bad Credentials
+        "404":
+          description: Repository not found
+
+  /api/replication/execute/{repoPath}:
+    post:
+      operationId: executePullPushReplication
+      summary: Pull/Push Replication
+      description: >
+        Schedules immediate content replication between two Artifactory instances.
+        The type of replication (pull or push) depends on the repository type.
+        If repoPath is a local repository, push replication is triggered.
+        If repoPath is a remote repository cache, pull replication is triggered.
+        If no repositories are provided in the payload, all existing replication
+        configurations are triggered.
+        Since 4.7.5.
+      tags: [Repository Replication]
+      parameters:
+        - name: repoPath
+          in: path
+          required: true
+          description: The repository path (local repo for push, remote cache for pull).
+          schema:
+            type: string
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: "#/components/schemas/ReplicationExecuteRequest"
+      responses:
+        "200":
+          description: Replication triggered successfully.
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+
+  /api/replication/{srcRepoKey}/{srcPath}:
+    post:
+      operationId: executePullPushReplicationDeprecated
+      summary: Pull/Push Replication (Deprecated)
+      description: >
+        Deprecated. Schedules immediate content replication between two Artifactory
+        instances. Supported by local, local-cached, and remote repositories.
+        Requires Artifactory Pro. Since 2.4.0.
+      deprecated: true
+      tags: [Repository Replication]
+      parameters:
+        - name: srcRepoKey
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: srcPath
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ReplicationExecuteRequestDeprecated"
+      responses:
+        "200":
+          description: Replication triggered successfully.
+        "401":
+          description: Bad Credentials
+
+  /api/replications/multiple/{repoKey}:
+    put:
+      operationId: createOrReplaceMultiPushReplication
+      summary: Create or Replace Local Multi-push Replication
+      description: >
+        Creates or replaces a local multi-push replication configuration.
+        Supported by local repositories. Requires an enterprise license. Since 3.7.
+      tags: [Repository Replication]
+      parameters:
+        - $ref: "#/components/parameters/RepoKeyPath"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MultiPushReplicationConfig"
+      responses:
+        "200":
+          description: Multi-push replication configuration created/replaced.
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+
+    post:
+      operationId: updateMultiPushReplication
+      summary: Update Local Multi-push Replication
+      description: >
+        Updates a local multi-push replication configuration. Supported by local repositories.
+        Requires an enterprise license. Since 3.7.
+      tags: [Repository Replication]
+      parameters:
+        - $ref: "#/components/parameters/RepoKeyPath"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MultiPushReplicationConfig"
+      responses:
+        "200":
+          description: Multi-push replication configuration updated.
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+
+  /api/replications/{action}:
+    post:
+      operationId: enableDisableReplications
+      summary: Enable or Disable Multiple Replications
+      description: >
+        Enables/disables multiple replication tasks by repository or Artifactory
+        server based on include and exclude patterns (target repository URLs).
+        Requires Artifactory Pro. Since 4.4.3.
+      tags: [Repository Replication]
+      parameters:
+        - name: action
+          in: path
+          required: true
+          description: Whether to enable or disable replications.
+          schema:
+            type: string
+            enum: [enable, disable]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ReplicationToggleRequest"
+      responses:
+        "200":
+          description: Replications toggled successfully.
+        "401":
+          description: Bad Credentials
+
+  /api/system/replications:
+    get:
+      operationId: getGlobalReplicationConfig
+      summary: Get Global System Replication Configuration
+      description: >
+        Returns the global system replication configuration status, i.e. if push
+        and pull replications are blocked or unblocked.
+        Requires Artifactory Pro. Since 4.7.2.
+      tags: [Repository Replication]
+      responses:
+        "200":
+          description: Successfully retrieved global replication config.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GlobalReplicationConfig"
+        "401":
+          description: Bad Credentials
+
+  /api/replications/channels/{repo}:
+    get:
+      operationId: getReplicationChannels
+      summary: Get Remote Repositories Registered for Replication
+      description: >
+        Returns a list of all instances subscribed for event-based pull replication
+        by a remote repository. Run against a local repository.
+        Requires Artifactory Pro. Since 6.0.0.
+      tags: [Repository Replication]
+      parameters:
+        - name: repo
+          in: path
+          required: true
+          description: The repository name.
+          schema:
+            type: string
+      responses:
+        "200":
+          description: List of subscribed instances.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: string
+        "401":
+          description: Bad Credentials
+
+  /api/replications/channels/release:
+    post:
+      operationId: closeReplicationChannels
+      summary: Close All Event-Based Pull Replication Channels
+      description: >
+        Close the connection of all event-based pull replication instances
+        subscribed to this Artifactory, forcing them to try to reopen connections.
+        Requires Artifactory Pro. Since 6.0.0.
+      tags: [Repository Replication]
+      responses:
+        "200":
+          description: Channels released successfully.
+        "401":
+          description: Bad Credentials
+
+  /api/system/replications/block:
+    post:
+      operationId: blockSystemReplication
+      summary: Block System Replication
+      description: >
+        Blocks replications globally. Push and pull are true by default. If false,
+        replication for the corresponding type is not blocked.
+        Requires Artifactory Pro. Since 4.7.2.
+      tags: [Repository Replication]
+      parameters:
+        - name: push
+          in: query
+          required: false
+          schema:
+            type: boolean
+            default: true
+        - name: pull
+          in: query
+          required: false
+          schema:
+            type: boolean
+            default: true
+      responses:
+        "200":
+          description: Replications blocked successfully.
+          content:
+            text/plain:
+              schema:
+                type: string
+        "401":
+          description: Bad Credentials
+
+  /api/system/replications/unblock:
+    post:
+      operationId: unblockSystemReplication
+      summary: Unblock System Replication
+      description: >
+        Unblocks replications globally. Push and pull are true by default. If false,
+        replication for the corresponding type is not unblocked.
+        Requires Artifactory Pro. Since 4.7.2.
+      tags: [Repository Replication]
+      parameters:
+        - name: push
+          in: query
+          required: false
+          schema:
+            type: boolean
+            default: true
+        - name: pull
+          in: query
+          required: false
+          schema:
+            type: boolean
+            default: true
+      responses:
+        "200":
+          description: Replications unblocked successfully.
+          content:
+            text/plain:
+              schema:
+                type: string
+        "401":
+          description: Bad Credentials
+
+  /api/config/storage/checksumReplication:
+    put:
+      operationId: configureChecksumReplication
+      summary: Configure Checksum Replication
+      description: >
+        Configures metadata replication of artifacts between the source and target
+        Artifactory while artifact replication is done with storage-level replication.
+        Can also set the number of days to trust the replication. Self-Hosted only.
+        Since 7.55.2.
+      tags: [Repository Replication]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: "#/components/schemas/ChecksumReplicationConfig"
+      responses:
+        "200":
+          description: Checksum replication configured.
+        "401":
+          description: Bad Credentials
+
+    get:
+      operationId: getChecksumReplication
+      summary: Get Checksum Replication
+      description: >
+        Gets the checksum replication status on the target Artifactory.
+        Returns the replication status and the date until which the trust expires.
+        Self-Hosted only. Since 7.55.2.
+      tags: [Repository Replication]
+      responses:
+        "200":
+          description: Checksum replication status retrieved.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ChecksumReplicationStatus"
+        "401":
+          description: Bad Credentials
+
+  # ─── Trash Can / Garbage Collection ───────────────────────────────────
+
+  /api/trash/empty:
+    post:
+      operationId: emptyTrashCan
+      summary: Empty Trash Can
+      description: >
+        Permanently deletes the entire contents of the Trash Can.
+        Requires Artifactory Pro. Since 4.4.3.
+      tags: [Trash Can & Garbage Collection]
+      responses:
+        "200":
+          description: Trash can emptied successfully.
+        "401":
+          description: Bad Credentials
+
+  /api/trash/clean/{path}:
+    delete:
+      operationId: deleteItemFromTrash
+      summary: Delete Item From Trash Can
+      description: >
+        Permanently deletes an item from the trash can.
+        Requires Artifactory Pro. Since 4.4.3.
+      tags: [Trash Can & Garbage Collection]
+      parameters:
+        - name: path
+          in: path
+          required: true
+          description: The repository name and optional path of the item in the trash can.
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Item deleted from trash.
+        "401":
+          description: Bad Credentials
+        "404":
+          description: Item not found
+
+  /api/trash/restore/{path}:
+    post:
+      operationId: restoreItemFromTrash
+      summary: Restore Item from Trash Can
+      description: >
+        Restore an item from the trash can.
+        Requires Artifactory Pro. Since 4.4.3.
+      tags: [Trash Can & Garbage Collection]
+      parameters:
+        - name: path
+          in: path
+          required: true
+          description: The source path in the trash can.
+          schema:
+            type: string
+        - name: to
+          in: query
+          required: true
+          description: The destination path to restore the item to.
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Item restored successfully.
+          content:
+            text/plain:
+              schema:
+                type: string
+        "401":
+          description: Bad Credentials
+        "404":
+          description: Item not found
+
+  /api/system/storage/gc:
+    post:
+      operationId: runGarbageCollection
+      summary: Run Garbage Collection
+      description: >
+        Deletes from the Trash Can artifacts with an expired retention time and
+        deletes orphan binaries when the full garbage collection cycle runs.
+        Since 2.0.0.
+      tags: [Trash Can & Garbage Collection]
+      responses:
+        "200":
+          description: Garbage collection initiated.
+          content:
+            text/plain:
+              schema:
+                type: string
+        "401":
+          description: Bad Credentials
+
+  /api/deleteDirectoryTrashProperty/start:
+    post:
+      operationId: deleteRedundantTrashRecords
+      summary: Delete Redundant Records to Trash Can Directories
+      description: >
+        Deletes redundant records to Trash Can directories. The redundant metadata
+        slows down Small Garbage Collection and can cause overall degradation in
+        database performance. Needs to be performed only once. Since 7.75.
+      tags: [Trash Can & Garbage Collection]
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TrashCleanupRequest"
+      responses:
+        "202":
+          description: Task submitted.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InfoMessage"
+        "401":
+          description: Bad Credentials
+
+  # ─── Pruning Unreferenced Data (PUD) ──────────────────────────────────
+
+  /api/system/storage/prune/start:
+    post:
+      operationId: startPudProcess
+      summary: Start PUD Process
+      description: >
+        Starts a new PUD process or resumes one that was stopped before completion.
+        Deletes randomly existing binaries in the filestore that are not referenced
+        in Artifactory. Since 7.72.
+      tags: [Pruning Unreferenced Data]
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PudStartRequest"
+      responses:
+        "202":
+          description: PUD task submitted.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InfoMessage"
+        "401":
+          description: Bad Credentials
+        "412":
+          description: PUD process already running.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InfoMessage"
+
+  /api/system/storage/prune/status:
+    get:
+      operationId: getPudStatus
+      summary: Get Status of the PUD Process
+      description: >
+        Returns the current status of the PUD process (running, stopped, finished,
+        or error) along with relevant data such as total binaries deleted, total
+        size of disk space cleaned, and information on the last handled directory.
+        Since 7.72.
+      tags: [Pruning Unreferenced Data]
+      responses:
+        "200":
+          description: PUD status retrieved.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PudStatus"
+        "401":
+          description: Bad Credentials
+        "412":
+          description: No PUD task found.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InfoMessage"
+
+  /api/system/storage/prune/stop:
+    post:
+      operationId: stopPudProcess
+      summary: Stop PUD Process
+      description: >
+        Stops the currently running PUD process. Since 7.72.
+      tags: [Pruning Unreferenced Data]
+      responses:
+        "202":
+          description: PUD stop request submitted.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InfoMessage"
+        "401":
+          description: Bad Credentials
+        "412":
+          description: No running PUD task found.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InfoMessage"
+
+  # ─── Item Properties ──────────────────────────────────────────────────
+
+  /api/storage/{repoKey}/{itemPath}:
+    get:
+      operationId: getItemInfo
+      summary: Get Folder Info / Get File Info / Get Item Properties / Get Last Modified / File Statistics
+      description: >
+        Returns information about the item at the given path. The behaviour depends
+        on query parameters. Without query params, returns folder or file info.
+        With ?properties, returns item properties. With ?lastModified, returns the
+        last modified item. With ?stats, returns file statistics. With ?list,
+        returns a file listing. Since 2.2.0.
+      tags: [Storage Info, Item Properties]
+      parameters:
+        - $ref: "#/components/parameters/RepoKeyPath"
+        - name: itemPath
+          in: path
+          required: true
+          description: Path to the item (file or folder) within the repository.
+          schema:
+            type: string
+        - name: properties
+          in: query
+          required: false
+          description: >
+            When present, returns item properties. Optionally specify property
+            names as a comma-separated value to filter (e.g. ?properties=p1,p2).
+          schema:
+            type: string
+        - name: lastModified
+          in: query
+          required: false
+          description: When present, returns the last modified item at the given path.
+          schema:
+            type: string
+        - name: stats
+          in: query
+          required: false
+          description: When present, returns file statistics (download count, last download, etc.).
+          schema:
+            type: string
+        - name: list
+          in: query
+          required: false
+          description: When present, returns a flat or deep file listing.
+          schema:
+            type: string
+        - name: deep
+          in: query
+          required: false
+          description: When set to 1, returns a deep listing (used with ?list).
+          schema:
+            type: integer
+            enum: [0, 1]
+        - name: depth
+          in: query
+          required: false
+          description: Limit depth for deep listing (used with ?list&deep=1).
+          schema:
+            type: integer
+        - name: listFolders
+          in: query
+          required: false
+          description: When set to 1, includes folders in listing (used with ?list).
+          schema:
+            type: integer
+            enum: [0, 1]
+        - name: mdTimestamps
+          in: query
+          required: false
+          description: When set to 1, includes metadata timestamps (used with ?list).
+          schema:
+            type: integer
+            enum: [0, 1]
+        - name: includeRootPath
+          in: query
+          required: false
+          description: When set to 1, includes the root path in listing (used with ?list).
+          schema:
+            type: integer
+            enum: [0, 1]
+      responses:
+        "200":
+          description: Successfully retrieved item information.
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: "#/components/schemas/FolderInfo"
+                  - $ref: "#/components/schemas/FileInfo"
+                  - $ref: "#/components/schemas/ItemProperties"
+                  - $ref: "#/components/schemas/ItemLastModified"
+                  - $ref: "#/components/schemas/FileStatistics"
+                  - $ref: "#/components/schemas/FileList"
+        "401":
+          description: Bad Credentials
+        "404":
+          description: Item not found
+
+    put:
+      operationId: setItemProperties
+      summary: Set Item Properties
+      description: >
+        Attach properties to an existing item (file, folder, repository, or
+        Release Bundle v2). When a folder is used, property attachment is recursive
+        by default. Supported by local and local-cached repositories.
+        Requires Artifactory Pro. Since 2.3.0.
+      tags: [Item Properties]
+      parameters:
+        - $ref: "#/components/parameters/RepoKeyPath"
+        - name: itemPath
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: properties
+          in: query
+          required: true
+          description: >
+            Properties to set in the format p1=v1[,v2][|p2=v3]. Use semicolons
+            to separate multiple properties.
+          schema:
+            type: string
+        - name: recursive
+          in: query
+          required: false
+          description: Set to 0 to disable recursive property attachment on folders.
+          schema:
+            type: integer
+            enum: [0, 1]
+            default: 1
+      responses:
+        "204":
+          description: Properties set successfully.
+        "401":
+          description: Bad Credentials
+        "404":
+          description: Item not found
+
+    delete:
+      operationId: deleteItemProperties
+      summary: Delete Item Properties
+      description: >
+        Deletes the specified properties from an item (file, folder, or repository).
+        When a folder is used, property removal is recursive by default.
+        Supported by local and local-cached repositories.
+        Requires Artifactory Pro. Since 2.3.2.
+      tags: [Item Properties]
+      parameters:
+        - $ref: "#/components/parameters/RepoKeyPath"
+        - name: itemPath
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: properties
+          in: query
+          required: true
+          description: Comma-separated list of property names to delete.
+          schema:
+            type: string
+        - name: recursive
+          in: query
+          required: false
+          description: Set to 0 to disable recursive property removal on folders.
+          schema:
+            type: integer
+            enum: [0, 1]
+            default: 1
+      responses:
+        "204":
+          description: Properties deleted successfully.
+        "401":
+          description: Bad Credentials
+        "404":
+          description: Item not found
+
+  /api/metadata/{repoKey}/{itemPath}:
+    patch:
+      operationId: updateItemProperties
+      summary: Update Item Properties
+      description: >
+        Attach and modify properties on an item (file, folder, or repository).
+        Property attachment is recursive by default. Set a property value to null
+        to remove it. Supported by local and local-cached repositories.
+        Requires Artifactory Pro. Since 6.1.0.
+      tags: [Item Properties]
+      parameters:
+        - $ref: "#/components/parameters/RepoKeyPath"
+        - name: itemPath
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: recursiveProperties
+          in: query
+          required: false
+          description: Set to 0 to disable recursive property application.
+          schema:
+            type: integer
+            enum: [0, 1]
+            default: 1
+        - name: atomicProperties
+          in: query
+          required: false
+          description: Set to 0 to disable atomic property application.
+          schema:
+            type: integer
+            enum: [0, 1]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                props:
+                  type: object
+                  additionalProperties:
+                    type: string
+                    nullable: true
+                  description: >
+                    Map of property keys to values. Set a value to null to remove
+                    the property.
+      responses:
+        "200":
+          description: Properties updated successfully.
+        "401":
+          description: Bad Credentials
+        "404":
+          description: Item not found
+
+  /api/checksum/sha256:
+    post:
+      operationId: setItemSha256Checksum
+      summary: Set Item SHA256 Checksum
+      description: >
+        Calculates an artifact's SHA256 checksum and attaches it as a property
+        (with key "sha256"). If the artifact is a folder, recursively calculates
+        the SHA256 of each item. Since 4.2.1.
+      tags: [Item Properties]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [repoKey, path]
+              properties:
+                repoKey:
+                  type: string
+                path:
+                  type: string
+      responses:
+        "200":
+          description: SHA256 checksum calculated and attached.
+        "401":
+          description: Bad Credentials
+
+  # ─── Deploy Artifacts ─────────────────────────────────────────────────
+
+  /{repoKey}/{artifactPath}:
+    put:
+      operationId: deployArtifact
+      summary: Deploy Artifact / Deploy Artifact by Checksum
+      description: >
+        Deploy an artifact to the specified destination. Optionally provide
+        checksum headers to verify integrity or to deploy by checksum (avoiding
+        content transfer if the artifact already exists in Artifactory).
+        For archive deployment, use the X-Explode-Archive header.
+        Since 2.5.1 (checksum deploy).
+      tags: [Deploy Artifacts]
+      parameters:
+        - name: repoKey
+          in: path
+          required: true
+          description: The target repository key.
+          schema:
+            type: string
+        - name: artifactPath
+          in: path
+          required: true
+          description: The path to the artifact within the repository.
+          schema:
+            type: string
+      requestBody:
+        required: false
+        content:
+          application/octet-stream:
+            schema:
+              type: string
+              format: binary
+      responses:
+        "201":
+          description: Artifact deployed successfully.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ItemCreated"
+        "404":
+          description: Not Found
+        "409":
+          description: Duplicate/Conflict
+
+    get:
+      operationId: retrieveArtifact
+      summary: Retrieve Artifact / Retrieve Latest Artifact
+      description: >
+        Returns an artifact from the specified destination. Supports retrieving
+        specific versions, latest SNAPSHOT, [RELEASE], and [INTEGRATION] tokens.
+        Use ?trace to simulate retrieval and return verbose debug output.
+        Use ?skipUpdateStats=true to skip statistics update.
+      tags: [Artifact Retrieval]
+      parameters:
+        - name: repoKey
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: artifactPath
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: skipUpdateStats
+          in: query
+          required: false
+          schema:
+            type: boolean
+        - name: trace
+          in: query
+          required: false
+          description: When present, returns verbose retrieval trace output.
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Artifact retrieved successfully.
+          content:
+            "*/*":
+              schema:
+                type: string
+                format: binary
+        "404":
+          description: Not Found
+
+    delete:
+      operationId: deleteItem
+      summary: Delete Item
+      description: >
+        Deletes a file or a folder from the specified local repository or remote
+        repository cache.
+      tags: [Artifact Management]
+      parameters:
+        - name: repoKey
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: artifactPath
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "204":
+          description: Item deleted successfully.
+        "401":
+          description: Bad Credentials
+        "404":
+          description: Not Found
+
+  # ─── Storage Info ─────────────────────────────────────────────────────
+
+  /api/storageinfo:
+    get:
+      operationId: getStorageSummaryInfo
+      summary: Get Storage Summary Info
+      description: >
+        Returns storage summary information regarding binaries, file store and
+        repositories. Since 4.2.0. Requires authentication using Access Tokens.
+      tags: [Storage Info]
+      responses:
+        "200":
+          description: Storage info retrieved.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StorageSummary"
+        "401":
+          description: Bad Credentials
+
+  /api/storageinfo/calculate:
+    post:
+      operationId: refreshStorageSummaryInfo
+      summary: Refresh Storage Summary Info
+      description: >
+        Refreshes storage summary information regarding binaries, file store and
+        repositories. Since 6.17.0. Requires Admin.
+      tags: [Storage Info]
+      responses:
+        "200":
+          description: Storage summary refresh initiated.
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+
+  # ─── Zap Cache ────────────────────────────────────────────────────────
+
+  /api/zap/{cachePath}:
+    post:
+      operationId: zapCache
+      summary: Zap Cache
+      description: >
+        Invalidates all cached metadata artifacts downloaded from central registries
+        and stored in remote repo cache. Does not invalidate immutable artifacts.
+        Since 7.49.3.
+      tags: [Storage Info]
+      parameters:
+        - name: cachePath
+          in: path
+          required: true
+          description: >
+            The cache path in the format {repository-name}-cache/{repository-path}.
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Cache zapped successfully.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  Message:
+                    type: string
+        "401":
+          description: Bad Credentials
+
+  # ─── Archive Operations ───────────────────────────────────────────────
+
+  /api/archive/buildArtifacts:
+    post:
+      operationId: retrieveBuildArtifactsArchive
+      summary: Retrieve Build Artifacts Archive
+      description: >
+        Returns an archive file (zip/tar/tar.gz/tgz) containing all artifacts
+        related to a specific build. Optionally provide mappings to filter results
+        using regexp capturing groups. Requires Artifactory Pro. Since 2.6.5.
+      tags: [Archive Operations]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BuildArtifactsRequest"
+      responses:
+        "200":
+          description: Archive returned.
+          content:
+            application/zip:
+              schema:
+                type: string
+                format: binary
+            application/x-tar:
+              schema:
+                type: string
+                format: binary
+            application/x-gzip:
+              schema:
+                type: string
+                format: binary
+        "401":
+          description: Bad Credentials
+
+  /api/archive/download/{repoKey}/{path}:
+    get:
+      operationId: retrieveFolderOrRepoArchive
+      summary: Retrieve Folder or Repository Archive
+      description: >
+        Returns an archive file (zip/tar/tar.gz/tgz) containing all artifacts
+        under the specified path (folder or repository root). Requires Enable
+        Folder Download to be set. Requires Artifactory Pro. Since 4.1.0.
+      tags: [Archive Operations]
+      parameters:
+        - $ref: "#/components/parameters/RepoKeyPath"
+        - name: path
+          in: path
+          required: true
+          description: Path to the folder to archive. Use empty for repo root.
+          schema:
+            type: string
+        - name: archiveType
+          in: query
+          required: true
+          description: The archive type to return.
+          schema:
+            type: string
+            enum: [zip, tar, tar.gz, tgz]
+        - name: includeChecksumFiles
+          in: query
+          required: false
+          schema:
+            type: boolean
+      responses:
+        "200":
+          description: Archive stream returned.
+          content:
+            "*/*":
+              schema:
+                type: string
+                format: binary
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Forbidden (blocked by Xray)
+
+  # ─── Create Directory ─────────────────────────────────────────────────
+  # (Uses the PUT /{repoKey}/{artifactPath} path above with trailing slash)
+
+  # ─── Artifact Management ──────────────────────────────────────────────
+
+  /api/copy/{srcRepoKey}/{srcFilePath}:
+    post:
+      operationId: copyItem
+      summary: Copy Item
+      description: >
+        Copy an artifact or a folder to the specified destination. Supported for
+        local, remote, and Federated repositories only. Optionally suppress
+        cross-layout module path translation. Supports dry run.
+        Requires Artifactory Pro. Since 2.2.2.
+      tags: [Artifact Management]
+      parameters:
+        - name: srcRepoKey
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: srcFilePath
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: to
+          in: query
+          required: true
+          description: The target path in the format /{targetRepoKey}/{targetFilePath}.
+          schema:
+            type: string
+        - name: dry
+          in: query
+          required: false
+          description: Set to 1 to perform a dry run.
+          schema:
+            type: integer
+            enum: [0, 1]
+            default: 0
+        - name: suppressLayouts
+          in: query
+          required: false
+          description: Set to 1 to suppress cross-layout module path translation.
+          schema:
+            type: integer
+            enum: [0, 1]
+            default: 1
+        - name: failFast
+          in: query
+          required: false
+          description: Set to 1 to abort on first error.
+          schema:
+            type: integer
+            enum: [0, 1]
+            default: 0
+      responses:
+        "200":
+          description: Copy completed.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CopyMoveResult"
+        "401":
+          description: Bad Credentials
+        "404":
+          description: Source not found
+
+  /api/move/{srcRepoKey}/{srcFilePath}:
+    post:
+      operationId: moveItem
+      summary: Move Item
+      description: >
+        Moves an artifact or a folder to the specified destination. Supported by
+        local repositories only. Optionally suppress cross-layout module path
+        translation. Supports dry run.
+        Requires Artifactory Pro. Since 2.2.2.
+      tags: [Artifact Management]
+      parameters:
+        - name: srcRepoKey
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: srcFilePath
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: to
+          in: query
+          required: true
+          description: The target path in the format /{targetRepoKey}/{targetFilePath}.
+          schema:
+            type: string
+        - name: dry
+          in: query
+          required: false
+          schema:
+            type: integer
+            enum: [0, 1]
+            default: 0
+        - name: suppressLayouts
+          in: query
+          required: false
+          schema:
+            type: integer
+            enum: [0, 1]
+            default: 1
+        - name: failFast
+          in: query
+          required: false
+          schema:
+            type: integer
+            enum: [0, 1]
+            default: 0
+      responses:
+        "200":
+          description: Move completed.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CopyMoveResult"
+        "401":
+          description: Bad Credentials
+        "404":
+          description: Source not found
+
+  /api/download/{repoKey}/{filePath}:
+    get:
+      operationId: artifactSyncDownload
+      summary: Artifact Sync Download
+      description: >
+        Downloads an artifact with or without returning actual content. When
+        tracking, progress marks are printed (default every 1024 bytes). Useful
+        for triggering downloads on remote servers without bandwidth consumption.
+        Requires Artifactory Pro. Since 2.2.2.
+      tags: [Artifact Retrieval]
+      parameters:
+        - $ref: "#/components/parameters/RepoKeyPath"
+        - name: filePath
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: content
+          in: query
+          required: false
+          description: Set to "none" for no content or "progress" for progress tracking.
+          schema:
+            type: string
+            enum: [none, progress]
+        - name: mark
+          in: query
+          required: false
+          description: Number of bytes between progress marks.
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Download completed.
+          content:
+            application/octet-stream:
+              schema:
+                type: string
+                format: binary
+            text/plain:
+              schema:
+                type: string
+        "401":
+          description: Bad Credentials
+
+  /api/sync/{remoteRepositoryKey}/{folderPath}:
+    get:
+      operationId: folderSync
+      summary: Folder Sync (Deprecated)
+      description: >
+        Deprecated. Triggers a no-content download of artifacts from a remote
+        Artifactory repository for all artifacts under the specified remote folder.
+        Requires Artifactory Pro. Since 2.2.4.
+      deprecated: true
+      tags: [Artifact Retrieval]
+      parameters:
+        - name: remoteRepositoryKey
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: folderPath
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: progress
+          in: query
+          required: false
+          schema:
+            type: integer
+            enum: [0, 1]
+        - name: mark
+          in: query
+          required: false
+          schema:
+            type: integer
+        - name: delete
+          in: query
+          required: false
+          schema:
+            type: integer
+            enum: [0, 1]
+        - name: overwrite
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [never, force]
+        - name: timeout
+          in: query
+          required: false
+          description: File list timeout in milliseconds (default 15000).
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Sync completed.
+          content:
+            text/plain:
+              schema:
+                type: string
+        "401":
+          description: Bad Credentials
+
+  # ─── Push to Bintray (Deprecated) ────────────────────────────────────
+
+  /api/bintray/push:
+    post:
+      operationId: pushToBintray
+      summary: Push a Set of Artifacts to Bintray (Deprecated)
+      description: >
+        Deprecated. Replaced by Distribute Artifact. Push a set of artifacts
+        to Bintray as a version using a descriptor file. Since 3.5.0.
+      deprecated: true
+      tags: [Distribution]
+      parameters:
+        - name: descriptor
+          in: query
+          required: true
+          description: Full path to the bintray-info descriptor file.
+          schema:
+            type: string
+        - name: gpgPassphrase
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: gpgSign
+          in: query
+          required: false
+          schema:
+            type: boolean
+      responses:
+        "200":
+          description: Push completed.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  Message:
+                    type: string
+        "401":
+          description: Bad Credentials
+
+  # ─── Build Retention ──────────────────────────────────────────────────
+
+  /api/build/retention/{buildName}:
+    post:
+      operationId: controlBuildRetention
+      summary: Control Build Retention
+      description: >
+        Specifies retention parameters for build info. A promoted Build Info
+        cannot be deleted using this API. Since 5.2.1. From version 6.6,
+        requires delete permission for the build.
+      tags: [Build Retention]
+      parameters:
+        - name: buildName
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: async
+          in: query
+          required: false
+          description: >
+            When true, returns immediately and the operation proceeds in the background.
+          schema:
+            type: boolean
+            default: false
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BuildRetentionRequest"
+      responses:
+        "200":
+          description: Retention applied.
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+
+  # ─── Signed URLs ──────────────────────────────────────────────────────
+
+  /api/signed/url:
+    post:
+      operationId: createSignedUrl
+      summary: Create Signed URL
+      description: >
+        Generates a signed URL for the provided repository path, providing
+        temporary access to download artifacts. Maximum timeframe is 365 days.
+        Default expiry is 24 hours. Cloud Enterprise and Enterprise+ only.
+        Since Artifactory 7.5.0.
+      tags: [Signed URLs]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SignedUrlRequest"
+      responses:
+        "200":
+          description: Signed URL generated.
+          content:
+            text/plain:
+              schema:
+                type: string
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+
+  /api/signed/url/key:
+    post:
+      operationId: replaceSignedUrlKey
+      summary: Replace Signed URL Key
+      description: >
+        Replaces the key for signing and validating signed URLs. This will
+        invalidate any previously created signed URLs. Cloud Enterprise and
+        Enterprise+ only. Since Artifactory 7.5.0.
+      tags: [Signed URLs]
+      responses:
+        "201":
+          description: Key replaced successfully.
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+
+  # ─── Distribute Artifact ──────────────────────────────────────────────
+
+  /api/distribute:
+    post:
+      operationId: distributeArtifact
+      summary: Distribute Artifact
+      description: >
+        Deploys artifacts from Artifactory to Bintray, and creates an entry in
+        the corresponding Artifactory distribution repository specified.
+        Requires Artifactory Pro. Since 4.8.
+      tags: [Distribution]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DistributeRequest"
+      responses:
+        "200":
+          description: Distribution completed.
+        "401":
+          description: Bad Credentials
+
+  # ─── File Compliance Info (Deprecated) ────────────────────────────────
+
+  /api/compliance/{repoKey}/{itemPath}:
+    get:
+      operationId: getFileComplianceInfo
+      summary: File Compliance Info (Deprecated)
+      description: >
+        Deprecated from version 5.0. Returns compliance info (license and
+        vulnerabilities) for a given artifact path. Supported by local and
+        local-cached repositories. Since 3.0.0.
+      deprecated: true
+      tags: [Storage Info]
+      parameters:
+        - $ref: "#/components/parameters/RepoKeyPath"
+        - name: itemPath
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Compliance info retrieved.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ComplianceInfo"
+        "401":
+          description: Bad Credentials
+
+  # ─── Background Tasks ────────────────────────────────────────────────
+
+  /api/tasks:
+    get:
+      operationId: getBackgroundTasks
+      summary: Get Background Tasks
+      description: >
+        Returns a list of background tasks currently scheduled or running in
+        Artifactory. In HA, the nodeId is added to each task. Since 4.4.0.
+      tags: [System]
+      responses:
+        "200":
+          description: Tasks retrieved.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BackgroundTasks"
+        "401":
+          description: Bad Credentials
+
+  # ─── RubyGem ──────────────────────────────────────────────────────────
+
+  /api/gems/{repoName}/api/v1/versions/{gemName}.json:
+    get:
+      operationId: getRubyGemVersionList
+      summary: Get RubyGem Version List
+      description: >
+        Returns the list of versions and other metadata associated with a
+        specific Ruby gem. Since 7.49.3.
+      tags: [Storage Info]
+      parameters:
+        - name: repoName
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: gemName
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Gem versions retrieved.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/RubyGemVersion"
+        "401":
+          description: Bad Credentials
+
+  # ─── Metrics ──────────────────────────────────────────────────────────
+
+  /api/v1/metrics/application:
+    get:
+      operationId: getApplicationMetrics
+      summary: Get Artifactory Application Metrics
+      description: >
+        Returns application-related Open Metrics for Cloud (SaaS) users.
+      tags: [Metrics]
+      responses:
+        "200":
+          description: Metrics returned in Open Metrics format.
+          content:
+            text/plain:
+              schema:
+                type: string
+        "401":
+          description: Bad Credentials
+
+  /api/v1/metrics:
+    get:
+      operationId: getOpenMetrics
+      summary: Get the Open Metrics for Artifactory
+      description: >
+        Returns the open metrics collected for Artifactory. Self-Hosted with
+        Pro, Pro X, Enterprise X, or Enterprise+ license.
+      tags: [Metrics]
+      responses:
+        "200":
+          description: Metrics returned in Open Metrics format.
+          content:
+            text/plain:
+              schema:
+                type: string
+        "401":
+          description: Bad Credentials
+
+  # ─── Optimize System Storage ──────────────────────────────────────────
+
+  /api/system/storage/optimize:
+    post:
+      operationId: optimizeSystemStorage
+      summary: Optimize System Storage
+      description: >
+        Triggers balancing between redundant storage units of a sharded filestore.
+        From 4.6.0 to 7.98.x, raises a flag for the next garbage collection.
+        From 7.104.5+, immediately triggers balancing. Since 4.6.0.
+      tags: [System]
+      responses:
+        "200":
+          description: Optimization initiated.
+          content:
+            text/plain:
+              schema:
+                type: string
+        "401":
+          description: Bad Credentials
+
+# ═══════════════════════════════════════════════════════════════════════
+# Components
+# ═══════════════════════════════════════════════════════════════════════
+
+components:
+  parameters:
+    RepoKeyPath:
+      name: repoKey
+      in: path
+      required: true
+      description: The repository key.
+      schema:
+        type: string
+
+  schemas:
+    # ─── Replication ────────────────────────────────────────────────────
+
+    ReplicationConfig:
+      type: object
+      properties:
+        url:
+          type: string
+          description: URL of the repository at the remote Artifactory instance.
+        socketTimeoutMillis:
+          type: integer
+        username:
+          type: string
+        password:
+          type: string
+        enableEventReplication:
+          type: boolean
+        enabled:
+          type: boolean
+        cronExp:
+          type: string
+          description: Cron expression for scheduled replication.
+        syncDeletes:
+          type: boolean
+        syncProperties:
+          type: boolean
+        syncStatistics:
+          type: boolean
+        repoKey:
+          type: string
+        replicationKey:
+          type: string
+        includePathPrefixPattern:
+          type: string
+        excludePathPrefixPattern:
+          type: string
+        proxy:
+          type: string
+        checkBinaryExistenceInFilestore:
+          type: boolean
+
+    ReplicationStatus:
+      type: object
+      properties:
+        status:
+          type: string
+          enum: [never_run, incomplete, inconsistent, partial_failure, warn, error, ok]
+        lastCompleted:
+          type: string
+          format: date-time
+          nullable: true
+        targets:
+          type: array
+          items:
+            type: object
+            properties:
+              url:
+                type: string
+              repoKey:
+                type: string
+              status:
+                type: string
+              lastCompleted:
+                type: string
+                format: date-time
+                nullable: true
+        repositories:
+          type: object
+          additionalProperties:
+            type: object
+            properties:
+              status:
+                type: string
+              lastCompleted:
+                type: string
+                format: date-time
+                nullable: true
+
+    ReplicationExecuteRequest:
+      type: object
+      properties:
+        url:
+          type: string
+        username:
+          type: string
+        password:
+          type: string
+        proxy:
+          type: string
+        properties:
+          type: string
+        delete:
+          type: string
+        checkBinaryExistenceInFilestore:
+          type: string
+
+    ReplicationExecuteRequestDeprecated:
+      type: object
+      properties:
+        url:
+          type: string
+        username:
+          type: string
+        password:
+          type: string
+        properties:
+          type: boolean
+          default: true
+        delete:
+          type: boolean
+          default: false
+        proxy:
+          type: string
+
+    MultiPushReplicationConfig:
+      type: object
+      properties:
+        cronExp:
+          type: string
+        enableEventReplication:
+          type: boolean
+        replications:
+          type: array
+          items:
+            $ref: "#/components/schemas/ReplicationConfig"
+
+    ReplicationToggleRequest:
+      type: object
+      properties:
+        include:
+          type: array
+          items:
+            type: string
+        exclude:
+          type: array
+          items:
+            type: string
+
+    GlobalReplicationConfig:
+      type: object
+      properties:
+        blockPullReplications:
+          type: boolean
+        blockPushReplications:
+          type: boolean
+
+    ChecksumReplicationConfig:
+      type: object
+      properties:
+        checkBinaryExistenceAllowed:
+          type: boolean
+        daysToTrust:
+          type: integer
+          description: Number of days to trust the replication (max 30, default 0).
+
+    ChecksumReplicationStatus:
+      type: object
+      properties:
+        checkBinaryExistenceAllowed:
+          type: boolean
+        trustUntil:
+          type: string
+
+    # ─── Trash / GC ────────────────────────────────────────────────────
+
+    TrashCleanupRequest:
+      type: object
+      properties:
+        batchSize:
+          type: string
+          description: Number of records per DB query (default 1000).
+        pauseBetweenBatchesMs:
+          type: string
+          description: Pause in ms between successive DB query executions (default 1000).
+        batchesCount:
+          type: string
+          description: Max number of DB query executions (-1 for no limit).
+
+    # ─── PUD ────────────────────────────────────────────────────────────
+
+    PudStartRequest:
+      type: object
+      properties:
+        dryRun:
+          type: boolean
+          default: false
+          description: When true, unreferenced binaries are not actually removed.
+        startFromDirectory:
+          type: string
+          description: Continue from this directory. Omit to start from the beginning.
+        startFromBinary:
+          type: string
+          description: Continue from this position in the last directory.
+        binaryOlderThanDays:
+          type: string
+          description: Ignore unreferenced binaries newer than this many days (default 1).
+
+    PudStatus:
+      type: object
+      properties:
+        status:
+          type: string
+          enum: [running, stopped, finished, error]
+        dryRun:
+          type: boolean
+        timing:
+          $ref: "#/components/schemas/PudTiming"
+        progress:
+          type: string
+        report:
+          type: object
+          properties:
+            totalBinariesProcessed:
+              type: integer
+            totalBinariesCleaned:
+              type: integer
+            totalBytesCleaned:
+              type: integer
+        lastHandledDirectory:
+          type: object
+          properties:
+            name:
+              type: string
+            status:
+              type: string
+            binariesProcessed:
+              type: integer
+            binariesCleaned:
+              type: integer
+            bytesCleaned:
+              type: integer
+            timing:
+              $ref: "#/components/schemas/PudTiming"
+        error:
+          type: string
+
+    PudTiming:
+      type: object
+      properties:
+        startedAtMillis:
+          type: integer
+          format: int64
+        startedAt:
+          type: string
+        durationMillis:
+          type: integer
+          format: int64
+        duration:
+          type: string
+        lastUpdatedMillis:
+          type: integer
+          format: int64
+        lastUpdated:
+          type: string
+
+    # ─── Storage / Items ────────────────────────────────────────────────
+
+    FolderInfo:
+      type: object
+      properties:
+        uri:
+          type: string
+        repo:
+          type: string
+        path:
+          type: string
+        created:
+          type: string
+          format: date-time
+        createdBy:
+          type: string
+        lastModified:
+          type: string
+          format: date-time
+        modifiedBy:
+          type: string
+        lastUpdated:
+          type: string
+          format: date-time
+        children:
+          type: array
+          items:
+            type: object
+            properties:
+              uri:
+                type: string
+              folder:
+                type: string
+
+    FileInfo:
+      type: object
+      properties:
+        uri:
+          type: string
+        downloadUri:
+          type: string
+        repo:
+          type: string
+        path:
+          type: string
+        remoteUrl:
+          type: string
+        created:
+          type: string
+          format: date-time
+        createdBy:
+          type: string
+        lastModified:
+          type: string
+          format: date-time
+        modifiedBy:
+          type: string
+        lastUpdated:
+          type: string
+          format: date-time
+        size:
+          type: string
+        mimeType:
+          type: string
+        checksums:
+          $ref: "#/components/schemas/Checksums"
+        originalChecksums:
+          $ref: "#/components/schemas/Checksums"
+
+    Checksums:
+      type: object
+      properties:
+        md5:
+          type: string
+        sha1:
+          type: string
+        sha256:
+          type: string
+
+    ItemProperties:
+      type: object
+      properties:
+        uri:
+          type: string
+        properties:
+          type: object
+          additionalProperties:
+            type: array
+            items:
+              type: string
+
+    ItemLastModified:
+      type: object
+      properties:
+        uri:
+          type: string
+        lastModified:
+          type: string
+          format: date-time
+
+    FileStatistics:
+      type: object
+      properties:
+        uri:
+          type: string
+        lastDownloaded:
+          type: integer
+          format: int64
+        downloadCount:
+          type: integer
+        lastDownloadedBy:
+          type: string
+
+    FileList:
+      type: object
+      properties:
+        uri:
+          type: string
+        created:
+          type: string
+          format: date-time
+        files:
+          type: array
+          items:
+            type: object
+            properties:
+              uri:
+                type: string
+              size:
+                type: string
+              lastModified:
+                type: string
+                format: date-time
+              folder:
+                type: string
+              sha1:
+                type: string
+              mdTimestamps:
+                type: object
+                properties:
+                  properties:
+                    type: string
+                    format: date-time
+
+    StorageSummary:
+      type: object
+      properties:
+        binariesSummary:
+          type: object
+          properties:
+            binariesCount:
+              type: string
+            binariesSize:
+              type: string
+            artifactsSize:
+              type: string
+            optimization:
+              type: string
+            itemsCount:
+              type: string
+            artifactsCount:
+              type: string
+        fileStoreSummary:
+          type: object
+          properties:
+            storageType:
+              type: string
+            storageDirectory:
+              type: string
+            totalSpace:
+              type: string
+            usedSpace:
+              type: string
+            freeSpace:
+              type: string
+        repositoriesSummaryList:
+          type: array
+          items:
+            type: object
+            properties:
+              repoKey:
+                type: string
+              repoType:
+                type: string
+              foldersCount:
+                type: integer
+              filesCount:
+                type: integer
+              usedSpace:
+                type: string
+              itemsCount:
+                type: integer
+              packageType:
+                type: string
+              projectKey:
+                type: string
+              percentage:
+                type: string
+
+    # ─── Deploy / Created ───────────────────────────────────────────────
+
+    ItemCreated:
+      type: object
+      properties:
+        repo:
+          type: string
+        path:
+          type: string
+        created:
+          type: string
+          format: date-time
+        createdBy:
+          type: string
+        downloadUri:
+          type: string
+        mimeType:
+          type: string
+        size:
+          type: string
+        checksums:
+          $ref: "#/components/schemas/Checksums"
+        originalChecksums:
+          $ref: "#/components/schemas/Checksums"
+        uri:
+          type: string
+
+    # ─── Copy / Move ────────────────────────────────────────────────────
+
+    CopyMoveResult:
+      type: object
+      properties:
+        messages:
+          type: array
+          items:
+            type: object
+            properties:
+              level:
+                type: string
+                enum: [INFO, WARN, ERROR]
+              message:
+                type: string
+
+    # ─── Archive ────────────────────────────────────────────────────────
+
+    BuildArtifactsRequest:
+      type: object
+      required: [buildName, buildNumber, archiveType]
+      properties:
+        buildName:
+          type: string
+        buildNumber:
+          type: string
+          description: Can be LATEST to search for the latest build number.
+        buildStatus:
+          type: string
+          description: Optionally search by latest build status.
+        repos:
+          type: array
+          items:
+            type: string
+          description: Optionally refine search for specific repos.
+        archiveType:
+          type: string
+          enum: [tar, zip, tar.gz, tgz]
+        mappings:
+          type: array
+          items:
+            type: object
+            properties:
+              input:
+                type: string
+                description: Regexp pattern to search by.
+              output:
+                type: string
+                description: Target path inside the result archive (supports regexp groups).
+
+    # ─── Build Retention ────────────────────────────────────────────────
+
+    BuildRetentionRequest:
+      type: object
+      properties:
+        deleteBuildArtifacts:
+          type: boolean
+          description: When true, automatically removes build artifacts stored in Artifactory.
+        count:
+          type: integer
+          description: Maximum number of builds to store.
+        minimumBuildDate:
+          type: integer
+          format: int64
+          description: Earliest build date to store (epoch millis or ISO8601).
+        buildNumbersNotToBeDiscarded:
+          type: array
+          items:
+            type: integer
+          description: Build numbers that should not be removed.
+
+    # ─── Signed URL ─────────────────────────────────────────────────────
+
+    SignedUrlRequest:
+      type: object
+      required: [repo_path]
+      properties:
+        repo_path:
+          type: string
+          description: Full path to the artifact.
+        valid_for_secs:
+          type: integer
+          description: Number of seconds before the URL expires.
+        expiry:
+          type: integer
+          format: int64
+          description: Expiry date in Unix epoch time (milliseconds).
+
+    # ─── Distribution ───────────────────────────────────────────────────
+
+    DistributeRequest:
+      type: object
+      required: [targetRepo, packagesRepoPaths]
+      properties:
+        publish:
+          type: boolean
+          default: true
+          description: If true, artifacts are published when deployed to Bintray.
+        overrideExistingFiles:
+          type: boolean
+          default: false
+        gpgPassphrase:
+          type: string
+        async:
+          type: boolean
+          default: false
+        targetRepo:
+          type: string
+          description: The Distribution Repository target.
+        packagesRepoPaths:
+          type: array
+          items:
+            type: string
+          description: Array of local/distribution repo paths to distribute.
+        dryRun:
+          type: boolean
+          default: false
+
+    # ─── Compliance ─────────────────────────────────────────────────────
+
+    ComplianceInfo:
+      type: object
+      properties:
+        licenses:
+          type: array
+          items:
+            type: object
+            properties:
+              name:
+                type: string
+              url:
+                type: string
+        vulnerabilities:
+          type: array
+          items:
+            type: object
+            properties:
+              name:
+                type: string
+              url:
+                type: string
+
+    # ─── Tasks ──────────────────────────────────────────────────────────
+
+    BackgroundTasks:
+      type: object
+      properties:
+        tasks:
+          type: array
+          items:
+            type: object
+            properties:
+              id:
+                type: string
+              type:
+                type: string
+              state:
+                type: string
+                enum: [scheduled, running, stopped, cancelled]
+              started:
+                type: string
+                format: date-time
+              description:
+                type: string
+              nodeId:
+                type: string
+
+    # ─── RubyGem ────────────────────────────────────────────────────────
+
+    RubyGemVersion:
+      type: object
+      properties:
+        authors:
+          type: string
+        built_at:
+          type: string
+          format: date-time
+        created_at:
+          type: string
+          format: date-time
+        description:
+          type: string
+        downloads_count:
+          type: integer
+        metadata:
+          type: object
+        number:
+          type: string
+        summary:
+          type: string
+        platform:
+          type: string
+        ruby_version:
+          type: string
+        prerelease:
+          type: boolean
+        licenses:
+          type: array
+          items:
+            type: string
+        requirements:
+          type: array
+          items:
+            type: string
+        sha:
+          type: string
+
+    # ─── Common ─────────────────────────────────────────────────────────
+
+    InfoMessage:
+      type: object
+      properties:
+        info:
+          type: string

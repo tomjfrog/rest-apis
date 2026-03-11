@@ -1,0 +1,670 @@
+openapi: 3.0.3
+info:
+  title: JFrog Lifecycle Release Bundles REST APIs
+  description: REST APIs for lifecycle release bundles. Generated from All Platform REST APIs documentation.
+  version: 1.0.0
+
+servers:
+  - url: "{protocol}://{host}:{port}"
+    variables:
+      protocol:
+        default: https
+        enum: [http, https]
+      host:
+        default: localhost
+      port:
+        default: "8082"
+
+tags:
+  - name: Lifecycle Release Bundles
+
+paths:
+  /lifecycle/api/v2/distribution/abort/{release_bundle_name}/{release_bundle_version}:
+    put:
+      operationId: putDistributionAbort
+      summary: PUT {release_bundle_version}
+      description: Endpoint documented on page 220 of All Platform REST APIs.
+      tags: [Lifecycle Release Bundles]
+      parameters:
+        - name: release_bundle_name
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: release_bundle_version
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /lifecycle/api/v2/distribution/distribute/{release_bundle_name}/{release_bundle_version}:
+    post:
+      operationId: postDistributionDistribute
+      summary: POST {release_bundle_version}
+      description: Endpoint documented on page 218 of All Platform REST APIs.
+      tags: [Lifecycle Release Bundles]
+      parameters:
+        - name: release_bundle_name
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: release_bundle_version
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /lifecycle/api/v2/distribution/export/delete/{release_bundle_name}/{release_bundle_version}:
+    delete:
+      operationId: deleteExportDelete
+      summary: DELETE {release_bundle_version}
+      description: Endpoint documented on page 228 of All Platform REST APIs.
+      tags: [Lifecycle Release Bundles]
+      parameters:
+        - name: release_bundle_name
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: release_bundle_version
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /lifecycle/api/v2/distribution/export/status/{release_bundle_name}/{release_bundle_version}:
+    get:
+      operationId: getExportStatus
+      summary: GET {release_bundle_version}
+      description: Endpoint documented on page 227 of All Platform REST APIs.
+      tags: [Lifecycle Release Bundles]
+      parameters:
+        - name: release_bundle_name
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: release_bundle_version
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /lifecycle/api/v2/distribution/export/{release_bundle_name}/{release_bundle_version}:
+    post:
+      operationId: postDistributionExport
+      summary: POST {release_bundle_version}
+      description: Endpoint documented on page 227 of All Platform REST APIs.
+      tags: [Lifecycle Release Bundles]
+      parameters:
+        - name: release_bundle_name
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: release_bundle_version
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /lifecycle/api/v2/distribution/key/propagate/{key_name}:
+    post:
+      operationId: postKeyPropagate
+      summary: POST {key_name}
+      description: Endpoint documented on page 225 of All Platform REST APIs.
+      tags: [Lifecycle Release Bundles]
+      parameters:
+        - name: key_name
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /lifecycle/api/v2/distribution/remote_delete/{release_bundle_name}/{release_bundle_version}:
+    post:
+      operationId: postDistributionRemoteDelete
+      summary: POST {release_bundle_version}
+      description: Endpoint documented on page 224 of All Platform REST APIs.
+      tags: [Lifecycle Release Bundles]
+      parameters:
+        - name: release_bundle_name
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: release_bundle_version
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /lifecycle/api/v2/distribution/trackers/{release_bundle_name}/{release_bundle_version}/{distribution_id}:
+    get:
+      operationId: getDistributionTrackers
+      summary: GET {distribution_id}
+      description: Endpoint documented on page 223 of All Platform REST APIs.
+      tags: [Lifecycle Release Bundles]
+      parameters:
+        - name: release_bundle_name
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: release_bundle_version
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: distribution_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /lifecycle/api/v2/promotion/records/{name}:
+    get:
+      operationId: getPromotionRecords
+      summary: GET {name}
+      description: Endpoint documented on page 206 of All Platform REST APIs.
+      tags: [Lifecycle Release Bundles]
+      parameters:
+        - name: name
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /lifecycle/api/v2/promotion/records/{name}/{version}:
+    get:
+      operationId: getPromotionRecordsByNameVersion
+      summary: GET {version}
+      description: Endpoint documented on page 209 of All Platform REST APIs.
+      tags: [Lifecycle Release Bundles]
+      parameters:
+        - name: name
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: version
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    post:
+      operationId: postPromotionRecords
+      summary: POST {version}
+      description: Endpoint documented on page 202 of All Platform REST APIs.
+      tags: [Lifecycle Release Bundles]
+      parameters:
+        - name: name
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: version
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /lifecycle/api/v2/promotion/records/{name}/{version}/{created_mills}:
+    delete:
+      operationId: deletePromotionRecordsByCreatedMills
+      summary: DELETE {created_mills}
+      description: Endpoint documented on page 216 of All Platform REST APIs.
+      tags: [Lifecycle Release Bundles]
+      parameters:
+        - name: name
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: version
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: created_mills
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    get:
+      operationId: getPromotionRecordsByCreatedMills
+      summary: GET {created_mills}
+      description: Endpoint documented on page 212 of All Platform REST APIs.
+      tags: [Lifecycle Release Bundles]
+      parameters:
+        - name: name
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: version
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: created_mills
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /lifecycle/api/v2/promotion/statuses/{name}/{version}/{created_millis}:
+    get:
+      operationId: getPromotionStatuses
+      summary: GET {created_millis}
+      description: Endpoint documented on page 213 of All Platform REST APIs.
+      tags: [Lifecycle Release Bundles]
+      parameters:
+        - name: name
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: version
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: created_millis
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /lifecycle/api/v2/release_bundle:
+    patch:
+      operationId: patchV2ReleaseBundle
+      summary: PATCH release_bundle
+      description: Endpoint documented on page 169 of All Platform REST APIs.
+      tags: [Lifecycle Release Bundles]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    post:
+      operationId: postV2ReleaseBundle
+      summary: POST release_bundle
+      description: Endpoint documented on page 157 of All Platform REST APIs.
+      tags: [Lifecycle Release Bundles]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /lifecycle/api/v2/release_bundle/groups:
+    get:
+      operationId: getReleaseBundleGroups
+      summary: GET groups
+      description: Endpoint documented on page 176 of All Platform REST APIs.
+      tags: [Lifecycle Release Bundles]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /lifecycle/api/v2/release_bundle/names:
+    get:
+      operationId: getReleaseBundleNames
+      summary: GET names
+      description: Endpoint documented on page 175 of All Platform REST APIs.
+      tags: [Lifecycle Release Bundles]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /lifecycle/api/v2/release_bundle/records/{name}:
+    get:
+      operationId: getReleaseBundleRecords
+      summary: GET {name}
+      description: Endpoint documented on page 177 of All Platform REST APIs.
+      tags: [Lifecycle Release Bundles]
+      parameters:
+        - name: name
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /lifecycle/api/v2/release_bundle/records/{name}/{version}:
+    get:
+      operationId: getReleaseBundleRecordsByNameVersion
+      summary: GET {version}
+      description: Endpoint documented on page 188 of All Platform REST APIs.
+      tags: [Lifecycle Release Bundles]
+      parameters:
+        - name: name
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: version
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /lifecycle/api/v2/release_bundle/records/{name}/{version}/tag:
+    put:
+      operationId: putRecordsTag
+      summary: PUT tag
+      description: Endpoint documented on page 173 of All Platform REST APIs.
+      tags: [Lifecycle Release Bundles]
+      parameters:
+        - name: name
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: version
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /lifecycle/api/v2/release_bundle/records/{rb-name}/{rb-version}:
+    delete:
+      operationId: deleteReleaseBundleRecords
+      summary: DELETE {rb-version}
+      description: Endpoint documented on page 200 of All Platform REST APIs.
+      tags: [Lifecycle Release Bundles]
+      parameters:
+        - name: rb-name
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: rb-version
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /lifecycle/api/v2/release_bundle/records/{rb-name}/{rb-version}/tag:
+    delete:
+      operationId: deleteRecordsTag
+      summary: DELETE tag
+      description: Endpoint documented on page 174 of All Platform REST APIs.
+      tags: [Lifecycle Release Bundles]
+      parameters:
+        - name: rb-name
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: rb-version
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /lifecycle/api/v2/release_bundle/search-by-artifact:
+    get:
+      operationId: getReleaseBundleSearch
+      summary: GET search-by-artifact
+      description: Endpoint documented on page 192 of All Platform REST APIs.
+      tags: [Lifecycle Release Bundles]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /lifecycle/api/v2/release_bundle/signatures/{name}/{version}:
+    get:
+      operationId: getReleaseBundleSignatures
+      summary: GET {version}
+      description: Endpoint documented on page 198 of All Platform REST APIs.
+      tags: [Lifecycle Release Bundles]
+      parameters:
+        - name: name
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: version
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /lifecycle/api/v2/release_bundle/statuses/{name}/{version}:
+    get:
+      operationId: getReleaseBundleStatuses
+      summary: GET {version}
+      description: Endpoint documented on page 199 of All Platform REST APIs.
+      tags: [Lifecycle Release Bundles]
+      parameters:
+        - name: name
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: version
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /lifecycle/api/v2/release_bundle/{name}/{version}/finalize:
+    post:
+      operationId: postReleaseBundleFinalize
+      summary: POST finalize
+      description: Endpoint documented on page 172 of All Platform REST APIs.
+      tags: [Lifecycle Release Bundles]
+      parameters:
+        - name: name
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: version
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied

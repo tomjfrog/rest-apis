@@ -1,0 +1,336 @@
+openapi: 3.0.3
+info:
+  title: JFrog Artifactory Other REST APIs
+  description: REST APIs for artifactory other. Generated from All Platform REST APIs documentation.
+  version: 1.0.0
+
+servers:
+  - url: "{protocol}://{host}:{port}"
+    variables:
+      protocol:
+        default: https
+        enum: [http, https]
+      host:
+        default: localhost
+      port:
+        default: "8082"
+
+tags:
+  - name: Artifactory Other
+
+paths:
+  /artifactory/api/v1/projects:
+    get:
+      operationId: getV1Projects
+      summary: GET projects
+      description: Endpoint documented on page 861 of All Platform REST APIs.
+      tags: [Artifactory Other]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/v1/scim/v2/Groups:
+    get:
+      operationId: getV2Groups
+      summary: GET Groups
+      description: Endpoint documented on page 563 of All Platform REST APIs.
+      tags: [Artifactory Other]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/v1/scim/v2/Groups/{groupName}:
+    get:
+      operationId: getV2GroupsByName
+      summary: GET {groupName}
+      description: Endpoint documented on page 563 of All Platform REST APIs.
+      tags: [Artifactory Other]
+      parameters:
+        - name: groupName
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/v1/service_trust/pairing/{repokey}:
+    put:
+      operationId: putPairingRepokey
+      summary: PUT repokey
+      description: Endpoint documented on page 542 of All Platform REST APIs.
+      tags: [Artifactory Other]
+      parameters:
+        - name: repokey
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/vcs/branches/{repoKey}/{userOrg}/{repo}:
+    get:
+      operationId: getVcsBranches
+      summary: GET {repo}
+      description: Endpoint documented on page 433 of All Platform REST APIs.
+      tags: [Artifactory Other]
+      parameters:
+        - name: repoKey
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: userOrg
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: repo
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/vcs/refs/{repoKey}/{userOrg}/{repo}:
+    get:
+      operationId: getVcsRefs
+      summary: GET {repo}
+      description: Endpoint documented on page 433 of All Platform REST APIs.
+      tags: [Artifactory Other]
+      parameters:
+        - name: repoKey
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: userOrg
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: repo
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/vcs/tags/{repoKey}/{userOrg}/{repo}:
+    get:
+      operationId: getVcsTags
+      summary: GET {repo}
+      description: Endpoint documented on page 432 of All Platform REST APIs.
+      tags: [Artifactory Other]
+      parameters:
+        - name: repoKey
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: userOrg
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: repo
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/versions/{repo}/{path}:
+    get:
+      operationId: getApiVersions
+      summary: GET {path}
+      description: Endpoint documented on page 379 of All Platform REST APIs.
+      tags: [Artifactory Other]
+      parameters:
+        - name: repo
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: path
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/yum/{repoKey}:
+    post:
+      operationId: postApiYum
+      summary: POST {repoKey}
+      description: Endpoint documented on page 423 of All Platform REST APIs.
+      tags: [Artifactory Other]
+      parameters:
+        - name: repoKey
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/libs:
+    delete:
+      operationId: deleteArtifactoryLibs
+      summary: DELETE libs
+      description: Endpoint documented on page 126 of All Platform REST APIs.
+      tags: [Artifactory Other]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    get:
+      operationId: getArtifactoryLibs
+      summary: GET libs
+      description: Endpoint documented on page 144 of All Platform REST APIs.
+      tags: [Artifactory Other]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/path1/to/repo-key/:
+    put:
+      operationId: putToRepoKey
+      summary: PUT repo-key
+      description: Endpoint documented on page 141 of All Platform REST APIs.
+      tags: [Artifactory Other]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/repo-key/path/to/artifact.ext:
+    get:
+      operationId: getToArtifact.ext
+      summary: GET artifact.ext
+      description: Endpoint documented on page 144 of All Platform REST APIs.
+      tags: [Artifactory Other]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    put:
+      operationId: putToArtifact.ext
+      summary: PUT artifact.ext
+      description: Endpoint documented on page 139 of All Platform REST APIs.
+      tags: [Artifactory Other]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/repo-key/path/to/directory/:
+    put:
+      operationId: putToDirectory
+      summary: PUT directory
+      description: Endpoint documented on page 147 of All Platform REST APIs.
+      tags: [Artifactory Other]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/repo-key/path/to/file-or-folder:
+    delete:
+      operationId: deleteToFileOr
+      summary: DELETE file-or-folder
+      description: Endpoint documented on page 150 of All Platform REST APIs.
+      tags: [Artifactory Other]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied

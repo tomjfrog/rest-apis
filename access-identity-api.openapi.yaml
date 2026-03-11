@@ -1,0 +1,660 @@
+openapi: 3.0.3
+info:
+  title: JFrog Access Identity REST APIs
+  description: REST APIs for access identity. Generated from All Platform REST APIs documentation.
+  version: 1.0.0
+
+servers:
+  - url: "{protocol}://{host}:{port}"
+    variables:
+      protocol:
+        default: https
+        enum: [http, https]
+      host:
+        default: localhost
+      port:
+        default: "8082"
+
+tags:
+  - name: Access Identity
+
+paths:
+  /access/api/v1/ldap/settings:
+    get:
+      operationId: getLdapSettings
+      summary: GET settings
+      description: Endpoint documented on page 676 of All Platform REST APIs.
+      tags: [Access Identity]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    post:
+      operationId: postLdapSettings
+      summary: POST settings
+      description: Endpoint documented on page 675 of All Platform REST APIs.
+      tags: [Access Identity]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    put:
+      operationId: putLdapSettings
+      summary: PUT settings
+      description: Endpoint documented on page 677 of All Platform REST APIs.
+      tags: [Access Identity]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /access/api/v1/ldap/settings/{ldap_setting_key}:
+    delete:
+      operationId: deleteLdapSettings
+      summary: DELETE {ldap_setting_key}
+      description: Endpoint documented on page 677 of All Platform REST APIs.
+      tags: [Access Identity]
+      parameters:
+        - name: ldap_setting_key
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    get:
+      operationId: getLdapSettingsByKey
+      summary: GET {ldap_setting_key}
+      description: Endpoint documented on page 677 of All Platform REST APIs.
+      tags: [Access Identity]
+      parameters:
+        - name: ldap_setting_key
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /access/api/v1/oidc:
+    get:
+      operationId: getV1Oidc
+      summary: GET oidc
+      description: Endpoint documented on page 568 of All Platform REST APIs.
+      tags: [Access Identity]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    post:
+      operationId: postV1Oidc
+      summary: POST oidc
+      description: Endpoint documented on page 566 of All Platform REST APIs.
+      tags: [Access Identity]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    put:
+      operationId: putV1Oidc
+      summary: PUT oidc
+      description: Endpoint documented on page 570 of All Platform REST APIs.
+      tags: [Access Identity]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /access/api/v1/oidc/token:
+    post:
+      operationId: postOidcToken
+      summary: POST token
+      description: Endpoint documented on page 579 of All Platform REST APIs.
+      tags: [Access Identity]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /access/api/v1/oidc/{provider}:
+    delete:
+      operationId: deleteV1Oidc
+      summary: DELETE {provider}
+      description: Endpoint documented on page 571 of All Platform REST APIs.
+      tags: [Access Identity]
+      parameters:
+        - name: provider
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    get:
+      operationId: getV1OidcByProvider
+      summary: GET {provider}
+      description: Endpoint documented on page 569 of All Platform REST APIs.
+      tags: [Access Identity]
+      parameters:
+        - name: provider
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /access/api/v1/oidc/{provider_name}/identity_mappings:
+    post:
+      operationId: postOidcIdentityMappings
+      summary: POST identity_mappings
+      description: Endpoint documented on page 571 of All Platform REST APIs.
+      tags: [Access Identity]
+      parameters:
+        - name: provider_name
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /access/api/v1/oidc/{provider_name}/identity_mappings/:
+    get:
+      operationId: getOidcIdentityMappings
+      summary: GET identity_mappings
+      description: Endpoint documented on page 574 of All Platform REST APIs.
+      tags: [Access Identity]
+      parameters:
+        - name: provider_name
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /access/api/v1/oidc/{provider_name}/identity_mappings/{identity_mapping_name}:
+    get:
+      operationId: getOidcIdentityMappingsByName
+      summary: GET {identity_mapping_name}
+      description: Endpoint documented on page 576 of All Platform REST APIs.
+      tags: [Access Identity]
+      parameters:
+        - name: provider_name
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: identity_mapping_name
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /access/api/v1/oidc/{provider_name}/identity_mappings/{mapping_name}:
+    delete:
+      operationId: deleteOidcIdentityMappings
+      summary: DELETE {mapping_name}
+      description: Endpoint documented on page 579 of All Platform REST APIs.
+      tags: [Access Identity]
+      parameters:
+        - name: provider_name
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: mapping_name
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    put:
+      operationId: putOidcIdentityMappings
+      summary: PUT {mapping_name}
+      description: Endpoint documented on page 578 of All Platform REST APIs.
+      tags: [Access Identity]
+      parameters:
+        - name: provider_name
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: mapping_name
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /access/api/v1/saml:
+    get:
+      operationId: getV1Saml
+      summary: GET saml
+      description: Endpoint documented on page 680 of All Platform REST APIs.
+      tags: [Access Identity]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    post:
+      operationId: postV1Saml
+      summary: POST saml
+      description: Endpoint documented on page 681 of All Platform REST APIs.
+      tags: [Access Identity]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /access/api/v1/saml/{saml_setting_name}:
+    get:
+      operationId: getV1SamlBySettingName
+      summary: GET {saml_setting_name}
+      description: Endpoint documented on page 681 of All Platform REST APIs.
+      tags: [Access Identity]
+      parameters:
+        - name: saml_setting_name
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /access/api/v1/saml/{setting_name}:
+    delete:
+      operationId: deleteV1Saml
+      summary: DELETE {setting_name}
+      description: Endpoint documented on page 682 of All Platform REST APIs.
+      tags: [Access Identity]
+      parameters:
+        - name: setting_name
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    put:
+      operationId: putV1Saml
+      summary: PUT {setting_name}
+      description: Endpoint documented on page 682 of All Platform REST APIs.
+      tags: [Access Identity]
+      parameters:
+        - name: setting_name
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /access/api/v1/scim/v2/Groups:
+    get:
+      operationId: getV2Groups
+      summary: GET Groups
+      description: Endpoint documented on page 562 of All Platform REST APIs.
+      tags: [Access Identity]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    post:
+      operationId: postV2Groups
+      summary: POST Groups
+      description: Endpoint documented on page 564 of All Platform REST APIs.
+      tags: [Access Identity]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /access/api/v1/scim/v2/Groups/{groupName}:
+    delete:
+      operationId: deleteV2Groups
+      summary: DELETE {groupName}
+      description: Endpoint documented on page 566 of All Platform REST APIs.
+      tags: [Access Identity]
+      parameters:
+        - name: groupName
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    patch:
+      operationId: patchV2Groups
+      summary: PATCH {groupName}
+      description: Endpoint documented on page 565 of All Platform REST APIs.
+      tags: [Access Identity]
+      parameters:
+        - name: groupName
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /access/api/v1/scim/v2/ResourceTypes:
+    get:
+      operationId: getV2Resourcetypes
+      summary: GET ResourceTypes
+      description: Endpoint documented on page 547 of All Platform REST APIs.
+      tags: [Access Identity]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /access/api/v1/scim/v2/Schemas:
+    get:
+      operationId: getV2Schemas
+      summary: GET Schemas
+      description: Endpoint documented on page 548 of All Platform REST APIs.
+      tags: [Access Identity]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /access/api/v1/scim/v2/Schemas/{schemaID}:
+    get:
+      operationId: getV2SchemasById
+      summary: GET {schemaID}
+      description: Endpoint documented on page 552 of All Platform REST APIs.
+      tags: [Access Identity]
+      parameters:
+        - name: schemaID
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /access/api/v1/scim/v2/ServiceProviderConfigs:
+    get:
+      operationId: getV2Serviceproviderconfigs
+      summary: GET ServiceProviderConfigs
+      description: Endpoint documented on page 556 of All Platform REST APIs.
+      tags: [Access Identity]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /access/api/v1/scim/v2/Users:
+    get:
+      operationId: getV2Users
+      summary: GET Users
+      description: Endpoint documented on page 557 of All Platform REST APIs.
+      tags: [Access Identity]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    post:
+      operationId: postV2Users
+      summary: POST Users
+      description: Endpoint documented on page 559 of All Platform REST APIs.
+      tags: [Access Identity]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /access/api/v1/scim/v2/Users/{id}:
+    delete:
+      operationId: deleteV2Users
+      summary: DELETE {id}
+      description: Endpoint documented on page 562 of All Platform REST APIs.
+      tags: [Access Identity]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    get:
+      operationId: getV2UsersById
+      summary: GET {id}
+      description: Endpoint documented on page 558 of All Platform REST APIs.
+      tags: [Access Identity]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    patch:
+      operationId: patchV2Users
+      summary: PATCH {id}
+      description: Endpoint documented on page 561 of All Platform REST APIs.
+      tags: [Access Identity]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    put:
+      operationId: putV2Users
+      summary: PUT {id}
+      description: Endpoint documented on page 560 of All Platform REST APIs.
+      tags: [Access Identity]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied

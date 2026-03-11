@@ -1,0 +1,166 @@
+openapi: 3.0.3
+info:
+  title: JFrog Access Integrations REST APIs
+  description: REST APIs for access integrations. Generated from All Platform REST APIs documentation.
+  version: 1.0.0
+
+servers:
+  - url: "{protocol}://{host}:{port}"
+    variables:
+      protocol:
+        default: https
+        enum: [http, https]
+      host:
+        default: localhost
+      port:
+        default: "8082"
+
+tags:
+  - name: Access Integrations
+
+paths:
+  /access/api/v1/aws/iam_role:
+    put:
+      operationId: putAwsIamRole
+      summary: PUT iam_role
+      description: Endpoint documented on page 580 of All Platform REST APIs.
+      tags: [Access Integrations]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /access/api/v1/aws/iam_role/{username}:
+    delete:
+      operationId: deleteAwsIamRole
+      summary: DELETE {username}
+      description: Endpoint documented on page 581 of All Platform REST APIs.
+      tags: [Access Integrations]
+      parameters:
+        - name: username
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    get:
+      operationId: getAwsIamRole
+      summary: GET {username}
+      description: Endpoint documented on page 581 of All Platform REST APIs.
+      tags: [Access Integrations]
+      parameters:
+        - name: username
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /access/api/v1/cert/ca:
+    get:
+      operationId: getCertCa
+      summary: GET ca
+      description: Endpoint documented on page 584 of All Platform REST APIs.
+      tags: [Access Integrations]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /access/api/v1/cert/root:
+    get:
+      operationId: getCertRoot
+      summary: GET root
+      description: Endpoint documented on page 583 of All Platform REST APIs.
+      tags: [Access Integrations]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /access/api/v1/crowd:
+    put:
+      operationId: putV1Crowd
+      summary: PUT crowd
+      description: Endpoint documented on page 674 of All Platform REST APIs.
+      tags: [Access Integrations]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /access/api/v1/crowd/settings:
+    get:
+      operationId: getCrowdSettings
+      summary: GET settings
+      description: Endpoint documented on page 674 of All Platform REST APIs.
+      tags: [Access Integrations]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /access/api/v1/httpsso:
+    get:
+      operationId: getV1Httpsso
+      summary: GET httpsso
+      description: Endpoint documented on page 675 of All Platform REST APIs.
+      tags: [Access Integrations]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    put:
+      operationId: putV1Httpsso
+      summary: PUT httpsso
+      description: Endpoint documented on page 675 of All Platform REST APIs.
+      tags: [Access Integrations]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied

@@ -1,0 +1,51 @@
+openapi: 3.0.3
+info:
+  title: JFrog Access Lifecycle REST APIs
+  description: REST APIs for access lifecycle. Generated from All Platform REST APIs documentation.
+  version: 1.0.0
+
+servers:
+  - url: "{protocol}://{host}:{port}"
+    variables:
+      protocol:
+        default: https
+        enum: [http, https]
+      host:
+        default: localhost
+      port:
+        default: "8082"
+
+tags:
+  - name: Access Lifecycle
+
+paths:
+  /access/api/v2/lifecycle/:
+    patch:
+      operationId: patchV2Lifecycle
+      summary: PATCH lifecycle
+      description: Endpoint documented on page 80 of All Platform REST APIs.
+      tags: [Access Lifecycle]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /access/api/v2/stages/:
+    post:
+      operationId: postV2Stages
+      summary: POST stages
+      description: Endpoint documented on page 73 of All Platform REST APIs.
+      tags: [Access Lifecycle]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied

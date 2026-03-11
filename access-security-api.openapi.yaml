@@ -1,0 +1,255 @@
+openapi: 3.0.3
+info:
+  title: JFrog Access Security REST APIs
+  description: REST APIs for access security. Generated from All Platform REST APIs documentation.
+  version: 1.0.0
+
+servers:
+  - url: "{protocol}://{host}:{port}"
+    variables:
+      protocol:
+        default: https
+        enum: [http, https]
+      host:
+        default: localhost
+      port:
+        default: "8082"
+
+tags:
+  - name: Access Security
+
+paths:
+  /access/api/v1/config/security/authentication/basic_authentication_enabled:
+    get:
+      operationId: getAuthenticationBasicAuthentication
+      summary: GET basic_authentication_enabled
+      description: Endpoint documented on page 683 of All Platform REST APIs.
+      tags: [Access Security]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    put:
+      operationId: putAuthenticationBasicAuthentication
+      summary: PUT basic_authentication_enabled
+      description: Endpoint documented on page 683 of All Platform REST APIs.
+      tags: [Access Security]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /access/api/v1/config/security/password_policy:
+    patch:
+      operationId: patchSecurityPasswordPolicy
+      summary: PATCH password_policy
+      description: Endpoint documented on page 582 of All Platform REST APIs.
+      tags: [Access Security]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    put:
+      operationId: putSecurityPasswordPolicy
+      summary: PUT password_policy
+      description: Endpoint documented on page 581 of All Platform REST APIs.
+      tags: [Access Security]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /access/api/v1/config/token/default_expiry:
+    get:
+      operationId: getTokenDefaultExpiry
+      summary: GET default_expiry
+      description: Endpoint documented on page 540 of All Platform REST APIs.
+      tags: [Access Security]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    put:
+      operationId: putTokenDefaultExpiry
+      summary: PUT default_expiry
+      description: Endpoint documented on page 540 of All Platform REST APIs.
+      tags: [Access Security]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /access/api/v1/logshipping/config:
+    post:
+      operationId: postLogshippingConfig
+      summary: POST config
+      description: Endpoint documented on page 583 of All Platform REST APIs.
+      tags: [Access Security]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /access/api/v1/tokens:
+    get:
+      operationId: getV1Tokens
+      summary: GET tokens
+      description: Endpoint documented on page 535 of All Platform REST APIs.
+      tags: [Access Security]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    post:
+      operationId: postV1Tokens
+      summary: POST tokens
+      description: Endpoint documented on page 528 of All Platform REST APIs.
+      tags: [Access Security]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /access/api/v1/tokens/my-id-is-here:
+    delete:
+      operationId: deleteTokensMyId
+      summary: DELETE my-id-is-here
+      description: Endpoint documented on page 538 of All Platform REST APIs.
+      tags: [Access Security]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    get:
+      operationId: getTokensMyId
+      summary: GET my-id-is-here
+      description: Endpoint documented on page 537 of All Platform REST APIs.
+      tags: [Access Security]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /access/api/v1/tokens/revoke:
+    delete:
+      operationId: deleteTokensRevoke
+      summary: DELETE revoke
+      description: Endpoint documented on page 538 of All Platform REST APIs.
+      tags: [Access Security]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /access/api/v1/vault/configs:
+    get:
+      operationId: getVaultConfigs
+      summary: GET configs
+      description: Endpoint documented on page 585 of All Platform REST APIs.
+      tags: [Access Security]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /access/api/v1/vault/configs/hashicorp:
+    delete:
+      operationId: deleteConfigsHashicorp
+      summary: DELETE hashicorp
+      description: Endpoint documented on page 585 of All Platform REST APIs.
+      tags: [Access Security]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    put:
+      operationId: putConfigsHashicorp
+      summary: PUT hashicorp
+      description: Endpoint documented on page 584 of All Platform REST APIs.
+      tags: [Access Security]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /access/api/v1/vault/configs/test:
+    post:
+      operationId: postConfigsTest
+      summary: POST test
+      description: Endpoint documented on page 586 of All Platform REST APIs.
+      tags: [Access Security]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied

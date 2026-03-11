@@ -1,0 +1,246 @@
+openapi: 3.0.3
+info:
+  title: JFrog Artifactory Search REST APIs
+  description: REST APIs for artifactory search. Generated from All Platform REST APIs documentation.
+  version: 1.0.0
+
+servers:
+  - url: "{protocol}://{host}:{port}"
+    variables:
+      protocol:
+        default: https
+        enum: [http, https]
+      host:
+        default: localhost
+      port:
+        default: "8082"
+
+tags:
+  - name: Artifactory Search
+
+paths:
+  /artifactory/api/search/aql:
+    post:
+      operationId: postSearchAql
+      summary: POST aql
+      description: Endpoint documented on page 370 of All Platform REST APIs.
+      tags: [Artifactory Search]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/search/artifact:
+    get:
+      operationId: getSearchArtifact
+      summary: GET artifact
+      description: Endpoint documented on page 370 of All Platform REST APIs.
+      tags: [Artifactory Search]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/search/badChecksum:
+    get:
+      operationId: getSearchBadchecksum
+      summary: GET badChecksum
+      description: Endpoint documented on page 374 of All Platform REST APIs.
+      tags: [Artifactory Search]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/search/buildArtifacts:
+    post:
+      operationId: postSearchBuildartifacts
+      summary: POST buildArtifacts
+      description: Endpoint documented on page 379 of All Platform REST APIs.
+      tags: [Artifactory Search]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/search/checksum:
+    get:
+      operationId: getSearchChecksum
+      summary: GET checksum
+      description: Endpoint documented on page 373 of All Platform REST APIs.
+      tags: [Artifactory Search]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/search/creation:
+    get:
+      operationId: getSearchCreation
+      summary: GET creation
+      description: Endpoint documented on page 375 of All Platform REST APIs.
+      tags: [Artifactory Search]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/search/dates:
+    get:
+      operationId: getSearchDates
+      summary: GET dates
+      description: Endpoint documented on page 374 of All Platform REST APIs.
+      tags: [Artifactory Search]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/search/dependency:
+    get:
+      operationId: getSearchDependency
+      summary: GET dependency
+      description: Endpoint documented on page 376 of All Platform REST APIs.
+      tags: [Artifactory Search]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/search/gavc:
+    get:
+      operationId: getSearchGavc
+      summary: GET gavc
+      description: Endpoint documented on page 371 of All Platform REST APIs.
+      tags: [Artifactory Search]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/search/latestVersion:
+    get:
+      operationId: getSearchLatestversion
+      summary: GET latestVersion
+      description: Endpoint documented on page 378 of All Platform REST APIs.
+      tags: [Artifactory Search]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/search/license:
+    get:
+      operationId: getSearchLicense
+      summary: GET license
+      description: Endpoint documented on page 377 of All Platform REST APIs.
+      tags: [Artifactory Search]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/search/pattern:
+    get:
+      operationId: getSearchPattern
+      summary: GET pattern
+      description: Endpoint documented on page 376 of All Platform REST APIs.
+      tags: [Artifactory Search]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/search/prop:
+    get:
+      operationId: getSearchProp
+      summary: GET prop
+      description: Endpoint documented on page 373 of All Platform REST APIs.
+      tags: [Artifactory Search]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/search/usage:
+    get:
+      operationId: getSearchUsage
+      summary: GET usage
+      description: Endpoint documented on page 374 of All Platform REST APIs.
+      tags: [Artifactory Search]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/search/versions:
+    get:
+      operationId: getSearchVersions
+      summary: GET versions
+      description: Endpoint documented on page 377 of All Platform REST APIs.
+      tags: [Artifactory Search]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied

@@ -1,0 +1,902 @@
+openapi: 3.0.3
+info:
+  title: JFrog Artifactory Archive REST APIs
+  description: REST APIs for artifactory archive. Generated from All Platform REST APIs documentation.
+  version: 1.0.0
+
+servers:
+  - url: "{protocol}://{host}:{port}"
+    variables:
+      protocol:
+        default: https
+        enum: [http, https]
+      host:
+        default: localhost
+      port:
+        default: "8082"
+
+tags:
+  - name: Artifactory Archive
+
+paths:
+  /artifactory/api/archive/download/my-local-repo/path/to/folder:
+    get:
+      operationId: getToFolder
+      summary: GET folder
+      description: Endpoint documented on page 146 of All Platform REST APIs.
+      tags: [Artifactory Archive]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/archive/v2/packages/policies:
+    get:
+      operationId: getPackagesPolicies
+      summary: GET policies
+      description: Endpoint documented on page 267 of All Platform REST APIs.
+      tags: [Artifactory Archive]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/archive/v2/packages/policies/forceDisableAll:
+    put:
+      operationId: putPoliciesForcedisableall
+      summary: PUT forceDisableAll
+      description: Endpoint documented on page 279 of All Platform REST APIs.
+      tags: [Artifactory Archive]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/archive/v2/packages/policies/runs/downloadReport:
+    get:
+      operationId: getRunsDownloadreport
+      summary: GET downloadReport
+      description: Endpoint documented on page 263 of All Platform REST APIs.
+      tags: [Artifactory Archive]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/archive/v2/packages/policies/runs/summaryReports:
+    get:
+      operationId: getRunsSummaryreports
+      summary: GET summaryReports
+      description: Endpoint documented on page 264 of All Platform REST APIs.
+      tags: [Artifactory Archive]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/archive/v2/packages/policies/{policyKey}:
+    delete:
+      operationId: deletePackagesPolicies
+      summary: DELETE {policyKey}
+      description: Endpoint documented on page 279 of All Platform REST APIs.
+      tags: [Artifactory Archive]
+      parameters:
+        - name: policyKey
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    get:
+      operationId: getPackagesPoliciesByKey
+      summary: GET {policyKey}
+      description: Endpoint documented on page 272 of All Platform REST APIs.
+      tags: [Artifactory Archive]
+      parameters:
+        - name: policyKey
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    post:
+      operationId: postPackagesPolicies
+      summary: POST {policyKey}
+      description: Endpoint documented on page 257 of All Platform REST APIs.
+      tags: [Artifactory Archive]
+      parameters:
+        - name: policyKey
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    put:
+      operationId: putPackagesPolicies
+      summary: PUT {policyKey}
+      description: Endpoint documented on page 275 of All Platform REST APIs.
+      tags: [Artifactory Archive]
+      parameters:
+        - name: policyKey
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/archive/v2/packages/policies/{policyKey}/enablement:
+    post:
+      operationId: postPoliciesEnablement
+      summary: POST enablement
+      description: Endpoint documented on page 261 of All Platform REST APIs.
+      tags: [Artifactory Archive]
+      parameters:
+        - name: policyKey
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/archive/v2/packages/policies/{policyKey}/run:
+    put:
+      operationId: putPoliciesRun
+      summary: PUT run
+      description: Endpoint documented on page 262 of All Platform REST APIs.
+      tags: [Artifactory Archive]
+      parameters:
+        - name: policyKey
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/archive/v2/policies/runs/forceStopAll:
+    put:
+      operationId: putRunsForcestopall
+      summary: PUT forceStopAll
+      description: Endpoint documented on page 280 of All Platform REST APIs.
+      tags: [Artifactory Archive]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/archive/v2/policies/runs/{runId}:
+    put:
+      operationId: putPoliciesRuns
+      summary: PUT {runId}
+      description: Endpoint documented on page 280 of All Platform REST APIs.
+      tags: [Artifactory Archive]
+      parameters:
+        - name: runId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/archive/v2/restore/packages:
+    post:
+      operationId: postRestorePackages
+      summary: POST packages
+      description: Endpoint documented on page 282 of All Platform REST APIs.
+      tags: [Artifactory Archive]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/retention/archive/executions:
+    get:
+      operationId: getArchiveExecutions
+      summary: GET executions
+      description: Endpoint documented on page 314 of All Platform REST APIs.
+      tags: [Artifactory Archive]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/retention/archive/policies:
+    get:
+      operationId: getArchivePolicies
+      summary: GET policies
+      description: Endpoint documented on page 300 of All Platform REST APIs.
+      tags: [Artifactory Archive]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/retention/archive/policies/convertToAql:
+    post:
+      operationId: postPoliciesConverttoaql
+      summary: POST convertToAql
+      description: Endpoint documented on page 289 of All Platform REST APIs.
+      tags: [Artifactory Archive]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/retention/archive/policies/preview:
+    post:
+      operationId: postPoliciesPreview
+      summary: POST preview
+      description: Endpoint documented on page 307 of All Platform REST APIs.
+      tags: [Artifactory Archive]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/retention/archive/policies/{key}:
+    delete:
+      operationId: deleteArchivePolicies
+      summary: DELETE {key}
+      description: Endpoint documented on page 299 of All Platform REST APIs.
+      tags: [Artifactory Archive]
+      parameters:
+        - name: key
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    post:
+      operationId: postArchivePolicies
+      summary: POST {key}
+      description: Endpoint documented on page 284 of All Platform REST APIs.
+      tags: [Artifactory Archive]
+      parameters:
+        - name: key
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    put:
+      operationId: putArchivePolicies
+      summary: PUT {key}
+      description: Endpoint documented on page 294 of All Platform REST APIs.
+      tags: [Artifactory Archive]
+      parameters:
+        - name: key
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/retention/archive/policies/{key}/preview:
+    post:
+      operationId: postPoliciesPreviewByKey
+      summary: POST preview
+      description: Endpoint documented on page 306 of All Platform REST APIs.
+      tags: [Artifactory Archive]
+      parameters:
+        - name: key
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/retention/archive/policies/{key}/stop:
+    post:
+      operationId: postPoliciesStop
+      summary: POST stop
+      description: Endpoint documented on page 299 of All Platform REST APIs.
+      tags: [Artifactory Archive]
+      parameters:
+        - name: key
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/retention/archive/policies/{key}/trigger:
+    post:
+      operationId: postPoliciesTrigger
+      summary: POST trigger
+      description: Endpoint documented on page 294 of All Platform REST APIs.
+      tags: [Artifactory Archive]
+      parameters:
+        - name: key
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/retention/archive/policies/{policyKey}:
+    get:
+      operationId: getArchivePoliciesByKey
+      summary: GET {policyKey}
+      description: Endpoint documented on page 303 of All Platform REST APIs.
+      tags: [Artifactory Archive]
+      parameters:
+        - name: policyKey
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/retention/namespace:
+    get:
+      operationId: getRetentionNamespace
+      summary: GET namespace
+      description: Endpoint documented on page 311 of All Platform REST APIs.
+      tags: [Artifactory Archive]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/retention/restore:
+    post:
+      operationId: postRetentionRestore
+      summary: POST restore
+      description: Endpoint documented on page 311 of All Platform REST APIs.
+      tags: [Artifactory Archive]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/retention/restore/executions:
+    get:
+      operationId: getRestoreExecutions
+      summary: GET executions
+      description: Endpoint documented on page 316 of All Platform REST APIs.
+      tags: [Artifactory Archive]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/retention/search:
+    post:
+      operationId: postRetentionSearch
+      summary: POST search
+      description: Endpoint documented on page 309 of All Platform REST APIs.
+      tags: [Artifactory Archive]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/retention/searchPackages:
+    post:
+      operationId: postRetentionSearchpackages
+      summary: POST searchPackages
+      description: Endpoint documented on page 281 of All Platform REST APIs.
+      tags: [Artifactory Archive]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    post:
+      operationId: postRetentionSearchpackages
+      summary: POST searchPackages
+      description: Endpoint documented on page 310 of All Platform REST APIs.
+      tags: [Artifactory Archive]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/search/archive:
+    get:
+      operationId: getSearchArchive
+      summary: GET archive
+      description: Endpoint documented on page 371 of All Platform REST APIs.
+      tags: [Artifactory Archive]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/system/support/bundle/B1-1551008826805/archive:
+    get:
+      operationId: getB11551008826805Archive
+      summary: GET archive
+      description: Endpoint documented on page 690 of All Platform REST APIs.
+      tags: [Artifactory Archive]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/system/support/bundle/{bundle-id}/archive:
+    get:
+      operationId: getBundleArchive
+      summary: GET archive
+      description: Endpoint documented on page 690 of All Platform REST APIs.
+      tags: [Artifactory Archive]
+      parameters:
+        - name: bundle-id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/v1/bundle/retention/audit:
+    get:
+      operationId: getRetentionAudit
+      summary: GET audit
+      description: Endpoint documented on page 489 of All Platform REST APIs.
+      tags: [Artifactory Archive]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/v1/bundle/retention/config:
+    get:
+      operationId: getRetentionConfig
+      summary: GET config
+      description: Endpoint documented on page 487 of All Platform REST APIs.
+      tags: [Artifactory Archive]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    post:
+      operationId: postRetentionConfig
+      summary: POST config
+      description: Endpoint documented on page 487 of All Platform REST APIs.
+      tags: [Artifactory Archive]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/v1/bundle/retention/config/enable:
+    get:
+      operationId: getConfigEnable
+      summary: GET enable
+      description: Endpoint documented on page 486 of All Platform REST APIs.
+      tags: [Artifactory Archive]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    post:
+      operationId: postConfigEnable
+      summary: POST enable
+      description: Endpoint documented on page 487 of All Platform REST APIs.
+      tags: [Artifactory Archive]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/v1/bundle/retention/delete:
+    post:
+      operationId: postRetentionDelete
+      summary: POST delete
+      description: Endpoint documented on page 489 of All Platform REST APIs.
+      tags: [Artifactory Archive]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/v1/bundle/retention/keep:
+    post:
+      operationId: postRetentionKeep
+      summary: POST keep
+      description: Endpoint documented on page 490 of All Platform REST APIs.
+      tags: [Artifactory Archive]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/v1/bundle/retention/report:
+    post:
+      operationId: postRetentionReport
+      summary: POST report
+      description: Endpoint documented on page 488 of All Platform REST APIs.
+      tags: [Artifactory Archive]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/vcs/downloadBranch/{repoKey}/{userOrg}/{repo}/archive/refs/{branch-name}:
+    get:
+      operationId: getArchiveRefsBranch
+      summary: GET {branch-name}
+      description: Endpoint documented on page 436 of All Platform REST APIs.
+      tags: [Artifactory Archive]
+      parameters:
+        - name: repoKey
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: userOrg
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: repo
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: branch-name
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/vcs/downloadBranchFile/{repoKey}/{userOrg}/{repo}/archive/refs/{branch-name}!{file-path}:
+    get:
+      operationId: getArchiveRefsBranchFile
+      summary: GET {branch-name}!{file-path}
+      description: Endpoint documented on page 436 of All Platform REST APIs.
+      tags: [Artifactory Archive]
+      parameters:
+        - name: repoKey
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: userOrg
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: repo
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: branch-name
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: file-path
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/vcs/downloadTag/{repoKey}/{userOrg}/{repo}/archive/refs/{tag-name}:
+    get:
+      operationId: getArchiveRefsTag
+      summary: GET {tag-name}
+      description: Endpoint documented on page 436 of All Platform REST APIs.
+      tags: [Artifactory Archive]
+      parameters:
+        - name: repoKey
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: userOrg
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: repo
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: tag-name
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/vcs/downloadTagFile/{repoKey}/{userOrg}/{repo}/archive/refs/{tag-name}!{file-path}:
+    get:
+      operationId: getArchiveRefsTagFile
+      summary: GET {tag-name}!{file-path}
+      description: Endpoint documented on page 436 of All Platform REST APIs.
+      tags: [Artifactory Archive]
+      parameters:
+        - name: repoKey
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: userOrg
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: repo
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: tag-name
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: file-path
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/repo-key/path/to/artifact.jar!/path/to/archived/resource:
+    get:
+      operationId: getArchivedResource
+      summary: GET resource
+      description: Endpoint documented on page 146 of All Platform REST APIs.
+      tags: [Artifactory Archive]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
