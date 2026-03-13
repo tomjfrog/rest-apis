@@ -198,3 +198,37 @@ To re-run a similar pipeline:
 6. Generate new specs from the gap list using a template (e.g. `builds-api.openapi.yaml`).
 
 For future documentation, prefer machine-readable formats (OpenAPI, JSON Schema) over PDF to avoid parsing and maintenance overhead.
+
+---
+
+## Phase 3: Xray REST APIs Complete (265 pages)
+
+### Source
+
+- **File:** `xray-rest-apis-complete.pdf`
+- **Size:** ~7 MB, 265 pages
+- **Origin:** JFrog Help Center (Fluid Topics)
+
+### Process
+
+1. **Text extraction:** `pypdf` extracted full text to `xray-extract.txt`.
+2. **Endpoint discovery:** Regex matched `Usage: METHOD /path` lines (same pattern as Phase 2).
+3. **Path normalization:**
+   - `/api/v1/` → `/xray/api/v1/` (Xray service base)
+   - `{param:.*}` → `{param}` (OpenAPI path params)
+   - `<param>` → `{param}`
+4. **Output:** `XRAY_ENDPOINT_INVENTORY.csv` (166 endpoints), `xray-api.openapi.yaml`.
+
+### Scripts
+
+- `scripts/extract_xray_endpoints.py` — Extract text and parse endpoints
+- `scripts/generate_xray_spec.py` — Generate OpenAPI spec from CSV
+
+### Endpoint coverage
+
+| Prefix | Count |
+|--------|-------|
+| /xray | 157 |
+| /artifactory | 5 |
+| /dependencyGraph | 3 |
+| /catalog | 1 |

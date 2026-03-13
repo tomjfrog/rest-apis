@@ -1,7 +1,9 @@
 openapi: 3.0.3
 info:
   title: JFrog Xray REST APIs
-  description: REST APIs for xray. Generated from All Platform REST APIs documentation.
+  description: >
+    REST APIs for JFrog Xray. Generated from xray-rest-apis-complete.pdf.
+    Covers policies, watches, violations, reports, scans, integrations, and more.
   version: 1.0.0
 
 servers:
@@ -17,57 +19,14 @@ servers:
 
 tags:
   - name: Xray
+    description: JFrog Xray REST API endpoints
 
 paths:
-  /xray/api/v1/curation/audit/packages:
-    get:
-      operationId: getAuditPackages
-      summary: GET packages
-      description: Endpoint documented on page 774 of All Platform REST APIs.
-      tags: [Xray]
-      responses:
-        "200":
-          description: Success
-        "400":
-          description: Bad Request
-        "401":
-          description: Bad Credentials
-        "403":
-          description: Permission Denied
-  /xray/api/v1/curation/condition_templates:
-    get:
-      operationId: getCurationConditionTemplates
-      summary: GET condition_templates
-      description: Endpoint documented on page 778 of All Platform REST APIs.
-      tags: [Xray]
-      responses:
-        "200":
-          description: Success
-        "400":
-          description: Bad Request
-        "401":
-          description: Bad Credentials
-        "403":
-          description: Permission Denied
-  /xray/api/v1/curation/conditions:
-    get:
-      operationId: getCurationConditions
-      summary: GET conditions
-      description: Endpoint documented on page 784 of All Platform REST APIs.
-      tags: [Xray]
-      responses:
-        "200":
-          description: Success
-        "400":
-          description: Bad Request
-        "401":
-          description: Bad Credentials
-        "403":
-          description: Permission Denied
+  /artifactory/api/xray/allowBlockedArtifactsDownload:
     post:
-      operationId: postCurationConditions
-      summary: POST conditions
-      description: Endpoint documented on page 789 of All Platform REST APIs.
+      operationId: postArtifactoryApiXrayAllowblockedartifactsdownload
+      summary: POST allowBlockedArtifactsDownload
+      description: "Endpoint documented on page 8 of Xray REST APIs (xray-rest-apis-complete.pdf)."
       tags: [Xray]
       responses:
         "200":
@@ -78,14 +37,299 @@ paths:
           description: Bad Credentials
         "403":
           description: Permission Denied
-  /xray/api/v1/curation/conditions/{condition_id}:
-    delete:
-      operationId: deleteCurationConditions
-      summary: DELETE {condition_id}
-      description: Endpoint documented on page 794 of All Platform REST APIs.
+  /artifactory/api/xray/allowDownloadWhenUnavailable:
+    post:
+      operationId: postArtifactoryApiXrayAllowdownloadwhenunavailable
+      summary: POST allowDownloadWhenUnavailable
+      description: "Endpoint documented on page 8 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/xray/setBlockUnscannedArtifactsDownloadTimeout:
+    post:
+      operationId: postArtifactoryApiXraySetblockunscannedartifactsdownloadtimeout
+      summary: POST setBlockUnscannedArtifactsDownloadTimeout
+      description: "Endpoint documented on page 9 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/xrayRepo/getIntegrationConfig:
+    get:
+      operationId: getArtifactoryApiXrayrepoGetintegrationconfig
+      summary: GET getIntegrationConfig
+      description: "Endpoint documented on page 7 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /artifactory/api/xrayRepo/updateXrayBasicSettings:
+    post:
+      operationId: postArtifactoryApiXrayrepoUpdatexraybasicsettings
+      summary: POST updateXrayBasicSettings
+      description: "Endpoint documented on page 7 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /catalog/api/v1/system/version:
+    get:
+      operationId: getCatalogApiV1SystemVersion
+      summary: GET version
+      description: "Endpoint documented on page 29 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /dependencyGraph/artifactDelta:
+    post:
+      operationId: postDependencygraphArtifactdelta
+      summary: POST artifactDelta
+      description: "Endpoint documented on page 125 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /dependencyGraph/build:
+    post:
+      operationId: postDependencygraphBuild
+      summary: POST build
+      description: "Endpoint documented on page 128 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /dependencyGraph/buildDelta:
+    post:
+      operationId: postDependencygraphBuilddelta
+      summary: POST buildDelta
+      description: "Endpoint documented on page 130 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/applyWatch:
+    post:
+      operationId: postXrayApiV1Applywatch
+      summary: POST applyWatch
+      description: "Endpoint documented on page 156 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/artifact/contextualAnalysis/cancelScan:
+    post:
+      operationId: postXrayApiV1ArtifactContextualanalysisCancelscan
+      summary: POST cancelScan
+      description: "Endpoint documented on page 98 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/artifact/contextualAnalysis/scan:
+    post:
+      operationId: postXrayApiV1ArtifactContextualanalysisScan
+      summary: POST scan
+      description: "Endpoint documented on page 97 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/artifact/contextualAnalysis/scanStatus:
+    post:
+      operationId: postXrayApiV1ArtifactContextualanalysisScanstatus
+      summary: POST scanStatus
+      description: "Endpoint documented on page 98 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/artifact/exposures/cancelScan:
+    post:
+      operationId: postXrayApiV1ArtifactExposuresCancelscan
+      summary: POST cancelScan
+      description: "Endpoint documented on page 96 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/artifact/exposures/scan:
+    post:
+      operationId: postXrayApiV1ArtifactExposuresScan
+      summary: POST scan
+      description: "Endpoint documented on page 95 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/artifact/exposures/scanStatus:
+    post:
+      operationId: postXrayApiV1ArtifactExposuresScanstatus
+      summary: POST scanStatus
+      description: "Endpoint documented on page 96 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/artifact/status:
+    post:
+      operationId: postXrayApiV1ArtifactStatus
+      summary: POST status
+      description: "Endpoint documented on page 44 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/artifacts:
+    get:
+      operationId: getXrayApiV1Artifacts
+      summary: GET artifacts
+      description: "Endpoint documented on page 77 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/binMgr/builds:
+    post:
+      operationId: postXrayApiV1BinmgrBuilds
+      summary: POST builds
+      description: "Endpoint documented on page 39 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/binMgr/release_bundle_v2:
+    post:
+      operationId: postXrayApiV1BinmgrRelease_Bundle_V2
+      summary: POST release_bundle_v2
+      description: "Endpoint documented on page 41 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/binMgr/{id}:
+    get:
+      operationId: getXrayApiV1BinmgrId
+      summary: GET
+      description: "Endpoint documented on page 38 of Xray REST APIs (xray-rest-apis-complete.pdf)."
       tags: [Xray]
       parameters:
-        - name: condition_id
+        - name: id
           in: path
           required: true
           schema:
@@ -99,13 +343,14 @@ paths:
           description: Bad Credentials
         "403":
           description: Permission Denied
+  /xray/api/v1/binMgr/{id}/builds:
     get:
-      operationId: getCurationConditionsById
-      summary: GET {condition_id}
-      description: Endpoint documented on page 788 of All Platform REST APIs.
+      operationId: getXrayApiV1BinmgrIdBuilds
+      summary: GET builds
+      description: "Endpoint documented on page 39 of Xray REST APIs (xray-rest-apis-complete.pdf)."
       tags: [Xray]
       parameters:
-        - name: condition_id
+        - name: id
           in: path
           required: true
           schema:
@@ -120,12 +365,12 @@ paths:
         "403":
           description: Permission Denied
     put:
-      operationId: putCurationConditions
-      summary: PUT {condition_id}
-      description: Endpoint documented on page 791 of All Platform REST APIs.
+      operationId: putXrayApiV1BinmgrIdBuilds
+      summary: PUT builds
+      description: "Endpoint documented on page 40 of Xray REST APIs (xray-rest-apis-complete.pdf)."
       tags: [Xray]
       parameters:
-        - name: condition_id
+        - name: id
           in: path
           required: true
           schema:
@@ -139,11 +384,298 @@ paths:
           description: Bad Credentials
         "403":
           description: Permission Denied
-  /xray/api/v1/curation/waiver_requests:
+  /xray/api/v1/binMgr/{id}/release_bundle_v2:
     get:
-      operationId: getCurationWaiverRequests
-      summary: GET waiver_requests
-      description: Endpoint documented on page 811 of All Platform REST APIs.
+      operationId: getXrayApiV1BinmgrIdRelease_Bundle_V2
+      summary: GET release_bundle_v2
+      description: "Endpoint documented on page 41 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    put:
+      operationId: putXrayApiV1BinmgrIdRelease_Bundle_V2
+      summary: PUT release_bundle_v2
+      description: "Endpoint documented on page 42 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/binMgr/{id}/repos:
+    get:
+      operationId: getXrayApiV1BinmgrIdRepos
+      summary: GET repos
+      description: "Endpoint documented on page 39 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    put:
+      operationId: putXrayApiV1BinmgrIdRepos
+      summary: PUT repos
+      description: "Endpoint documented on page 40 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/build/status:
+    post:
+      operationId: postXrayApiV1BuildStatus
+      summary: POST status
+      description: "Endpoint documented on page 64 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/builds:
+    get:
+      operationId: getXrayApiV1Builds
+      summary: GET builds
+      description: "Endpoint documented on page 78 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/builds/{buildName}/versions:
+    get:
+      operationId: getXrayApiV1BuildsBuildnameVersions
+      summary: GET versions
+      description: "Endpoint documented on page 78 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      parameters:
+        - name: buildName
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/component/exportDetails:
+    post:
+      operationId: postXrayApiV1ComponentExportdetails
+      summary: POST exportDetails
+      description: "Endpoint documented on page 134 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/component/searchByCves:
+    post:
+      operationId: postXrayApiV1ComponentSearchbycves
+      summary: POST searchByCves
+      description: "Endpoint documented on page 120 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/component/searchCvesByComponents:
+    post:
+      operationId: postXrayApiV1ComponentSearchcvesbycomponents
+      summary: POST searchCvesByComponents
+      description: "Endpoint documented on page 121 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/component/{component_name}:
+    get:
+      operationId: getXrayApiV1ComponentComponent_Name
+      summary: GET
+      description: "Endpoint documented on page 118 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      parameters:
+        - name: component_name
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/configuration/dbsync/time:
+    get:
+      operationId: getXrayApiV1ConfigurationDbsyncTime
+      summary: GET time
+      description: "Endpoint documented on page 11 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    put:
+      operationId: putXrayApiV1ConfigurationDbsyncTime
+      summary: PUT time
+      description: "Endpoint documented on page 10 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/configuration/export:
+    post:
+      operationId: postXrayApiV1ConfigurationExport
+      summary: POST export
+      description: "Endpoint documented on page 31 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/configuration/gc:
+    get:
+      operationId: getXrayApiV1ConfigurationGc
+      summary: GET gc
+      description: "Endpoint documented on page 14 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    put:
+      operationId: putXrayApiV1ConfigurationGc
+      summary: PUT gc
+      description: "Endpoint documented on page 14 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/configuration/import:
+    post:
+      operationId: postXrayApiV1ConfigurationImport
+      summary: POST import
+      description: "Endpoint documented on page 32 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/configuration/jas:
+    get:
+      operationId: getXrayApiV1ConfigurationJas
+      summary: GET jas
+      description: "Endpoint documented on page 13 of Xray REST APIs (xray-rest-apis-complete.pdf)."
       tags: [Xray]
       responses:
         "200":
@@ -155,10 +687,2181 @@ paths:
         "403":
           description: Permission Denied
     post:
-      operationId: postCurationWaiverRequests
-      summary: POST waiver_requests
-      description: Endpoint documented on page 814 of All Platform REST APIs.
+      operationId: postXrayApiV1ConfigurationJas
+      summary: POST jas
+      description: "Endpoint documented on page 12 of Xray REST APIs (xray-rest-apis-complete.pdf)."
       tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/configuration/systemParameters:
+    put:
+      operationId: putXrayApiV1ConfigurationSystemparameters
+      summary: PUT systemParameters
+      description: "Endpoint documented on page 28 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/configuration/workersCount:
+    get:
+      operationId: getXrayApiV1ConfigurationWorkerscount
+      summary: GET workersCount
+      description: "Endpoint documented on page 10 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    put:
+      operationId: putXrayApiV1ConfigurationWorkerscount
+      summary: PUT workersCount
+      description: "Endpoint documented on page 9 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/cve_applicability:
+    get:
+      operationId: getXrayApiV1Cve_Applicability
+      summary: GET cve_applicability
+      description: "Endpoint documented on page 84 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/dependencyGraph/artifact:
+    post:
+      operationId: postXrayApiV1DependencygraphArtifact
+      summary: POST artifact
+      description: "Endpoint documented on page 125 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/dependencyGraph/build:
+    post:
+      operationId: postXrayApiV1DependencygraphBuild
+      summary: POST build
+      description: "Endpoint documented on page 127 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/details/release_bundle/{name}/{version}:
+    get:
+      operationId: getXrayApiV1DetailsRelease_BundleNameVersion
+      summary: GET
+      description: "Endpoint documented on page 69 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      parameters:
+        - name: name
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: version
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/details/release_bundle_v2/{release_bundle_name}/{release_bundle_version}:
+    get:
+      operationId: getXrayApiV1DetailsRelease_Bundle_V2Release_Bundle_NameRelease_Bundle_Version
+      summary: GET
+      description: "Endpoint documented on page 69 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      parameters:
+        - name: release_bundle_name
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: release_bundle_version
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/diff/build:
+    post:
+      operationId: postXrayApiV1DiffBuild
+      summary: POST build
+      description: "Endpoint documented on page 99 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/events:
+    post:
+      operationId: postXrayApiV1Events
+      summary: POST events
+      description: "Endpoint documented on page 254 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/events/{id}:
+    delete:
+      operationId: deleteXrayApiV1EventsId
+      summary: DELETE
+      description: "Endpoint documented on page 255 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    get:
+      operationId: getXrayApiV1EventsId
+      summary: GET
+      description: "Endpoint documented on page 256 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    put:
+      operationId: putXrayApiV1EventsId
+      summary: PUT
+      description: "Endpoint documented on page 255 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/forceReindex:
+    post:
+      operationId: postXrayApiV1Forcereindex
+      summary: POST forceReindex
+      description: "Endpoint documented on page 99 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/gc/abort:
+    post:
+      operationId: postXrayApiV1GcAbort
+      summary: POST abort
+      description: "Endpoint documented on page 15 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/gc/start:
+    post:
+      operationId: postXrayApiV1GcStart
+      summary: POST start
+      description: "Endpoint documented on page 14 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/gc/status:
+    get:
+      operationId: getXrayApiV1GcStatus
+      summary: GET status
+      description: "Endpoint documented on page 13 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/git/repositories:
+    get:
+      operationId: getXrayApiV1GitRepositories
+      summary: GET repositories
+      description: "Endpoint documented on page 15 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/git/repositories/{repository_id}/branches:
+    get:
+      operationId: getXrayApiV1GitRepositoriesRepository_IdBranches
+      summary: GET branches
+      description: "Endpoint documented on page 17 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      parameters:
+        - name: repository_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/git/repositories/{repository_id}/commits:
+    get:
+      operationId: getXrayApiV1GitRepositoriesRepository_IdCommits
+      summary: GET commits
+      description: "Endpoint documented on page 18 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      parameters:
+        - name: repository_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/git/repositories/{repository_id}/commits/{commit_hash}/scan-results:
+    get:
+      operationId: getXrayApiV1GitRepositoriesRepository_IdCommitsCommit_HashScan_Results
+      summary: GET scan-results
+      description: "Endpoint documented on page 20 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      parameters:
+        - name: repository_id
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: commit_hash
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/ignore_rules:
+    get:
+      operationId: getXrayApiV1Ignore_Rules
+      summary: GET ignore_rules
+      description: "Endpoint documented on page 212 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    post:
+      operationId: postXrayApiV1Ignore_Rules
+      summary: POST ignore_rules
+      description: "Endpoint documented on page 214 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/ignore_rules/{id}:
+    delete:
+      operationId: deleteXrayApiV1Ignore_RulesId
+      summary: DELETE
+      description: "Endpoint documented on page 217 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    get:
+      operationId: getXrayApiV1Ignore_RulesId
+      summary: GET
+      description: "Endpoint documented on page 213 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/integration:
+    get:
+      operationId: getXrayApiV1Integration
+      summary: GET integration
+      description: "Endpoint documented on page 263 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/integration/{name}:
+    put:
+      operationId: putXrayApiV1IntegrationName
+      summary: PUT
+      description: "Endpoint documented on page 263 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      parameters:
+        - name: name
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/licenses/assign:
+    post:
+      operationId: postXrayApiV1LicensesAssign
+      summary: POST assign
+      description: "Endpoint documented on page 227 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/licensesNames:
+    get:
+      operationId: getXrayApiV1Licensesnames
+      summary: GET licensesNames
+      description: "Endpoint documented on page 224 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/licensesNames/customLicense:
+    post:
+      operationId: postXrayApiV1LicensesnamesCustomlicense
+      summary: POST customLicense
+      description: "Endpoint documented on page 229 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/licensesNames/priorities:
+    post:
+      operationId: postXrayApiV1LicensesnamesPriorities
+      summary: POST priorities
+      description: "Endpoint documented on page 225 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/mds/migration:
+    post:
+      operationId: postXrayApiV1MdsMigration
+      summary: POST migration
+      description: "Endpoint documented on page 28 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/metrics:
+    get:
+      operationId: getXrayApiV1Metrics
+      summary: GET metrics
+      description: "Endpoint documented on page 30 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/metrics/repo/status:
+    get:
+      operationId: getXrayApiV1MetricsRepoStatus
+      summary: GET status
+      description: "Endpoint documented on page 47 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/migration/trigger/{name}:
+    post:
+      operationId: postXrayApiV1MigrationTriggerName
+      summary: POST
+      description: "Endpoint documented on page 32 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      parameters:
+        - name: name
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/monitor:
+    get:
+      operationId: getXrayApiV1Monitor
+      summary: GET monitor
+      description: "Endpoint documented on page 29 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/on_demand/delete:
+    post:
+      operationId: postXrayApiV1On_DemandDelete
+      summary: POST delete
+      description: "Endpoint documented on page 69 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/packages:
+    get:
+      operationId: getXrayApiV1Packages
+      summary: GET packages
+      description: "Endpoint documented on page 79 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/packages/{packageName}/versions:
+    get:
+      operationId: getXrayApiV1PackagesPackagenameVersions
+      summary: GET versions
+      description: "Endpoint documented on page 80 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      parameters:
+        - name: packageName
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/policies:
+    post:
+      operationId: postXrayApiV1Policies
+      summary: POST policies
+      description: "Endpoint documented on page 182 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/policies/{policy_name}:
+    put:
+      operationId: putXrayApiV1PoliciesPolicy_Name
+      summary: PUT
+      description: "Endpoint documented on page 183 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      parameters:
+        - name: policy_name
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/policies/{policy_name}/assign:
+    post:
+      operationId: postXrayApiV1PoliciesPolicy_NameAssign
+      summary: POST assign
+      description: "Endpoint documented on page 186 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      parameters:
+        - name: policy_name
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/releaseBundle/status:
+    post:
+      operationId: postXrayApiV1ReleasebundleStatus
+      summary: POST status
+      description: "Endpoint documented on page 70 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/release_bundle_v2/status:
+    post:
+      operationId: postXrayApiV1Release_Bundle_V2Status
+      summary: POST status
+      description: "Endpoint documented on page 73 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/release_bundle_v2_versions:
+    get:
+      operationId: getXrayApiV1Release_Bundle_V2_Versions
+      summary: GET release_bundle_v2_versions
+      description: "Endpoint documented on page 83 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/release_bundle_versions:
+    get:
+      operationId: getXrayApiV1Release_Bundle_Versions
+      summary: GET release_bundle_versions
+      description: "Endpoint documented on page 82 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/release_bundles:
+    get:
+      operationId: getXrayApiV1Release_Bundles
+      summary: GET release_bundles
+      description: "Endpoint documented on page 81 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/reports:
+    post:
+      operationId: postXrayApiV1Reports
+      summary: POST reports
+      description: "Endpoint documented on page 241 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/reports/abort/{id}:
+    post:
+      operationId: postXrayApiV1ReportsAbortId
+      summary: POST
+      description: "Endpoint documented on page 248 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/reports/cveSearch:
+    post:
+      operationId: postXrayApiV1ReportsCvesearch
+      summary: POST cveSearch
+      description: "Endpoint documented on page 248 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/reports/cveSearch/{id}:
+    post:
+      operationId: postXrayApiV1ReportsCvesearchId
+      summary: POST
+      description: "Endpoint documented on page 252 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/reports/cveSearchList:
+    post:
+      operationId: postXrayApiV1ReportsCvesearchlist
+      summary: POST cveSearchList
+      description: "Endpoint documented on page 251 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/reports/export/{id}:
+    get:
+      operationId: getXrayApiV1ReportsExportId
+      summary: GET
+      description: "Endpoint documented on page 247 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/reports/exposures/{id}:
+    post:
+      operationId: postXrayApiV1ReportsExposuresId
+      summary: POST
+      description: "Endpoint documented on page 232 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/reports/licenses:
+    post:
+      operationId: postXrayApiV1ReportsLicenses
+      summary: POST licenses
+      description: "Endpoint documented on page 237 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/reports/licenses/{id}:
+    post:
+      operationId: postXrayApiV1ReportsLicensesId
+      summary: POST
+      description: "Endpoint documented on page 244 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/reports/operationalRisks:
+    post:
+      operationId: postXrayApiV1ReportsOperationalrisks
+      summary: POST operationalRisks
+      description: "Endpoint documented on page 240 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/reports/operationalRisks/{id}:
+    post:
+      operationId: postXrayApiV1ReportsOperationalrisksId
+      summary: POST
+      description: "Endpoint documented on page 246 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/reports/violations:
+    post:
+      operationId: postXrayApiV1ReportsViolations
+      summary: POST violations
+      description: "Endpoint documented on page 238 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/reports/violations/{id}:
+    post:
+      operationId: postXrayApiV1ReportsViolationsId
+      summary: POST
+      description: "Endpoint documented on page 245 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/reports/vulnerabilities:
+    post:
+      operationId: postXrayApiV1ReportsVulnerabilities
+      summary: POST vulnerabilities
+      description: "Endpoint documented on page 234 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/reports/{id}:
+    delete:
+      operationId: deleteXrayApiV1ReportsId
+      summary: DELETE
+      description: "Endpoint documented on page 247 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    get:
+      operationId: getXrayApiV1ReportsId
+      summary: GET
+      description: "Endpoint documented on page 246 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/repos:
+    get:
+      operationId: getXrayApiV1Repos
+      summary: GET repos
+      description: "Endpoint documented on page 76 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/repos_config:
+    put:
+      operationId: putXrayApiV1Repos_Config
+      summary: PUT repos_config
+      description: "Endpoint documented on page 33 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/repos_config/{repo_name}:
+    get:
+      operationId: getXrayApiV1Repos_ConfigRepo_Name
+      summary: GET
+      description: "Endpoint documented on page 36 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      parameters:
+        - name: repo_name
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/repository/advancedScan/scan:
+    post:
+      operationId: postXrayApiV1RepositoryAdvancedscanScan
+      summary: POST scan
+      description: "Endpoint documented on page 92 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/repository/advancedScan/{scan_id}/cancelScan:
+    post:
+      operationId: postXrayApiV1RepositoryAdvancedscanScan_IdCancelscan
+      summary: POST cancelScan
+      description: "Endpoint documented on page 94 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      parameters:
+        - name: scan_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/repository/advancedScan/{scan_id}/scanStatus:
+    get:
+      operationId: getXrayApiV1RepositoryAdvancedscanScan_IdScanstatus
+      summary: GET scanStatus
+      description: "Endpoint documented on page 94 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      parameters:
+        - name: scan_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/scan/status:
+    post:
+      operationId: postXrayApiV1ScanStatus
+      summary: POST status
+      description: "Endpoint documented on page 67 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/scanArtifact:
+    post:
+      operationId: postXrayApiV1Scanartifact
+      summary: POST scanArtifact
+      description: "Endpoint documented on page 44 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/scanBuild:
+    post:
+      operationId: postXrayApiV1Scanbuild
+      summary: POST scanBuild
+      description: "Endpoint documented on page 48 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/setAlertIgnored:
+    post:
+      operationId: postXrayApiV1Setalertignored
+      summary: POST setAlertIgnored
+      description: "Endpoint documented on page 6 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/summary/artifact:
+    post:
+      operationId: postXrayApiV1SummaryArtifact
+      summary: POST artifact
+      description: "Endpoint documented on page 108 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/system/ping:
+    get:
+      operationId: getXrayApiV1SystemPing
+      summary: GET ping
+      description: "Endpoint documented on page 30 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/system/support/bundle:
+    post:
+      operationId: postXrayApiV1SystemSupportBundle
+      summary: POST bundle
+      description: "Endpoint documented on page 29 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/system/version:
+    get:
+      operationId: getXrayApiV1SystemVersion
+      summary: GET version
+      description: "Endpoint documented on page 30 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/ticketing/integrations/status/check:
+    get:
+      operationId: getXrayApiV1TicketingIntegrationsStatusCheck
+      summary: GET check
+      description: "Endpoint documented on page 221 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/ticketing/jira-integrations:
+    post:
+      operationId: postXrayApiV1TicketingJira_Integrations
+      summary: POST jira-integrations
+      description: "Endpoint documented on page 218 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/ticketing/jira-integrations/{connection_name}:
+    put:
+      operationId: putXrayApiV1TicketingJira_IntegrationsConnection_Name
+      summary: PUT
+      description: "Endpoint documented on page 222 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      parameters:
+        - name: connection_name
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/ticketing/jira-integrations/{connection_name}/details:
+    get:
+      operationId: getXrayApiV1TicketingJira_IntegrationsConnection_NameDetails
+      summary: GET details
+      description: "Endpoint documented on page 219 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      parameters:
+        - name: connection_name
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/ticketing/jira-integrations/{integrationName}:
+    delete:
+      operationId: deleteXrayApiV1TicketingJira_IntegrationsIntegrationname
+      summary: DELETE
+      description: "Endpoint documented on page 223 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      parameters:
+        - name: integrationName
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/updates/getStatus:
+    get:
+      operationId: getXrayApiV1UpdatesGetstatus
+      summary: GET getStatus
+      description: "Endpoint documented on page 11 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/users:
+    get:
+      operationId: getXrayApiV1Users
+      summary: GET users
+      description: "Endpoint documented on page 264 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/violations:
+    post:
+      operationId: postXrayApiV1Violations
+      summary: POST violations
+      description: "Endpoint documented on page 187 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/violations/ignored:
+    post:
+      operationId: postXrayApiV1ViolationsIgnored
+      summary: POST ignored
+      description: "Endpoint documented on page 199 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/violations/ignored/{watch_name}:
+    get:
+      operationId: getXrayApiV1ViolationsIgnoredWatch_Name
+      summary: GET
+      description: "Endpoint documented on page 192 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      parameters:
+        - name: watch_name
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/violations/restore:
+    post:
+      operationId: postXrayApiV1ViolationsRestore
+      summary: POST restore
+      description: "Endpoint documented on page 265 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/webhooks:
+    get:
+      operationId: getXrayApiV1Webhooks
+      summary: GET webhooks
+      description: "Endpoint documented on page 261 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    post:
+      operationId: postXrayApiV1Webhooks
+      summary: POST webhooks
+      description: "Endpoint documented on page 258 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/webhooks/{name}:
+    delete:
+      operationId: deleteXrayApiV1WebhooksName
+      summary: DELETE
+      description: "Endpoint documented on page 260 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      parameters:
+        - name: name
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    get:
+      operationId: getXrayApiV1WebhooksName
+      summary: GET
+      description: "Endpoint documented on page 262 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      parameters:
+        - name: name
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    put:
+      operationId: putXrayApiV1WebhooksName
+      summary: PUT
+      description: "Endpoint documented on page 259 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      parameters:
+        - name: name
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/{category}/results:
+    get:
+      operationId: getXrayApiV1CategoryResults
+      summary: GET results
+      description: "Endpoint documented on page 89 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      parameters:
+        - name: category
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/{category}/results/details:
+    get:
+      operationId: getXrayApiV1CategoryResultsDetails
+      summary: GET details
+      description: "Endpoint documented on page 90 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      parameters:
+        - name: category
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/{category}/results/details/findings:
+    get:
+      operationId: getXrayApiV1CategoryResultsDetailsFindings
+      summary: GET findings
+      description: "Endpoint documented on page 91 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      parameters:
+        - name: category
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/{category}/results/details/findings/evidences:
+    get:
+      operationId: getXrayApiV1CategoryResultsDetailsFindingsEvidences
+      summary: GET evidences
+      description: "Endpoint documented on page 91 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      parameters:
+        - name: category
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v1/{category}/results/details/findings/evidences/rows:
+    get:
+      operationId: getXrayApiV1CategoryResultsDetailsFindingsEvidencesRows
+      summary: GET rows
+      description: "Endpoint documented on page 92 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      parameters:
+        - name: category
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v2/ci/build:
+    post:
+      operationId: postXrayApiV2CiBuild
+      summary: POST build
+      description: "Endpoint documented on page 55 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v2/ci/build/{build_name}/{build_number}:
+    get:
+      operationId: getXrayApiV2CiBuildBuild_NameBuild_Number
+      summary: GET
+      description: "Endpoint documented on page 56 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      parameters:
+        - name: build_name
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: build_number
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v2/component/attribution:
+    post:
+      operationId: postXrayApiV2ComponentAttribution
+      summary: POST attribution
+      description: "Endpoint documented on page 226 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v2/component/data/{watch_name}:
+    get:
+      operationId: getXrayApiV2ComponentDataWatch_Name
+      summary: GET
+      description: "Endpoint documented on page 122 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      parameters:
+        - name: watch_name
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v2/component/exportDetails:
+    post:
+      operationId: postXrayApiV2ComponentExportdetails
+      summary: POST exportDetails
+      description: "Endpoint documented on page 131 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v2/cve_applicability:
+    get:
+      operationId: getXrayApiV2Cve_Applicability
+      summary: GET cve_applicability
+      description: "Endpoint documented on page 87 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v2/events/{id}:
+    get:
+      operationId: getXrayApiV2EventsId
+      summary: GET
+      description: "Endpoint documented on page 256 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v2/index:
+    post:
+      operationId: postXrayApiV2Index
+      summary: POST index
+      description: "Endpoint documented on page 68 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v2/policies:
+    get:
+      operationId: getXrayApiV2Policies
+      summary: GET policies
+      description: "Endpoint documented on page 170 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    post:
+      operationId: postXrayApiV2Policies
+      summary: POST policies
+      description: "Endpoint documented on page 158 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v2/policies/{policy_name}:
+    delete:
+      operationId: deleteXrayApiV2PoliciesPolicy_Name
+      summary: DELETE
+      description: "Endpoint documented on page 181 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      parameters:
+        - name: policy_name
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    get:
+      operationId: getXrayApiV2PoliciesPolicy_Name
+      summary: GET
+      description: "Endpoint documented on page 176 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      parameters:
+        - name: policy_name
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    put:
+      operationId: putXrayApiV2PoliciesPolicy_Name
+      summary: PUT
+      description: "Endpoint documented on page 165 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      parameters:
+        - name: policy_name
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v2/reports/vulnerabilities/{id}:
+    post:
+      operationId: postXrayApiV2ReportsVulnerabilitiesId
+      summary: POST
+      description: "Endpoint documented on page 241 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v2/search/impactedResources:
+    get:
+      operationId: getXrayApiV2SearchImpactedresources
+      summary: GET impactedResources
+      description: "Endpoint documented on page 209 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v2/summary/build:
+    get:
+      operationId: getXrayApiV2SummaryBuild
+      summary: GET build
+      description: "Endpoint documented on page 101 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v2/watches:
+    get:
+      operationId: getXrayApiV2Watches
+      summary: GET watches
+      description: "Endpoint documented on page 150 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    post:
+      operationId: postXrayApiV2Watches
+      summary: POST watches
+      description: "Endpoint documented on page 136 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/api/v2/watches/{name}:
+    delete:
+      operationId: deleteXrayApiV2WatchesName
+      summary: DELETE
+      description: "Endpoint documented on page 156 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      parameters:
+        - name: name
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    get:
+      operationId: getXrayApiV2WatchesName
+      summary: GET
+      description: "Endpoint documented on page 155 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      parameters:
+        - name: name
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+    put:
+      operationId: putXrayApiV2WatchesName
+      summary: PUT
+      description: "Endpoint documented on page 145 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      parameters:
+        - name: name
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/dependencyGraph/artifactDelta:
+    post:
+      operationId: postXrayDependencygraphArtifactdelta
+      summary: POST artifactDelta
+      description: "Endpoint documented on page 123 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/dependencyGraph/buildDelta:
+    post:
+      operationId: postXrayDependencygraphBuilddelta
+      summary: POST buildDelta
+      description: "Endpoint documented on page 129 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/integration:
+    post:
+      operationId: postXrayIntegration
+      summary: POST integration
+      description: "Endpoint documented on page 263 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/integration/{name}:
+    delete:
+      operationId: deleteXrayIntegrationName
+      summary: DELETE
+      description: "Endpoint documented on page 264 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      parameters:
+        - name: name
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "400":
+          description: Bad Request
+        "401":
+          description: Bad Credentials
+        "403":
+          description: Permission Denied
+  /xray/policies/{policy_name}:
+    delete:
+      operationId: deleteXrayPoliciesPolicy_Name
+      summary: DELETE
+      description: "Endpoint documented on page 184 of Xray REST APIs (xray-rest-apis-complete.pdf)."
+      tags: [Xray]
+      parameters:
+        - name: policy_name
+          in: path
+          required: true
+          schema:
+            type: string
       responses:
         "200":
           description: Success

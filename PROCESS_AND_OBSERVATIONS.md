@@ -125,3 +125,29 @@ The spec covers all endpoints documented in the PDF:
 | 28 new OpenAPI specs | One per category |
 
 **Specs created:** artifactory-repos, artifactory-security, artifactory-system, artifactory-archive, artifactory-cleanup, artifactory-search, artifactory-artifacts, artifactory-storage, artifactory-other, artifactory-replication, access-identity, access-projects, access-security, access-permissions, access-integrations, access-system, access-lifecycle, lifecycle-release-bundles, distribution, mc, xray, worker, event, jfconnect, bridge, evidence, onemodel-graphql.
+
+---
+
+## Process: Xray REST APIs Complete (xray-rest-apis-complete.pdf, 265 pages)
+
+### 1. Text Extraction
+
+- **Source:** `xray-rest-apis-complete.pdf` (~7 MB, 265 pages).
+- **Method:** `pypdf` extracted text to `xray-extract.txt`; regex matched `Usage: METHOD /path` lines.
+- **Output:** 172 raw matches, 166 unique endpoints after normalization.
+
+### 2. Path Normalization
+
+- `/api/v1/` and `/api/v2/` without service prefix → prefixed with `/xray`
+- `{id:.*}` (regex-style params) → `{id}`
+- Malformed `{name}[` → `{name}`
+
+### 3. Spec Generation
+
+- **Method:** Python script (`scripts/generate_xray_spec.py`) reads `XRAY_ENDPOINT_INVENTORY.csv`, groups by path, generates OpenAPI 3.0.3.
+- **Template:** Same structure as `xray-api.openapi.yaml` (server, tags, path params, standard responses).
+- **Output:** `xray-api.openapi.yaml` (replaces previous minimal curation-only spec with full 166-endpoint spec).
+
+### 4. Validation
+
+- All 166 endpoints pass `openapi-spec-validator`.
